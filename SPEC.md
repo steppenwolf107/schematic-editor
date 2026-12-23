@@ -1,0 +1,163 @@
+# Specification: Grid-based Schematic and Flow Diagram Editor
+
+## 1. Goal
+A browser-based editor for schematics and flow diagrams. Symbols sit on grid points, and arrows snap to defined connection points and stay attached when symbols move. The tool runs entirely client-side and can be hosted on GitHub Pages.
+
+## 2. Technical constraints
+- One self-contained `index.html` with inline CSS and JavaScript
+- Vanilla JavaScript, no framework, no build step, no CDN dependencies
+- SVG for rendering
+- No backend, no login, no tracking. Diagrams never leave the device
+- Works offline after the first load (service worker and web app manifest)
+- Current versions of Chrome, Edge, Firefox and Safari, including iPadOS
+- Mouse, keyboard, touch and pen input via Pointer Events
+- Layout works from an 11-inch tablet up to a 4K monitor
+
+## 3. Canvas and grid
+- Infinite canvas with pan and zoom (10 % to 400 %)
+- Zoom centres on the cursor or the pinch position
+- Grid size selectable: 10, 20 (default) or 40 px
+- Grid can be shown or hidden, and snapping switched on or off separately
+- Holding Alt disables snapping temporarily
+- Commands: zoom to fit, zoom to selection, reset to 100 %
+
+### Snapping to grid points
+- Symbols snap to grid points when they are inserted, moved, resized or pasted
+- Width and height are even multiples of the grid size, so corners, centres and centre connection points all lie on grid points
+- When snapping is switched on or the grid size changes, the tool offers to snap symbols that are off the grid
+
+## 4. Symbols
+- Rectangle, rounded rectangle, ellipse, diamond, parallelogram, cylinder, hexagon, plain text, and frame with title
+- Insert by dragging from the palette, or by selecting a symbol and clicking on the canvas
+- Move, resize, duplicate, delete, lock, group, bring forward, send backward
+- Moving a frame also moves the symbols that lie completely inside it
+- Double-click edits the label. Text wraps and supports multiple lines
+- Properties: fill, border colour, border width, border style, text colour, font size, text alignment
+
+## 5. Connection points
+- Every symbol except plain text has at least 4 points: top, right, bottom and left centre
+- Rectangles, rounded rectangles and frames can have 1 to 5 evenly spaced points per side
+- Points lie on grid positions where the symbol size allows it
+- Points appear on hover, on selection and while an arrow is being drawn
+- Snap radius: 12 screen pixels for mouse, 24 for touch, independent of zoom
+- The active snap target is clearly highlighted
+- Several arrows can share one point
+- Clicking a point adds an aligned symbol of the same type, already connected
+
+## 6. Arrows
+- Drag from a connection point to another point to create an arrow
+- Dropping on a symbol's body connects to its nearest point
+- Dropping on empty canvas creates a free end snapped to the grid
+- Attached ends follow when a symbol is moved or resized
+- Either end can be dragged to another point later
+- Routing: orthogonal (default), straight or curved
+- Orthogonal arrows run along grid lines and leave the symbol perpendicular to its side
+- Orthogonal arrows avoid the two symbols they connect. Avoiding all other symbols is not part of version 1
+- Segments can be moved manually. A command resets the route to automatic
+- Arrowheads for start and end: none, open, filled, diamond, circle
+- Line styles: solid, dashed, dotted. Colour and width are adjustable
+- Optional label that can be moved along the line
+- Deleting a symbol also deletes its attached arrows, in a single undo step
+
+## 7. Alignment
+- Guides appear when edges or centres line up with other symbols, or when gaps are equal
+- Aligned positions attract more strongly than ordinary grid points
+- Align left, centre, right, top, middle, bottom
+- Distribute horizontally and vertically with equal gaps on the grid
+- Give several symbols the same size
+- A locked symbol in the selection serves as the reference for the others
+- A group counts as one unit
+- Tidy up: snaps symbols to grid points and puts nearly aligned symbols on a common line, for the selection or the whole diagram
+
+## 8. Editing
+- Multi-selection with Shift-click, selection rectangle and a button for touch
+- Undo and redo with at least 100 steps. One drag equals one step
+- Copy and paste keeps arrows between the copied symbols
+
+| Action | Shortcut |
+|---|---|
+| Undo, redo | Ctrl+Z, Ctrl+Shift+Z |
+| Copy, paste, duplicate | Ctrl+C, Ctrl+V, Ctrl+D |
+| Select all | Ctrl+A |
+| Delete | Delete or Backspace |
+| Move by one grid step | Arrow keys |
+| Move by 1 px | Alt+arrow keys |
+| Pan | Space+drag |
+| Save file | Ctrl+S |
+
+On macOS and iPadOS, Cmd replaces Ctrl. Shortcuts are inactive during text editing. Every function is also reachable without a keyboard.
+
+## 9. User interface, saving and export
+- Toolbar at the top, symbol palette on the left, canvas in the centre, properties on the right
+- Side panels can be collapsed
+- Light and dark mode, following the system setting with manual override
+- Touch targets of at least 44 x 44 px in the toolbar, the palette and the panels
+- UI language: English, with all texts in one central object so that other languages can be added
+- Autosave in the browser (IndexedDB), restored on the next visit
+- Save and open diagrams as `.json` files
+- Invalid files show a clear error and leave the current diagram unchanged
+- Imported text is always treated as text, never as HTML
+- Export as SVG and as PNG (1x, 2x, 4x)
+- Export options: whole diagram or selection, margin, transparent or white background
+- The grid, handles and connection points are never exported
+- Print view for A4 and A3, portrait and landscape
+
+## 10. Data model
+```json
+{
+  "version": 1,
+  "title": "Example",
+  "grid": { "size": 20, "visible": true, "snap": true },
+  "nodes": [
+    { "id": "n1", "type": "rect", "x": 100, "y": 100, "w": 160, "h": 80,
+      "label": "Start", "ports": { "top": 1, "right": 1, "bottom": 1, "left": 1 },
+      "style": { "fill": "#ffffff", "stroke": "#1f2937", "width": 1.5, "dash": "solid",
+                 "text": "#1f2937", "size": 14, "align": "center" } },
+    { "id": "n2", "type": "diamond", "x": 360, "y": 100, "w": 160, "h": 80,
+      "label": "Check" }
+  ],
+  "edges": [
+    { "id": "e1",
+      "from": { "node": "n1", "side": "right", "index": 0 },
+      "to": { "node": "n2", "side": "left", "index": 0 },
+      "routing": "orthogonal", "waypoints": [], "label": "",
+      "style": { "stroke": "#1f2937", "width": 1.5, "dash": "solid",
+                 "startHead": "none", "endHead": "filled" } }
+  ]
+}
+```
+- `type`: `rect`, `round`, `ellipse`, `diamond`, `para`, `cylinder`, `hexagon`, `text` or `frame`
+- A free arrow end stores `{ "x": 0, "y": 0 }` instead of a node reference
+- `waypoints` holds the corner points of a manually changed route. `firstDir` (`h` or `v`) then gives the direction of its first segment
+- `labelPos` (0 to 1) is the label position along the line. Without it the label sits automatically
+- `locked` and `group` are optional on nodes
+- Missing styles and connection point counts are filled with defaults
+- Colours are six-digit hex values or `none`
+- The `version` field allows older files to be migrated
+
+## 11. Performance
+- Smooth dragging (target 60 fps) with 200 symbols and 300 arrows
+- During a drag, only the affected symbols and arrows are redrawn
+
+## 12. Repository
+- Can be published with GitHub Pages from the `main` branch
+- All paths are relative so the tool works in a repository subfolder
+- The service worker cache is versioned so updates reach users
+
+## 13. Not part of version 1
+- Real-time collaboration and cloud storage
+- Automatic layout of the whole diagram
+- Import from Visio or draw.io
+- Electrical or hydraulic simulation
+
+## 14. Acceptance criteria
+1. A symbol dropped on the canvas lands exactly on the grid, with its corners and its centre.
+2. An arrow end released within the snap radius attaches to the point.
+3. Attached arrows stay connected when a symbol is moved or resized.
+4. Orthogonal arrows contain only horizontal and vertical segments.
+5. Saving and reopening a file produces an identical diagram.
+6. Undo fully reverses every editing action.
+7. An SVG export opens correctly in a browser and in Inkscape.
+8. All core functions work on an iPad by touch alone.
+9. The tool opens and works without an internet connection after one visit.
+10. Aligning, distributing and tidying up leave symbols on grid points.

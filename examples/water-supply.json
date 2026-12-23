@@ -1,0 +1,413 @@
+{
+  "version": 1,
+  "title": "Water supply example",
+  "grid": {
+    "size": 20,
+    "visible": true,
+    "snap": true
+  },
+  "nodes": [
+    {
+      "id": "plant",
+      "type": "frame",
+      "x": 220,
+      "y": 80,
+      "w": 480,
+      "h": 200,
+      "label": "Treatment plant",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#f1f5f4",
+        "stroke": "#6b7c82",
+        "width": 1.5,
+        "dash": "dashed",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "left"
+      }
+    },
+    {
+      "id": "spring",
+      "type": "ellipse",
+      "x": 0,
+      "y": 160,
+      "w": 160,
+      "h": 80,
+      "label": "Spring",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#c9e4f2",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center"
+      }
+    },
+    {
+      "id": "filter",
+      "type": "rect",
+      "x": 260,
+      "y": 160,
+      "w": 160,
+      "h": 80,
+      "label": "Filter",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center"
+      }
+    },
+    {
+      "id": "uv",
+      "type": "round",
+      "x": 500,
+      "y": 160,
+      "w": 160,
+      "h": 80,
+      "label": "UV disinfection",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center"
+      }
+    },
+    {
+      "id": "res",
+      "type": "cylinder",
+      "x": 780,
+      "y": 140,
+      "w": 80,
+      "h": 120,
+      "label": "Reservoir",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#c9e4f2",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center"
+      }
+    },
+    {
+      "id": "check",
+      "type": "diamond",
+      "x": 940,
+      "y": 140,
+      "w": 200,
+      "h": 120,
+      "label": "Pressure sufficient?",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#fde9b8",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center"
+      }
+    },
+    {
+      "id": "zone",
+      "type": "hexagon",
+      "x": 1240,
+      "y": 160,
+      "w": 160,
+      "h": 80,
+      "label": "Supply zone",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#cfe8d5",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center"
+      }
+    },
+    {
+      "id": "pump",
+      "type": "rect",
+      "x": 960,
+      "y": 360,
+      "w": 160,
+      "h": 80,
+      "label": "Booster pump",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#d5d8f5",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center"
+      }
+    },
+    {
+      "id": "level",
+      "type": "para",
+      "x": 740,
+      "y": 360,
+      "w": 160,
+      "h": 80,
+      "label": "Water level",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": {
+        "node": "spring",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "filter",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled"
+      }
+    },
+    {
+      "id": "e2",
+      "from": {
+        "node": "filter",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "uv",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled"
+      }
+    },
+    {
+      "id": "e3",
+      "from": {
+        "node": "uv",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "res",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled"
+      }
+    },
+    {
+      "id": "e4",
+      "from": {
+        "node": "res",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "check",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled"
+      }
+    },
+    {
+      "id": "e5",
+      "from": {
+        "node": "check",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "zone",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "Yes",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled"
+      }
+    },
+    {
+      "id": "e6",
+      "from": {
+        "node": "check",
+        "side": "bottom",
+        "index": 0
+      },
+      "to": {
+        "node": "pump",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "No",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled"
+      }
+    },
+    {
+      "id": "e7",
+      "from": {
+        "node": "pump",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "zone",
+        "side": "bottom",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled"
+      }
+    },
+    {
+      "id": "e8",
+      "from": {
+        "node": "res",
+        "side": "bottom",
+        "index": 0
+      },
+      "to": {
+        "node": "level",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "dashed",
+        "startHead": "none",
+        "endHead": "open"
+      }
+    }
+  ]
+}
