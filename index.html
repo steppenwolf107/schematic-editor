@@ -48,7 +48,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (hover:hover){.btn:hover:not(:disabled):not(.main):not([aria-pressed=true]){background:var(--hover)}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 #zoomv{min-width:58px;font-variant-numeric:tabular-nums}
-#palette{width:7.4rem;border-right:1px solid var(--line);overflow-y:auto;padding:6px}
+#palette{width:8.2rem;border-right:1px solid var(--line);overflow-y:auto;padding:6px}
 .tile{width:100%;min-height:58px;border:0;border-radius:8px;background:none;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:3px;padding:6px 2px;cursor:grab;touch-action:pan-y;font-size:.86rem;color:var(--muted)}
 .set{width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:none;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:0 2px 0 6px;font-size:.86rem;font-weight:600;text-align:left;cursor:pointer}
@@ -76,6 +76,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .two .f input[type=number]{width:5rem}
 .two .f>span{flex:none}
+.seg{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px}
+.seg button{min-width:48px;height:44px;padding:0 4px;border:1px solid var(--line);border-radius:8px;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+@media (hover:hover){.seg button:hover:not([aria-pressed=true]){background:var(--hover)}}
+.seg .ln{width:40px;height:20px}.seg.st{display:grid;grid-template-columns:1fr 1fr}.seg.st button{justify-content:flex-start;padding:0 9px;font-size:.93rem}.seg.st svg{width:24px;height:16px;flex:none}
+.dot{width:24px;height:24px;border-radius:50%;border:1px solid var(--muted);display:block}
+.pk{flex-direction:column;gap:1px!important}.pk small{font-size:.76rem;line-height:1.1;color:var(--muted)}.pk svg.ln{width:38px;height:20px}.pk .dot{width:20px;height:20px}#sel .pk[aria-expanded=true]{background:var(--accent-soft);color:var(--accent)}
+#pop{flex-basis:100%;border-top:1px solid var(--line);margin-top:3px;padding:8px 6px 2px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;justify-content:center}
+#pop .seg{justify-content:center}.cust input{width:48px;height:44px;border:1px solid var(--line);border-radius:8px;padding:6px;background:none;cursor:pointer}
 .sw{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin:2px 0 6px}
 .sw button{height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
 .sw i{width:26px;height:26px;border-radius:50%;border:1px solid var(--muted);display:block}
@@ -83,9 +92,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .acts .btn{border:1px solid var(--line);font-size:.93rem}
 .help{color:var(--muted);font-size:.93rem;margin:6px 0}
 .help b{color:var(--ink);font-weight:600}
-#sel{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;
+#sel{position:absolute;top:10px;left:0;right:0;margin:0 auto;width:fit-content;display:flex;flex-wrap:wrap;justify-content:center;
   background:var(--chrome);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:3px;max-width:calc(100% - 16px)}
 #sel .btn{padding:0 9px}
+#sel:has(#pop){max-width:min(46rem,calc(100% - 16px))}
 #hint{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none;padding:24px;gap:10px}
 #hint p{margin:0;font-size:1.15rem;max-width:26rem;color:var(--muted)}
 #hint strong{color:var(--ink);font-size:1.4rem}
@@ -109,10 +119,11 @@ dialog .end{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 @media (max-width:900px){
   #panel{position:absolute;right:0;bottom:0;top:calc(53px + env(safe-area-inset-top));z-index:3;box-shadow:var(--shadow);max-width:88vw}
   #bar{gap:0;padding:4px}.sep{margin:0 2px}
+  .wideonly{display:none!important}
   #bar [data-a=zoomIn],#bar [data-a=zoomOut]{display:none}
 }
+@media (max-width:1520px){.lbl2{display:none}}
 @media (max-width:1300px){.lbl{display:none}}
-@media (max-width:1100px){.lbl2{display:none}}
 #print{display:none}
 @media print{
   html,body{height:auto;overflow:visible;background:#fff}
@@ -160,7 +171,8 @@ const STRINGS = { en: {
   theme:'Appearance', themeAuto:'follows the system', themeLight:'light', themeDark:'dark',
   palette:'Symbols panel', panel:'Properties panel',
   shapes:{rect:'Rectangle',round:'Rounded',ellipse:'Ellipse',diamond:'Decision',para:'In / out',cylinder:'Cylinder',hexagon:'Hexagon',text:'Text',frame:'Frame',
-    reservoir:'Reservoir',spring:'Spring',well:'Well',pump:'Pump',valve:'Valve',prv:'Pressure reducer',check:'Check valve',meter:'Flow meter',hydrant:'Hydrant',
+    reservoir:'Reservoir',spring:'Spring',well:'Pumping station',pump:'Pump',valve:'Valve',prv:'Pressure reducer',check:'Check valve',meter:'Water meter',hydrant:'Hydrant',
+    fireflap:'Fire flap',zone:'Pressure zone',shaft:'Shaft',info:'Info box',joint:'T-joint',legend:'Legend',
     lane:'Lane',start:'Start',end:'End',gateX:'Either / or',gateP:'In parallel',doc:'Document',class:'Class',system:'System',actor:'User',cloud:'Cloud'},
   sets:{basic:'Basic',water:'Water supply',process:'Process',data:'Data model',system:'Systems',org:'Organisation'},
   laneTitle:'Role', className:'ClassName', addLane:'Add lane below', rotate:'Rotate', brush:'Copy style', brushTip:'Copy style, then click other symbols or arrows', brushOn:'Click the targets for this style. Esc ends it.',
@@ -201,9 +213,60 @@ const STRINGS = { en: {
   nothing:'There is nothing to export yet',
   format:'Format', area:'Area', whole:'Whole diagram', selection:'Selection', scale:'Resolution', margin:'Margin', background:'Background',
   white:'White', transparent:'Transparent', paper:'Paper', orientation:'Orientation', portrait:'Portrait', landscape:'Landscape', print:'Print', cancel:'Cancel',
-  portTip:'Drag to connect, click to add an aligned symbol', textKeys:'Ctrl+Enter or a click outside finishes the text'
+  portTip:'Drag to connect, click to add an aligned symbol', textKeys:'Ctrl+Enter or a click outside finishes the text',
+  language:'Language', legend:'Legend', status:'Status', existing:'Existing', planned:'Planned', removed:'To be removed', third:'Third party',
+  joinHelp:'Drop an arrow end on a line to join the two.', lineStyle:'Line', lineWidth:'Thickness', lineColor:'Colour', custom:'Other colour',
+  chambers:'Chambers', br:'Supply reserve BR per chamber (m³)', lr:'Fire reserve LR per chamber (m³)', elevLR:'Level of fire reserve (m)', pumps:'Pumps',
+  elevTop:'Upper elevation (m)', elevLow:'Lower elevation (m)', head:'Water level supplying it (m)', headHelp:'With a water level, the zone shows the static pressure at its upper and lower edge.',
+  note:'Measure above', note2:'Measure below', rich:'Special text: A_{0+3} lowers, m^{3} raises, ~~600~~ strikes through.', scaleLo:'Lowest line (m)', scaleHi:'Highest line (m)'
+}, de: {
+  untitled:'Unbenanntes Diagramm', newDoc:'Neu', open:'Öffnen', save:'Speichern', exportBtn:'Exportieren',
+  undo:'Rückgängig', redo:'Wiederholen', select:'Auswählen', hand:'Ansicht verschieben', multi:'Zur Auswahl hinzufügen',
+  zoomOut:'Verkleinern', zoomIn:'Vergrössern', zoomReset:'Auf 100 % zurücksetzen', fit:'Diagramm einpassen', fitSel:'Auswahl vergrössern',
+  grid:'Raster', snap:'Einrasten', gridTip:'Raster ein- oder ausblenden', snapTip:'Am Raster einrasten',
+  theme:'Darstellung', themeAuto:'wie das System', themeLight:'hell', themeDark:'dunkel', palette:'Symbolleiste', panel:'Eigenschaften',
+  shapes:{rect:'Rechteck',round:'Abgerundet',ellipse:'Ellipse',diamond:'Entscheid',para:'Ein-/Ausgabe',cylinder:'Zylinder',hexagon:'Sechseck',text:'Text',frame:'Rahmen',
+    reservoir:'Reservoir',spring:'Quelle',well:'Pumpwerk',pump:'Pumpe',valve:'Schieber',prv:'Druckreduktor',check:'Rückschlag\u00adklappe',meter:'Wassermesser',hydrant:'Hydrant',
+    fireflap:'Löschklappe',zone:'Druckzone',shaft:'Schacht',info:'Infokasten',joint:'T-Stück',legend:'Legende',
+    lane:'Bahn',start:'Start',end:'Ende',gateX:'Entweder / oder',gateP:'Parallel',doc:'Dokument',class:'Klasse',system:'System',actor:'Person',cloud:'Cloud'},
+  sets:{basic:'Grundformen',water:'Wasser\u00adversorgung',process:'Prozess',data:'Daten\u00admodell',system:'Systeme',org:'Organisation'},
+  laneTitle:'Rolle', className:'Klassenname', addLane:'Bahn darunter einfügen', rotate:'Drehen', brush:'Stil kopieren', brushTip:'Stil kopieren, dann andere Symbole oder Pfeile anklicken', brushOn:'Ziele für diesen Stil anklicken. Esc beendet.',
+  font:'Schrift', fontDefault:'Wie Diagramm', systemFont:'Systemschrift', bold:'Fett', italic:'Kursiv', type:'Typ', labelSide:'Beschriftung', auto:'Automatisch', below:'Unten', above:'Oben',
+  jumps:'Bogen bei Kreuzungen', avoid:'Pfeile umgehen Symbole', labelFrom:'Text am Anfang', labelTo:'Text am Ende',
+  one:'Eins (Strich)', many:'Viele (Krähenfuss)', triangle:'Leeres Dreieck', diamondOpen:'Leere Raute',
+  scaleT:'Höhenskala', scaleOn:'Höhen anzeigen', scaleBase:'Höhe der Nulllinie (m)', scalePer:'Meter pro 100 px', elevation:'Höhe (m ü. M.)', masl:'m ü. M.',
+  elevHelp:'Ein Symbol mit Höhe bleibt beim Verschieben auf dieser Höhe. Feld leeren, um es zu lösen.', diff:'Höhendifferenz', bar:'bar Ruhedruck',
+  tree:'Als Baum anordnen', treeDown:'Von oben nach unten', treeRight:'Von links nach rechts', noTree:'Es gibt keine verbundenen Symbole zum Anordnen', arranged:'Symbole angeordnet',
+  newTitle:'Neues Diagramm', templates:'Vorlage wählen', tpl:{blank:'Leer',flow:'Flussdiagramm',hydro:'Funktionsschema Wasser',swim:'Prozess mit Bahnen',data:'Datenmodell',sys:'System- und Datenfluss',org:'Organigramm'},
+  frameTitle:'Rahmen', textLabel:'Text',
+  alignL:'Links ausrichten', alignC:'Mitten auf eine senkrechte Linie', alignR:'Rechts ausrichten', alignT:'Oben ausrichten', alignM:'Mitten auf eine waagrechte Linie', alignB:'Unten ausrichten',
+  distH:'Gleiche waagrechte Abstände', distV:'Gleiche senkrechte Abstände', sameSize:'Gleich gross wie das grösste', tidy:'Aufräumen', tidyTip:'Am Raster einrasten und fast ausgerichtete Symbole gerade stellen',
+  editText:'Text bearbeiten', duplicate:'Duplizieren', del:'Löschen', copy:'Kopieren', cut:'Ausschneiden', paste:'Einfügen', group:'Gruppieren', ungroup:'Gruppe auflösen', lock:'Sperren', unlock:'Entsperren',
+  forward:'Nach vorne', backward:'Nach hinten', resetRoute:'Verlauf zurücksetzen', swap:'Richtung umkehren',
+  diagram:'Diagramm', title:'Titel', gridSize:'Rasterweite', showGrid:'Raster anzeigen', snapGrid:'Am Raster einrasten',
+  symbol:'Symbol', symbols:'Symbole', arrow:'Pfeil', arrows:'Pfeile', selected:'ausgewählt', position:'Position und Grösse', fill:'Füllung', noFill:'Keine Füllung', border:'Rand', color:'Farbe', width:'Breite', style:'Art',
+  text:'Text', size:'Grösse', align:'Ausrichtung', left:'Links', center:'Mitte', right:'Rechts', top:'Oben', bottom:'Unten',
+  ports:'Anschlusspunkte pro Seite', solid:'Durchgezogen', dashed:'Gestrichelt', dotted:'Gepunktet', route:'Verlauf', orthogonal:'Rechtwinklig', straight:'Gerade', curved:'Gebogen', label:'Beschriftung',
+  headStart:'Anfang', headEnd:'Ende', none:'Ohne', open2:'Offen', filled:'Gefüllt', diamond:'Raute', circle:'Kreis', actions:'Aktionen', helpTitle:'So geht es',
+  help:[['Verbinden','Von einem Anschlusspunkt zu einem anderen Symbol ziehen.'],['Anfügen','Einen Anschlusspunkt anklicken. Ein ausgerichtetes, verbundenes Symbol entsteht.'],
+    ['Ausrichten','Orange Linien zeigen gleiche Kanten, Mitten und Abstände. Bei mehreren ausgewählten Symbolen erscheinen die Werkzeuge zum Ausrichten.'],
+    ['Text','Symbol oder Pfeil auswählen und schreiben. Doppelklick bearbeitet den bestehenden Text.'],['Ansicht','Mit zwei Fingern, dem Mausrad oder Leertaste und Ziehen. Zoomen mit zwei Fingern oder Ctrl und Mausrad.'],['Frei platzieren','Beim Ziehen Alt gedrückt halten.']],
+  emptyTitle:'Mit einem Symbol beginnen', empty:'Ein Symbol von links auf das Raster ziehen. Es rastet an den Rasterpunkten ein.', example:'Beispiel öffnen', tapPlace:'Auf die Zeichenfläche klicken, um das Symbol zu platzieren',
+  locked:'Gesperrte Symbole wurden nicht verändert', cleared:'Neues Diagramm begonnen', opened:'Diagramm geöffnet', saved:'Datei gespeichert',
+  offGrid:'Einige Symbole liegen nicht auf dem neuen Raster', snapAll:'Alle einrasten', tidied:'Symbole aufgeräumt', alreadyTidy:'Es ist bereits alles aufgeräumt', routeReset:'Verlauf zurückgesetzt',
+  storeFail:'Automatisches Speichern ist hier nicht möglich. Bitte als Datei speichern.', errRead:'Die Datei konnte nicht geöffnet werden. ', errJson:'Sie ist keine gültige JSON-Datei.', errFormat:'Sie ist kein Diagramm aus diesem Editor.',
+  errVersion:'Sie wurde mit einer neueren Version dieses Editors erstellt.', errNode:'Ein Symbol darin ist beschädigt: ', errEdge:'Ein Pfeil darin ist beschädigt: ', errBig:'Das Bild würde zu gross. Bitte eine tiefere Auflösung wählen.', errPng:'Das Bild konnte nicht erstellt werden. Bitte eine tiefere Auflösung oder SVG wählen.',
+  nothing:'Es gibt noch nichts zu exportieren', format:'Format', area:'Bereich', whole:'Ganzes Diagramm', selection:'Auswahl', scale:'Auflösung', margin:'Abstand zum Rand', background:'Hintergrund', white:'Weiss', transparent:'Transparent', paper:'Papier', orientation:'Ausrichtung', portrait:'Hochformat', landscape:'Querformat', print:'Drucken', cancel:'Abbrechen',
+  portTip:'Ziehen zum Verbinden, klicken für ein ausgerichtetes Symbol', textKeys:'Ctrl+Enter oder ein Klick daneben beendet den Text',
+  language:'Sprache', legend:'Legende', status:'Status', existing:'Bestehend', planned:'Geplant', removed:'Aufheben', third:'Dritte',
+  joinHelp:'Ein Pfeilende auf eine Leitung ziehen, um beide zu verbinden.', lineStyle:'Linie', lineWidth:'Stärke', lineColor:'Farbe', custom:'Andere Farbe',
+  chambers:'Kammern', br:'Brauchreserve BR pro Kammer (m³)', lr:'Löschreserve LR pro Kammer (m³)', elevLR:'Höhe der Löschreserve (m ü. M.)', pumps:'Pumpen',
+  elevTop:'Obere Höhe (m ü. M.)', elevLow:'Untere Höhe (m ü. M.)', head:'Speisender Wasserspiegel (m ü. M.)', headHelp:'Mit einem Wasserspiegel zeigt die Zone den Ruhedruck am oberen und unteren Rand.',
+  note:'Massnahme oben', note2:'Massnahme unten', rich:'Spezieller Text: A_{0+3} stellt tief, m^{3} stellt hoch, ~~600~~ streicht durch.', scaleLo:'Tiefste Linie (m ü. M.)', scaleHi:'Höchste Linie (m ü. M.)'
 }};
-const T = STRINGS.en;
+let lang = (()=>{ try { const l=localStorage.getItem('schematic-lang'); if (STRINGS[l]) return l; } catch {} return /^de/i.test(navigator.language||'')?'de':'en'; })();
+let T = STRINGS[lang];
+const L2 = (en,de) => lang==='de'?de:en;
 
 /* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
@@ -223,23 +286,28 @@ const INK = '#1f2937';
 const NODE_STYLE = {fill:'#ffffff',stroke:INK,width:1.5,dash:'solid',text:INK,size:14,align:'center',font:'',bold:false,italic:false};
 const EDGE_STYLE = {stroke:INK,width:1.5,dash:'solid',startHead:'none',endHead:'filled',size:13,font:'',bold:false,italic:false};
 const SHAPES = {rect:[160,80],round:[160,80],ellipse:[160,80],diamond:[160,80],para:[160,80],cylinder:[80,120],hexagon:[160,80],text:[160,40],frame:[400,240],
-  reservoir:[120,80],spring:[40,40],well:[40,40],pump:[40,40],valve:[40,40],prv:[40,40],check:[40,40],meter:[40,40],hydrant:[40,40],
+  reservoir:[240,120],spring:[80,80],well:[160,120],fireflap:[40,40],zone:[480,200],shaft:[160,80],info:[200,80],joint:[40,40],legend:[400,120],pump:[40,40],valve:[40,40],prv:[40,40],check:[40,40],meter:[40,40],hydrant:[40,40],
   lane:[960,160],start:[40,40],end:[40,40],gateX:[80,80],gateP:[80,80],doc:[120,80],class:[200,120],system:[160,80],actor:[80,80],cloud:[160,80]};
-const SETS = {basic:['rect','round','ellipse','diamond','para','cylinder','hexagon','text','frame'],water:['reservoir','spring','well','pump','valve','prv','check','meter','hydrant'],
+const SETS = {basic:['rect','round','ellipse','diamond','para','cylinder','hexagon','text','frame'],water:['zone','reservoir','spring','well','pump','check','meter','fireflap','prv','valve','hydrant','joint','shaft','info','legend'],
   process:['lane','start','round','gateX','gateP','doc','end'],data:['class','frame','text'],system:['system','cylinder','doc','actor','cloud','round'],org:['rect','round','actor']};
-const CONT = new Set(['frame','lane']);                         /* contain other symbols */
-const OUT = new Set(['reservoir','spring','well','pump','valve','prv','check','meter','hydrant','start','end','gateX','gateP','actor']); /* label outside */
-const ROT = new Set(['pump','valve','prv','check','meter']);    /* two connections, can be rotated */
-const NEXT = {frame:'rect',start:'round',end:'round',gateX:'round',gateP:'round',actor:'system'};
+const CONT = new Set(['frame','lane','zone','shaft']);                         /* contain other symbols */
+const OUT = new Set(['reservoir','spring','well','pump','valve','prv','check','meter','hydrant','start','end','gateX','gateP','actor','fireflap','shaft','joint']); /* label outside */
+const ROT = new Set(['pump','valve','prv','check','meter','fireflap']);    /* two connections, can be rotated */
+const NEXT = {zone:'valve',shaft:'valve',info:'valve',reservoir:'valve',spring:'valve',well:'check',frame:'rect',start:'round',end:'round',gateX:'round',gateP:'round',actor:'system'};
 const SIDES = ['top','right','bottom','left'];
 const DIR = {right:{x:1,y:0},bottom:{x:0,y:1},left:{x:-1,y:0},top:{x:0,y:-1}};
 const OPP = {top:'bottom',bottom:'top',left:'right',right:'left'};
-const MULTI_PORT = new Set(['rect','round','frame','class','system']);
+const MULTI_PORT = new Set(['rect','round','frame','class','system','zone','info','reservoir']);
+const WATER = new Set(SETS.water);
+const BLUE = '#2478b8', RED = '#d42a24', GREEN = '#2f8f3e', AQUA = '#9bdcf5';
+const STATUS = {existing:BLUE,planned:RED,removed:BLUE,third:GREEN};
+const PIPE = {stroke:BLUE,width:2,endHead:'none'};
+const LINE_COLORS = [INK,'#6b7280',BLUE,RED,GREEN,'#d97706','#7c3aed'], WIDTHS = [1,1.5,2,3,5];
 const DASH = ['solid','dashed','dotted'], HEADS = ['none','open','filled','diamond','circle','triangle','diamondOpen','one','many'], ROUTES = ['orthogonal','straight','curved'];
 const SWATCH = ['#ffffff','#e5e7eb','#fde9b8','#fbd3c4','#cfe8d5','#c9e4f2','#d5d8f5','#f3d3e4'];
 
 /* ---------- State ---------- */
-const emptyDoc = () => ({version:2,title:T.untitled,font:'arial',grid:{size:20,visible:true,snap:true},options:{jumps:true,avoid:true},scale:{on:false,base:500,per:25},nodes:[],edges:[]});
+const emptyDoc = () => ({version:2,title:T.untitled,font:'arial',grid:{size:20,visible:true,snap:true},options:{jumps:true,avoid:true},scale:{on:false,base:500,per:25,lo:null,hi:null},nodes:[],edges:[]});
 let doc = emptyDoc();
 let nodeMap = new Map(), edgeMap = new Map(), geo = new Map();
 const nodeEl = new Map(), edgeEl = new Map();
@@ -261,21 +329,30 @@ function reindex(){ nodeMap = new Map(doc.nodes.map(n=>[n.id,n])); edgeMap = new
 
 /* ---------- Elevations: y = 0 is the zero line of the scale ---------- */
 const elevToY = m => (doc.scale.base-m)/doc.scale.per*100, yToElev = y => doc.scale.base-y*doc.scale.per/100;
-const refOff = n => n.type==='reservoir' ? n.h*.3 : n.h/2;      /* water level or centre */
+const refOff = n => n.type==='reservoir' ? n.h*.3 : n.type==='well' ? n.h*.4 : n.type==='zone' ? 0 : n.h/2;   /* water level, upper edge or centre */
 const pinned = n => doc.scale.on && typeof n.elev==='number';
-function pinAll(){ if (doc.scale.on) for (const n of doc.nodes) if (pinned(n)) n.y = r2(elevToY(n.elev)-refOff(n)); }
+function pinAll(){
+  for (const n of doc.nodes){
+    if (n.type==='legend') n.h = legendLayout(n).h;
+    if (n.type==='zone'&&pinned(n)&&typeof n.elevLow==='number'&&n.elevLow<n.elev) n.h = Math.max(20,r2((n.elev-n.elevLow)/doc.scale.per*100));
+    if (pinned(n)) n.y = r2(elevToY(n.elev)-refOff(n));
+  }
+}
 
 /* ---------- Connection points ---------- */
 const skew = n => Math.min(40, n.w/4);
-const sidesOf = n => n.type==='text'||n.type==='lane' ? [] : ROT.has(n.type) ? ((n.rot||0)%2?['top','bottom']:['left','right']) : SIDES;
+const sidesOf = n => n.type==='text'||n.type==='lane'||n.type==='legend' ? [] : n.type==='joint' ? ['top'] : ROT.has(n.type) ? ((n.rot||0)%2?['top','bottom']:['left','right']) : SIDES;
 function portCount(n, side){
   if (!sidesOf(n).includes(side)) return 0;
+  if (n.type==='well'&&side==='top') return clamp(n.pumps||1,1,3);
   return MULTI_PORT.has(n.type) ? clamp(n.ports[side]||1,1,5) : 1;
 }
 function portPos(n, side, index){
+  if (n.type==='joint') return {x:n.x+n.w/2,y:n.y+n.h/2};
   const c = portCount(n, side)||1, i = clamp(index|0,0,c-1), horiz = side==='top'||side==='bottom';
   const len = horiz ? n.w : n.h, start = horiz ? n.x : n.y;
   let list = Array.from({length:c},(_,k)=>start+len*(k+1)/(c+1));
+  if (n.type==='well'&&horiz) list = list.map((_,k)=>start+len*(2*k+1)/(2*c));
   if (c>1){
     const s = list.map(snapv);
     if (new Set(s).size===c && s[0]>start && s[c-1]<start+len) list = s;
@@ -288,6 +365,7 @@ function portPos(n, side, index){
 function* portsOf(n){ for (const side of SIDES) for (let i=0;i<portCount(n,side);i++) yield {node:n.id,side,index:i,...portPos(n,side,i)}; }
 function endInfo(end){
   const n = end.node && nodeMap.get(end.node);
+  if (n?.type==='joint') return {p:portPos(n),dir:null,node:null,joint:n};
   return n ? {p:portPos(n,end.side,end.index),dir:DIR[end.side],node:n} : {p:{x:end.x||0,y:end.y||0},dir:null,node:null};
 }
 
@@ -313,7 +391,7 @@ const inBox = (n,p) => p.x>n.x&&p.x<n.x+n.w&&p.y>n.y&&p.y<n.y+n.h;
 /* Finds a route around the connected symbols, then adds every other symbol that is in the way and tries again. */
 function route(a, b){
   const m = stubLen(), along = (d,from,to) => (to.x-from.x)*d.x+(to.y-from.y)*d.y, off = (d,f,t) => Math.abs((t.x-f.x)*d.y)+Math.abs((t.y-f.y)*d.x);
-  const others = doc.options.avoid ? doc.nodes.filter(n=>n!==a.node&&n!==b.node&&!CONT.has(n.type)&&n.type!=='text'&&!inBox(n,a.p)&&!inBox(n,b.p)) : [];
+  const others = doc.options.avoid ? doc.nodes.filter(n=>n!==a.node&&n!==b.node&&(!CONT.has(n.type)||n.type==='zone')&&n.type!=='text'&&n.type!=='joint'&&!inBox(n,a.p)&&!inBox(n,b.p)) : [];
   const hits = pts => others.filter(n=>{ for (let i=1;i<pts.length;i++){ const p=pts[i-1],q=pts[i]; if (Math.max(p.x,q.x)>n.x+.5&&Math.min(p.x,q.x)<n.x+n.w-.5&&Math.max(p.y,q.y)>n.y+.5&&Math.min(p.y,q.y)<n.y+n.h-.5) return true; } return false; });
   let la = m, lb = m;
   if (a.dir && b.dir && a.dir.x===-b.dir.x && a.dir.y===-b.dir.y){
@@ -436,6 +514,18 @@ function labelPoint(e,g){
 /* ---------- Drawing: the same markup is used on screen and in exports ---------- */
 const mctx = document.createElement('canvas').getContext('2d');
 const wrapCache = new Map();
+/* Inline marks: _{low} ^{high} ~~struck through~~ */
+const RICH = /([_^])\{([^}]*)\}|~~(.+?)~~/g;
+const plain = s => s.replace(RICH,(m,k,t,u)=>t??u);
+function rich(l,size,C){
+  let out='', at=0, back=0; const put = (t,a='') => { if (t){ out+=(a||back)?`<tspan${back?` dy="${r2(back)}"`:''}${a}>${t}</tspan>`:t; back=0; } };
+  for (const m of l.matchAll(RICH)){
+    put(esc(l.slice(at,m.index))); at=m.index+m[0].length;
+    if (m[3]) put(esc(m[3]),` text-decoration="line-through"`);
+    else { const d=size*(m[1]==='_'?.22:-.36)+back; back=0; if (m[2]) out+=`<tspan dy="${r2(d)}" font-size="${r2(size*.7)}">${esc(m[2])}</tspan>`; back=-size*(m[1]==='_'?.22:-.36); }
+  }
+  put(esc(l.slice(at))); return out;
+}
 const fontCss = st => (FONTS[st.font]||FONTS[doc.font]||FONTS.arial)[1];
 const setFont = st => { mctx.font = `${st.italic?'italic ':''}${st.bold?'bold ':''}${st.size}px ${fontCss(st)}`; };
 const fontAttr = st => `font-family="${fontCss(st)}" font-size="${st.size}"${st.bold?' font-weight="bold"':''}${st.italic?' font-style="italic"':''}`;
@@ -443,7 +533,7 @@ function wrapText(text,width,st){
   const key = [text,Math.round(width),st.size,!!st.bold,!!st.italic,fontCss(st)].join('\u0001');
   if (wrapCache.has(key)) return wrapCache.get(key);
   setFont(st);
-  const w = s => mctx.measureText(s).width, lines = [];
+  const w = s => mctx.measureText(plain(s)).width, lines = [];
   for (const para of String(text).split('\n')){
     let line = '';
     for (let word of para.split(' ')){
@@ -480,12 +570,14 @@ function shapeMarkup(n,C,live){
   const letter = t => `<text x="${w/2}" y="${r2(h/2+Math.min(w,h)*.19)}" font-family="${FONT}" font-size="${r2(Math.min(w,h)*.52)}" font-weight="bold" text-anchor="middle" ${full}>${t}</text>`;
   if (ROT.has(n.type)){
     const o = n.rot||0, W = o%2?h:w, H = o%2?w:h, k = Math.min(H/2,W*.36), t=H/2-k, u=H/2+k, R=Math.min(W,H)/2; let m;
-    if (n.type==='pump') m = `<ellipse cx="${W/2}" cy="${H/2}" rx="${W/2}" ry="${H/2}" ${a}/>`+poly([[W*.3,H*.2],[W,H/2],[W*.3,H*.8]],full);
-    else if (n.type==='meter') m = `<ellipse cx="${W/2}" cy="${H/2}" rx="${W/2}" ry="${H/2}" ${a}/>`;
-    else if (n.type==='check') m = poly([[0,t],[W*.82,H/2],[0,u]])+`<path d="M${r2(W*.82)} ${r2(t)}V${r2(u)}M${r2(W*.82)} ${H/2}H${W}" ${line}/>`;
-    else { m = poly([[0,t],[W/2,H/2],[0,u]])+poly([[W,t],[W/2,H/2],[W,u]],n.type==='prv'?a.replace(/fill="[^"]*"/,`fill="${ink}"`):a);
-      if (n.type==='prv') m += `<path d="M${W/2} ${H/2}V${r2(H/2-R*.95)}M${r2(W*.32)} ${r2(H/2-R*.95)}H${r2(W*.68)}" ${line}/>`; }
-    return hit+(o?`<g transform="translate(${w/2} ${h/2}) rotate(${o*90}) translate(${-W/2} ${-H/2})">${m}</g>`:m)+(n.type==='meter'?letter('Q'):'');
+    const B = (y,h2) => `<rect y="${r2(y)}" width="${W}" height="${r2(h2)}" rx="2.5" ${a}/>`;
+    if (n.type==='pump') m = `<ellipse cx="${W/2}" cy="${H/2}" rx="${W/2}" ry="${H/2}" ${a}/>`+poly([[W*.28,H*.2],[W*.96,H/2],[W*.28,H*.8]],`${full} stroke="${ink}" stroke-width="1" stroke-linejoin="round"`);
+    else if (n.type==='meter') m = B(H*.2,H*.6)+poly([[W,H*.2],[W,H*.8],[0,H*.8]],full);
+    else if (n.type==='prv') m = B(H*.2,H*.6)+poly([[0,H*.2],[W,H/2],[0,H*.8]],full);
+    else if (n.type==='check') m = B(H*.1,H*.8)+`<path d="M${r2(W*.27)} ${r2(H*.33)}L${r2(W*.8)} ${r2(H*.74)}" ${line.replace(/stroke-width="[^"]*"/,`stroke-width="${s.width*1.4}"`)}/><circle cx="${r2(W*.24)}" cy="${r2(H*.3)}" r="${r2(R*.17)}" fill="${C(s.fill==='none'?'#ffffff':s.fill)}" stroke="${ink}" stroke-width="${s.width}" pointer-events="none"/>`;
+    else if (n.type==='fireflap') m = `<path d="M${W/2} ${H/2}V${r2(H*.2)}" ${line}/>`+poly([[0,H*.27],[W/2,H/2],[0,H*.73]])+poly([[W,H*.27],[W/2,H/2],[W,H*.73]])+`<rect x="${r2(W*.32)}" y="${r2(-H*.14)}" width="${r2(W*.36)}" height="${r2(H*.36)}" rx="2" ${a}/>`+poly([[W*.53,-H*.09],[W*.41,H*.06],[W*.49,H*.06],[W*.47,H*.17],[W*.59,H*.02],[W*.51,H*.02]],full);
+    else m = poly([[0,t],[W/2,H/2],[0,u]])+poly([[W,t],[W/2,H/2],[W,u]]);
+    return hit+(o?`<g transform="translate(${w/2} ${h/2}) rotate(${o*90}) translate(${-W/2} ${-H/2})">${m}</g>`:m);
   }
   switch (n.type){
     case 'round': return `<rect width="${w}" height="${h}" rx="${Math.min(18,h/2,w/2)}" ${a}/>`;
@@ -496,9 +588,14 @@ function shapeMarkup(n,C,live){
     case 'cylinder': {const r=cylR(n);return `<path d="M0 ${r}A${w/2} ${r} 0 0 1 ${w} ${r}V${h-r}A${w/2} ${r} 0 0 1 0 ${h-r}Z" ${a}/><path d="M0 ${r}A${w/2} ${r} 0 0 0 ${w} ${r}" ${line}/>`}
     case 'text': return hit;
     case 'lane': return `<rect width="${w}" height="${h}" ${a}/><path d="M40 0V${h}" ${line}/>`;
-    case 'reservoir': {const y=r2(h*.3),q=Math.min(7,h*.09);return `<rect width="${w}" height="${h}" fill="${C('#ffffff')}"${live?' pointer-events="all"':''}/><rect y="${y}" width="${w}" height="${r2(h-y)}" fill="${C(s.fill)}" pointer-events="none"/><rect width="${w}" height="${h}" ${a.replace(/fill="[^"]*"/,'fill="none"')}/><path d="M0 ${y}H${w}" ${line}/>`+poly([[w/2-q,y-q*1.5],[w/2+q,y-q*1.5],[w/2,y]],full)}
-    case 'spring': return hit+`<ellipse cx="${w/2}" cy="${h/2}" rx="${w/2}" ry="${h/2}" ${a.replace(/fill="[^"]*"/,`fill="${C('#ffffff')}"`)}/><path d="M0 ${h/2}A${w/2} ${h/2} 0 0 0 ${w} ${h/2}Q${w*.75} ${h*.34} ${w/2} ${h/2}T0 ${h/2}Z" fill="${C(s.fill)}" stroke="${ink}" stroke-width="${s.width}" stroke-linejoin="round" pointer-events="none"/>`;
-    case 'well': return hit+circ()+circ(Math.min(w,h)*.3,full);
+    case 'reservoir': case 'well': case 'spring': return tankMarkup(n,C,live,hit,ink,line,full,poly);
+    case 'zone': { const b=Math.min(22,w*.12,h*.22); return `<rect width="${w}" height="${h}" rx="4" ${a}/><rect x="${b}" y="${b}" width="${r2(w-2*b)}" height="${r2(h-2*b)}" rx="2" fill="${C('#ffffff')}" stroke="${ink}" stroke-opacity=".45" stroke-width="${r2(s.width*.4)}" pointer-events="none"/>`; }
+    case 'shaft': return `<rect width="${w}" height="${h}" rx="3" ${a}/>`;
+    case 'joint': return (live?`<circle cx="${w/2}" cy="${h/2}" r="13" fill="none" pointer-events="all"/>`:'')+`<circle cx="${w/2}" cy="${h/2}" r="${3+s.width}" ${full}/>`;
+    case 'info': { const q=infoLayout(n), rr=`stroke-width="${s.width}" pointer-events="none"`; return `<rect y="${q.top}" width="${w}" height="${r2(h-q.top-q.bot)}" ${a}/>`+(q.top?`<rect width="${w}" height="${q.top}" fill="${C('#fff5f4')}" stroke="${C(RED)}" ${rr}/>`:'')+(q.bot?`<rect y="${r2(h-q.bot)}" width="${w}" height="${q.bot}" fill="${C('#fff5f4')}" stroke="${C(RED)}" ${rr}/>`:''); }
+    case 'legend': { const q=legendLayout(n); return hit+(s.fill==='none'?'':`<rect width="${w}" height="${h}" rx="4" fill="${C(s.fill)}" pointer-events="none"/>`)+q.items.map(([k,t],i)=>{ const X=4+(i%q.cols)*q.cw, Y=36+Math.floor(i/q.cols)*34, st={...NODE_STYLE,...typeStyle(k)};
+      const g=k==='line'?`<path d="M0 14H28" stroke="${C(t[1])}" stroke-width="3" stroke-linecap="round"/>${t[2]?`<path d="M8 21L20 7" stroke="${C(RED)}" stroke-width="2"/>`:''}`:`<g transform="scale(.7)">${shapeMarkup({type:k,w:40,h:40,style:st,label:'',id:''},C)}</g>`;
+      return `<g pointer-events="none" transform="translate(${X} ${Y})">${g}<text x="40" y="19" font-family="${fontCss(s)}" font-size="13" fill="${C(s.text)}">${esc(k==='line'?t[0]:t)}</text></g>`; }).join(''); }
     case 'hydrant': return hit+circ()+letter('H');
     case 'start': return hit+circ();
     case 'end': return hit+circ(1,a.replace(/stroke-width="[^"]*"/,`stroke-width="${Math.max(3.5,s.width*2.6)}"`));
@@ -510,6 +607,46 @@ function shapeMarkup(n,C,live){
     case 'cloud': {const q=(x,y)=>r2(x*w)+' '+r2(y*h);return `<path d="M${q(.2,1)}C${q(-.0667,1)} ${q(-.0667,0)} ${q(.2,.3)}C${q(.28,-.1)} ${q(.72,-.1)} ${q(.8,.3)}C${q(1.0667,0)} ${q(1.0667,1)} ${q(.8,1)}Z" ${a}/>`}
     default: return `<rect width="${w}" height="${h}" ${a}/>`;
   }
+}
+/* Open tanks with walls, water, level mark and pumps */
+function tankMarkup(n,C,live,hit,ink,line,full,poly){
+  const {w,h,type,style:s} = n, small = Math.min(w,h)<70, t = small?3:Math.min(8,w*.06), water = C(s.fill), white = C('#ffffff');
+  const top = type==='spring'?h*.28:0, lev = type==='spring'?h*.5:type==='well'?h*.4:h*.3, base = small?3:Math.min(10,h*.09), num = v => Number(v).toFixed(2);
+  const c = type==='reservoir'?clamp(n.chambers||1,1,4):1, iw = (w-t*(c+1))/c, txt = (x,y,v,z=12) => `<text x="${r2(x)}" y="${r2(y)}" text-anchor="middle" font-family="${fontCss(s)}" font-size="${z}" fill="${C(s.text)}" pointer-events="none">${esc(v)}</text>`;
+  let m = hit, over = '';
+  for (let i=0;i<c;i++){
+    const x=t+i*(iw+t), mid=x+iw/2, bed=h-base, lr=type==='reservoir'&&(n.lr!=null||n.elevLR!=null)?Math.min((bed-lev)*.36,30):0;
+    m += `<rect x="${r2(x)}" y="${r2(top)}" width="${r2(iw)}" height="${r2(bed-top)}" fill="${white}" pointer-events="none"/><rect x="${r2(x)}" y="${r2(lev)}" width="${r2(iw)}" height="${r2(bed-lev)}" fill="${water}" pointer-events="none"/>`;
+    if (lr) m += `<rect x="${r2(x)}" y="${r2(bed-lr)}" width="${r2(iw)}" height="${r2(lr)}" fill="${ink}" fill-opacity=".28" pointer-events="none"/>`;
+    m += `<path d="M${r2(x)} ${r2(lev)}H${r2(x+iw)}" ${line}/>`;
+    if (small||type==='spring') continue;
+    const last = i===c-1, z=6; if (last) over += poly([[mid-z,lev-z*1.35],[mid+z,lev-z*1.35],[mid,lev-1]],full);
+    if (iw>50) over += [16,10,4].map((q,k)=>`<path d="M${r2(mid-q)} ${r2(lev+4+k*3.5)}H${r2(mid+q)}" stroke="${ink}" stroke-width="1" pointer-events="none"/>`).join('');
+    if (last&&typeof n.elev==='number'&&lev>=30) over += txt(mid,lev-12,num(n.elev),11);
+    if (type==='reservoir'&&iw>50){ const body=bed-lr-lev;
+      if (n.br!=null) over += txt(mid,lev+Math.min(27,body*.5+11),'BR '+n.br);
+      if (n.lr!=null&&lr>=13) over += txt(mid,bed-lr/2+4.5,'LR '+n.lr);
+      if (last&&typeof n.elevLR==='number'&&body>=44){ over += txt(x+iw-18,bed-lr-9,num(n.elevLR),9)+poly([[x+iw-22.5,bed-lr-6.5],[x+iw-13.5,bed-lr-6.5],[x+iw-18,bed-lr]],full); } }
+  }
+  m += `<path d="M0 ${r2(top)}H${r2(t)}V${r2(h-base)}`+Array.from({length:c},(_,i)=>{const x=t+i*(iw+t)+iw;return `H${r2(x)}V${r2(top)}H${r2(x+t)}`+(i<c-1?`V${r2(h-base)}`:'')}).join('')+`V${h}H0Z" ${full}/>`;
+  if (type==='spring'){ const k=w/80; m += `<path d="M${r2(4*k)} ${r2(h*.02)}L${r2(34*k)} ${r2(h*.13)}Q${r2(43*k)} ${r2(h*.17)} ${r2(43*k)} ${r2(h*.29)}H${r2(36*k)}Q${r2(36*k)} ${r2(h*.23)} ${r2(31*k)} ${r2(h*.21)}L${r2(2*k)} ${r2(h*.1)}Z" fill="${white}" stroke="${ink}" stroke-width="${s.width}" stroke-linejoin="round" pointer-events="none"/><path d="M${r2(39.5*k)} ${r2(h*.32)}V${r2(lev)}" stroke="${water}" stroke-width="${r2(5*k)}" pointer-events="none"/>`; }
+  if (type==='well') for (let i=0,q=clamp(n.pumps||1,1,3);i<q;i++){ const X=portPos({...n,x:0},'top',i).x, r=Math.min(14,(h-base-lev)*.3,w/q*.35), Y=h-base-r-Math.max(3,(h-base-lev-2*r)*.25);
+    over += `<path d="M${r2(X)} 0V${r2(Y-r)}" ${line}/><circle cx="${r2(X)}" cy="${r2(Y)}" r="${r2(r)}" fill="${white}" stroke="${ink}" stroke-width="${s.width}" pointer-events="none"/>`+poly([[X-r*.68,Y+r*.5],[X+r*.68,Y+r*.5],[X,Y-r*.92]],full); }
+  return m+over;
+}
+/* Information box: measure above, title with details, measure below */
+function infoLayout(n){
+  const s=n.style, small={...s,size:Math.max(8,Math.round(s.size*.82))}, big={...s,size:Math.round(s.size*1.12)}, w=n.w-20, [t,...r]=String(n.label||'').split('\n');
+  const row = v => v?wrapText(v,w,small):null, a=row(n.note), b=row(n.note2), title=t?wrapText(t,w,big):{lines:[],word:0}, rest=r.length?wrapText(r.join('\n'),w,small):{lines:[],word:0}, lh=small.size*1.3, LH=big.size*1.25;
+  const top=a?r2(a.lines.length*lh+10):0, bot=b?r2(b.lines.length*lh+10):0;
+  return {top,bot,a,b,title,rest,small,big,lh,LH,need:top+bot+title.lines.length*LH+rest.lines.length*lh+14,word:Math.max(title.word,rest.word,a?.word||0,b?.word||0)+20};
+}
+/* The legend lists the symbols and states that occur in the diagram */
+function legendLayout(n){
+  const have = new Set(doc.nodes.map(m=>m.type)); let k = ['pump','check','meter','fireflap','prv','valve','hydrant'].filter(t=>have.has(t)); if (!k.length) k = ['pump','check','meter','fireflap','prv'];
+  const st = new Set([...doc.nodes,...doc.edges].map(m=>m.status).filter(Boolean)), items = k.map(t=>[t,T.shapes[t].replace('\u00ad','')]);
+  for (const q of ['existing','planned','removed','third']) if (st.size&&(st.has(q)||q==='existing')) items.push(['line',[T[q],STATUS[q],q==='removed']]);
+  const cols = Math.max(1,Math.floor(n.w/170)); return {items,cols,cw:n.w/cols,h:Math.max(80,Math.ceil((40+Math.ceil(items.length/cols)*34)/40)*40)};
 }
 const cylR = n => Math.min(14,n.h/5);
 /* First line: class name, other lines: attributes */
@@ -533,27 +670,36 @@ function innerBox(n){
 }
 /* Enlarges a symbol in grid steps until its text fits. The centre stays, so arrows stay straight. */
 function grow(n){
-  if (n.locked||!n.label||CONT.has(n.type)||OUT.has(n.type)) return;
+  if (n.locked||(!n.label&&n.type!=='info')||CONT.has(n.type)||OUT.has(n.type)||n.type==='legend') return;
   const st = 2*G();
   for (let i=0;i<80;i++){
     let wide, high;
-    if (n.type==='class'){ const c=classLayout(n); wide=c.word>n.w; high=c.need>n.h; }
+    if (n.type==='class'||n.type==='info'){ const c=(n.type==='info'?infoLayout:classLayout)(n); wide=c.word>n.w; high=c.need>n.h; }
     else { const b=innerBox(n), t=wrapText(n.label,Math.max(10,b.w),n.style); wide=t.word>b.w+.5; high=t.lines.length*n.style.size*1.25>b.h+.5; }
     if (wide&&n.w<800){ n.w+=st; n.x-=st/2; } else if (high&&n.h<4000){ n.h+=st; n.y-=st/2; } else break;
   }
 }
 /* Label outside a symbol: automatic placement uses the first side without an arrow */
 function outLabel(n){
-  const text = [n.label,pinned(n)?`${r2(n.elev)} ${T.masl}`:''].filter(Boolean).join('\n'); if (!text) return null;
+  const text = [n.label,pinned(n)&&!(['reservoir','well'].includes(n.type)&&n.h*(n.type==='well'?.4:.3)>=30)?`${r2(n.elev)} ${T.masl}`:''].filter(Boolean).join('\n'); if (!text) return null;
   const s=n.style, t=wrapText(text,Math.max(150,n.w),s), lh=s.size*1.25, H=t.lines.length*lh, u=used.get(n.id)||new Set();
   let side = n.labelSide; if (!side) side = ['bottom','top','right','left'].find(k=>!u.has(k))||'corner';
-  const p = {bottom:[n.w/2,n.h+4,'middle'],top:[n.w/2,-H-4,'middle'],right:[n.w+7,n.h/2-H/2,'start'],left:[-7,n.h/2-H/2,'end'],corner:[n.w+5,n.h/2+6,'start']}[side];
+  const gp = n.status==='removed'?9:4, p = {bottom:[n.w/2,n.h+gp,'middle'],top:[n.w/2,-H-gp,'middle'],right:[n.w+7,n.h/2-H/2,'start'],left:[-7,n.h/2-H/2,'end'],corner:[n.w+5,n.h/2+6,'start']}[side];
   return {lines:t.lines,lh,anchor:p[2],x:p[0],y:p[1],w:t.width,h:H,bx:p[2]==='middle'?p[0]-t.width/2:p[2]==='end'?p[0]-t.width:p[0]};
 }
 function textMarkup(n,C){
   const s = n.style, col = `fill="${C(s.text)}" pointer-events="none"`;
-  const spans = (lines,x,top,lh) => lines.map((l,i)=>l?`<tspan x="${r2(x)}" y="${r2(top+i*lh+lh/2+s.size*.35)}">${esc(l)}</tspan>`:'').join('');
+  const spans = (lines,x,top,lh) => lines.map((l,i)=>l?`<tspan x="${r2(x)}" y="${r2(top+i*lh+lh/2+s.size*.35)}">${rich(l,s.size,C)}</tspan>`:'').join('');
   if (OUT.has(n.type)){ const o=outLabel(n); return o?`<text ${fontAttr(s)} text-anchor="${o.anchor}" ${col}>${spans(o.lines,o.x,o.y,o.lh)}</text>`:''; }
+  if (n.type==='zone'){ /* name in the middle, elevations and pressure in the band */
+    const lh=s.size*1.25, {lines}=wrapText(n.label||'',n.w-70,s), b=Math.min(22,n.w*.12,n.h*.22), z=Math.min(12,b*.75), P=T.masl;
+    const hi = typeof n.elev==='number'?n.elev:doc.scale.on?yToElev(n.y):null, lo = typeof n.elevLow==='number'?n.elevLow:doc.scale.on?yToElev(n.y+n.h):null, bar = v => typeof n.head==='number'?`${((n.head-v)*.0981).toFixed(1)} bar`:'';
+    const row = (v,y) => v===null?'':`<text font-family="${fontCss(s)}" font-size="${r2(z)}" ${col}><tspan x="8" y="${r2(y)}">${v.toFixed(2)} ${P}</tspan></text>`+(bar(v)?`<text font-family="${fontCss(s)}" font-size="${r2(z)}" font-weight="bold" text-anchor="end" ${col}><tspan x="${n.w-8}" y="${r2(y)}">${bar(v)}</tspan></text>`:'');
+    return `<text ${fontAttr(s)} text-anchor="middle" ${col}>${spans(lines,n.w/2,n.h/2-lines.length*lh/2,lh)}</text>`+row(hi,b/2+z*.36)+row(lo,n.h-b/2+z*.36);
+  }
+  if (n.type==='legend') return `<text font-family="${fontCss(s)}" font-size="16" font-weight="bold" ${col}><tspan x="4" y="20">${esc(n.label||T.legend)}</tspan></text>`;
+  if (n.type==='info'){ const q=infoLayout(n), sp=(ls,y,lh,z,c)=>ls.length?`<text ${fontAttr(z)} fill="${C(c)}" pointer-events="none">${ls.map((l,i)=>l?`<tspan x="10" y="${r2(y+i*lh+lh/2+z.size*.35)}">${rich(l,z.size,C)}</tspan>`:'').join('')}</text>`:'';
+    return (q.a?sp(q.a.lines,5,q.lh,q.small,RED):'')+sp(q.title.lines,q.top+6,q.LH,q.big,s.text)+sp(q.rest.lines,q.top+7+q.title.lines.length*q.LH,q.lh,q.small,s.text)+(q.b?sp(q.b.lines,n.h-q.bot+5,q.lh,q.small,RED):''); }
   if (!n.label) return '';
   if (n.type==='class'){ const c=classLayout(n); return `<text ${fontAttr({...s,bold:true})} text-anchor="middle" ${col}>${spans(c.title,n.w/2,6,c.lh)}</text>`+(c.attrs.length?`<text ${fontAttr(s)} text-anchor="start" ${col}>${spans(c.attrs,10,c.head+5,c.lh)}</text>`:''); }
   const lh = s.size*1.25;
@@ -562,7 +708,7 @@ function textMarkup(n,C){
   const top = frame ? 8 : b.cy-lines.length*lh/2, [anchor,tx] = s.align==='left'?['start',b.x]:s.align==='right'?['end',b.x+b.w]:['middle',b.x+b.w/2];
   return `<text ${fontAttr(st)} text-anchor="${anchor}" ${col}>${spans(lines,tx,top,lh)}</text>`;
 }
-const nodeMarkup = (n,C,live) => shapeMarkup(n,C,live)+textMarkup(n,C);
+const nodeMarkup = (n,C,live) => shapeMarkup(n,C,live)+textMarkup(n,C)+(n.status==='removed'&&n.type!=='info'&&n.type!=='text'?`<path d="M-7 -7L${n.w+7} ${n.h+7}M${n.w+7} -7L-7 ${n.h+7}" stroke="${C(RED)}" stroke-width="2.5" stroke-linecap="round" fill="none" pointer-events="none"/>`:'');
 
 function headMarkup(type,p,q,s,C){
   const L = Math.hypot(p.x-q.x,p.y-q.y);
@@ -630,10 +776,13 @@ function edgeMarkup(e,g,C,live,jumps=g.jumps){
     const l = labelBox(e,g), bb = boxOf(P,40+l.w), mid = 'm-'+e.id.replace(/[^\w-]/g,'_');
     mask = `<mask id="${mid}" maskUnits="userSpaceOnUse" x="${r2(bb.x)}" y="${r2(bb.y)}" width="${r2(bb.w)}" height="${r2(bb.h)}"><rect x="${r2(bb.x)}" y="${r2(bb.y)}" width="${r2(bb.w)}" height="${r2(bb.h)}" fill="#fff"/><rect x="${r2(l.x)}" y="${r2(l.y)}" width="${r2(l.w)}" height="${r2(l.h)}" fill="#000"/></mask>`;
     ref = ` mask="url(#${mid})"`;
-    label = `<text ${fontAttr(s)} text-anchor="middle" fill="${C(s.stroke)}" pointer-events="none">`+l.lines.map((t,i)=>`<tspan x="${r2(l.cx)}" y="${r2(l.y+2+i*l.lh+s.size*.96)}">${esc(t)}</tspan>`).join('')+'</text>';
+    label = `<text ${fontAttr(s)} text-anchor="middle" fill="${C(s.stroke)}" pointer-events="none">`+l.lines.map((t,i)=>`<tspan x="${r2(l.cx)}" y="${r2(l.y+2+i*l.lh+s.size*.96)}">${rich(t,s.size,C)}</tspan>`).join('')+'</text>';
     if (live) label = `<rect data-label="1" x="${r2(l.x)}" y="${r2(l.y)}" width="${r2(l.w)}" height="${r2(l.h)}" fill="none" pointer-events="all"/>`+label;
   }
   for (const t of endTexts(e,g)) label += `<text ${fontAttr(s)} x="${r2(t.x)}" y="${r2(t.y)}" text-anchor="${t.end?'end':'start'}" fill="${C(s.stroke)}" pointer-events="none">${esc(t.text)}</text>`;
+  if (e.status==='removed'){ /* red strokes across the line */
+    let m=''; for (let i=1;i<n;i++){ const p=P[i-1],q=P[i],L=Math.hypot(q.x-p.x,q.y-p.y); if (L<30) continue; const k=Math.max(1,Math.round(L/110)); for (let j=0;j<k;j++){ const f=(j+.5)/k,x=p.x+(q.x-p.x)*f,y=p.y+(q.y-p.y)*f; m+=`M${r2(x-7)} ${r2(y-6)}L${r2(x+7)} ${r2(y+6)}`; } }
+    label += `<path d="${m||'M0 0'}" stroke="${C(RED)}" stroke-width="2.5" stroke-linecap="round" fill="none" pointer-events="none"/>`; }
   const hit = live ? `<path d="${d}" fill="none" stroke="transparent" stroke-width="${touchMode?26:14}" vector-effect="non-scaling-stroke" pointer-events="stroke"/>` : '';
   return mask+`<g${ref}><path d="${d}" fill="none" stroke="${C(s.stroke)}" stroke-width="${s.width}" stroke-linejoin="round"${dashAttr(s.dash,s.width)}/>${h1.m}${h2.m}</g>${hit}${label}`;
 }
@@ -688,12 +837,14 @@ function renderView(){
   $('bgMinor').style.display = doc.grid.visible && g>=7 ? '' : 'none';
   $('bgMajor').style.display = doc.grid.visible && M>=12 ? '' : 'none';
   let ax = '';
-  if (doc.scale.on){ const r=svg.getBoundingClientRect(), st=axisStep(60/z);
-    for (let k=Math.ceil(yToElev((r.height-y)/z)/st);k*st<=yToElev(-y/z);k++){ const Y=r2(elevToY(k*st)*z+y); ax+=`<path d="M0 ${Y}H${r2(r.width)}" stroke="var(--accent)" stroke-opacity=".35"/><text x="6" y="${Y-4}" font-size="12" fill="var(--accent)">${r2(k*st)} m</text>`; } }
+  if (doc.scale.on){ const r=svg.getBoundingClientRect(), st=axisStep(38/z), [lo,hi]=axisRange(st,yToElev((r.height-y)/z),yToElev(-y/z));
+    for (let k=lo;k<=hi;k++){ const Y=r2(elevToY(k*st)*z+y); ax+=`<path d="M0 ${Y}H${r2(r.width)}" stroke="var(--accent)" stroke-opacity=".35"/><rect x="0" y="${Y}" width="8" height="${k>lo?r2(st/doc.scale.per*100*z):0}" fill="${k%2?'var(--accent)':'var(--paper)'}" stroke="var(--accent)" stroke-width=".8"/><text x="14" y="${Y-4}" font-size="12" fill="var(--accent)">${r2(k*st)} ${T.masl}</text>`; } }
   $('axis').innerHTML = ax;
   $('zoomv').textContent = Math.round(z*100)+' %';
   renderOver();
 }
+/* Line numbers within the visible range and the optional limits of the scale */
+function axisRange(st,lo,hi){ const {lo:a,hi:b}=doc.scale; return [Math.ceil((typeof a==='number'?Math.max(a,lo):lo)/st-1e-9),Math.floor((typeof b==='number'?Math.min(b,hi):hi)/st+1e-9)]; }
 /* Round distance in metres that covers at least px pixels */
 function axisStep(px){ const m=px*doc.scale.per/100, p=10**Math.floor(Math.log10(m)); return [1,2,5,10].map(k=>k*p).find(k=>k>=m-1e-9); }
 function renderOver(){
@@ -778,7 +929,7 @@ function normalize(raw){
   d.font = pick(raw.font,Object.keys(FONTS),'arial');
   const op = raw.options||{}, sc = raw.scale||{};
   d.options = {jumps:op.jumps!==false,avoid:op.avoid!==false};
-  d.scale = {on:sc.on===true,base:num(sc.base,500,-1000,9000),per:num(sc.per,25,.1,10000)};
+  d.scale = {on:sc.on===true,base:num(sc.base,500,-1000,9000),per:num(sc.per,25,.1,10000),lo:num(sc.lo,null,-1000,9000),hi:num(sc.hi,null,-1000,9000)};
   const face = s => ({font:pick(s.font,Object.keys(FONTS),''),bold:s.bold===true,italic:s.italic===true});
   d.nodes = raw.nodes.map((n,i)=>{
     const bad = () => fail(T.errNode+(i+1));
@@ -790,6 +941,9 @@ function normalize(raw){
     if (ROT.has(o.type)&&[1,2,3].includes(n.rot)) o.rot = n.rot;
     if (OUT.has(o.type)&&SIDES.includes(n.labelSide)) o.labelSide = n.labelSide;
     if (typeof n.elev==='number'&&isFinite(n.elev)) o.elev = num(n.elev,0,-1000,9000);
+    for (const [k,a,b] of [['chambers',1,4],['pumps',1,3],['br',0,1e7],['lr',0,1e7],['elevLow',-1000,9000],['elevLR',-1000,9000],['head',-1000,9000]]) if (typeof n[k]==='number'&&isFinite(n[k])) o[k] = num(n[k],a,a,b);
+    for (const k of ['note','note2']) if (str(n[k],300)) o[k] = str(n[k],300);
+    if (Object.hasOwn(STATUS,n.status)) o.status = n.status;
     if (n.locked===true) o.locked = true;
     if (typeof n.group==='string') o.group = n.group;
     return o;
@@ -807,6 +961,7 @@ function normalize(raw){
     const s = e.style||{}, o = {id:e.id,from:end(e.from),to:end(e.to),routing:pick(e.routing,ROUTES,'orthogonal'),
       waypoints:Array.isArray(e.waypoints)?e.waypoints.slice(0,100).map(end).filter(p=>!p.node):[],label:str(e.label),
       style:{stroke:col(s.stroke,INK),width:num(s.width,1.5,.5,12),dash:pick(s.dash,DASH,'solid'),startHead:pick(s.startHead,HEADS,'none'),endHead:pick(s.endHead,HEADS,'filled'),size:num(s.size,13,6,96),...face(s)}};
+    if (Object.hasOwn(STATUS,e.status)) o.status = e.status;
     for (const k of ['fromLabel','toLabel']) if (str(e[k],60)) o[k] = str(e[k],60);
     if (o.waypoints.length) o.firstDir = e.firstDir==='v'?'v':'h';
     if (typeof e.labelPos==='number') o.labelPos = num(e.labelPos,.5,0,1);
@@ -892,10 +1047,10 @@ const clearGuides = () => { guides=[]; gaps=[]; };
 
 function newNode(type,x,y){
   const [w,h] = SHAPES[type], snap = doc.grid.snap;
-  const n = {id:uid('n'),type,x,y,w:snap?fitSize(w):w,h:snap?fitSize(h):h,label:{text:T.textLabel,frame:T.frameTitle,lane:T.laneTitle,class:T.className}[type]||'',ports:{top:1,right:1,bottom:1,left:1},style:{...NODE_STYLE}};
-  Object.assign(n.style,typeStyle(type)); return n;
+  const n = {id:uid('n'),type,x,y,w:snap?fitSize(w):w,h:snap?fitSize(h):h,label:{text:T.textLabel,frame:T.frameTitle,lane:T.laneTitle,class:T.className,zone:T.shapes.zone,info:T.shapes.info}[type]||'',ports:{top:1,right:1,bottom:1,left:1},style:{...NODE_STYLE}};
+  Object.assign(n.style,typeStyle(type)); if (type==='reservoir') n.chambers=2; if (type==='well') n.pumps=2; return n;
 }
-const typeStyle = t => t==='frame'?{fill:'#f1f5f4',dash:'dashed',align:'left',stroke:'#6b7c82'}:t==='lane'?{fill:'#f8faf9',stroke:'#6b7c82'}:t==='text'?{fill:'none',width:0}:['reservoir','spring','well'].includes(t)?{fill:'#a9d3ea'}:{};
+const typeStyle = t => t==='frame'?{fill:'#f1f5f4',dash:'dashed',align:'left',stroke:'#6b7c82'}:t==='lane'?{fill:'#f8faf9',stroke:'#6b7c82'}:t==='text'?{fill:'none',width:0}:t==='legend'?{fill:'none',width:0}:!WATER.has(t)?{}:{stroke:BLUE,text:BLUE,width:2,...(['reservoir','spring','well'].includes(t)?{fill:AQUA}:t==='zone'?{fill:'#e9ef82',width:3,size:24}:t==='info'?{align:'left'}:{})};
 function addNode(n){ if (CONT.has(n.type)) doc.nodes.unshift(n); else doc.nodes.push(n); }
 function setSel(ns=[],es=[]){ selN.clear(); selE.clear(); ns.forEach(i=>selN.add(i)); es.forEach(i=>selE.add(i)); }
 const groupOf = n => n.group ? doc.nodes.filter(m=>m.group===n.group).map(m=>m.id) : [n.id];
@@ -923,7 +1078,22 @@ function quickAdd(src,side,index){
   const ne = newEdge({node:src.id,side,index},{node:n.id,side:OPP[side],index:(c-1)>>1}); if (t==='class') ne.style.endHead='none'; doc.edges.push(ne);
   setSel([n.id]); renderAll(); commit(); reveal(n);
 }
-const newEdge = (from,to) => ({id:uid('e'),from,to,routing:'orthogonal',waypoints:[],label:'',style:{...EDGE_STYLE}});
+const newEdge = (from,to) => ({id:uid('e'),from,to,routing:'orthogonal',waypoints:[],label:'',style:{...EDGE_STYLE,...(WATER.has(nodeMap.get(from.node)?.type)?PIPE:{})}});
+/* Joins a free arrow end to a line it was dropped on: a T-joint splits that line */
+let joinAt = null;
+function nearLine(p,skip,rad){
+  let best=null, bd=rad/view.z;
+  for (const e of doc.edges){ if (e.id===skip) continue; const g=geo.get(e.id); if (!g||g.curve) continue; const {seg}=nearestT(g.poly,p), a=g.poly[seg], b=g.poly[seg+1]; if (!b) continue;
+    const h=Math.abs(a.y-b.y)<.01, v=Math.abs(a.x-b.x)<.01; if (!h&&!v) continue; const s=doc.grid.snap?snapv:r2, lim=(q,m,n)=>clamp(q,Math.min(m,n),Math.max(m,n));
+    const q = h?{x:lim(s(p.x),a.x,b.x),y:a.y}:{x:a.x,y:lim(s(p.y),a.y,b.y)}, d=h?Math.abs(p.y-a.y):Math.abs(p.x-a.x); if (d<=bd&&Math.hypot(q.x-p.x,q.y-p.y)<=Math.max(bd,G())){ bd=d; best={...q,edge:e.id}; } }
+  return best;
+}
+function joinEnd(e,key){
+  const j=joinAt; joinAt=null; if (!j||e[key].node) return; const old=edgeMap.get(j.edge); if (!old) return;
+  const n=newNode('joint',0,0); n.style.stroke=old.style.stroke; n.x=j.x-n.w/2; n.y=j.y-n.h/2; doc.nodes.push(n);
+  const at={node:n.id,side:'top',index:0}, rest={...clone(old),id:uid('e'),from:{...at},waypoints:[],label:''}; delete rest.firstDir; delete rest.fromLabel; delete rest.labelPos; rest.style.startHead='none';
+  old.to={...at}; old.waypoints=[]; delete old.firstDir; delete old.toLabel; old.style.endHead='none'; doc.edges.push(rest); e[key]={...at};
+}
 function reveal(n){
   const r = svg.getBoundingClientRect(), m = 50; let dx=0,dy=0;
   const l=sx(n.x),t=sy(n.y),ri=sx(n.x+n.w),bo=sy(n.y+n.h);
@@ -1095,7 +1265,7 @@ function editText(kind,id,fresh){
 }
 function finishEdit(){
   if (!editing) return; const {ta,o} = editing; editing = null; 
-  o.label = ta.value.replace(/\s+$/,''); ta.remove(); if (o.type) grow(o); renderAll(); commit();
+  o.label = ta.value.replace(/\s+$/,''); ta.remove(); if (o.type) grow(o);  renderAll(); commit();
 }
 
 /* ---------- Pointer input ---------- */
@@ -1105,33 +1275,35 @@ function portHit(p,rad,skip){
   for (const n of doc.nodes) for (const q of portsOf(n)){ if (skip&&skip.node===q.node&&skip.side===q.side&&skip.index===q.index) continue; const d=Math.hypot(q.x-p.x,q.y-p.y); if (d<=bd){bd=d;best=q} }
   return best;
 }
-function findEnd(p,e,other){
+function findEnd(p,e,other,skip){
+  joinAt = null;
   let q = portHit(p,e.pointerType==='mouse'?12:24,other);
   if (!q) for (let i=doc.nodes.length-1;i>=0&&!q;i--){
-    const n=doc.nodes[i]; if (CONT.has(n.type)||n.type==='text'||p.x<n.x||p.y<n.y||p.x>n.x+n.w||p.y>n.y+n.h) continue;
+    const n=doc.nodes[i]; if ((CONT.has(n.type)&&n.type!=='zone')||!portCount(n,sidesOf(n)[0])||(n.type==='joint'&&Math.hypot(p.x-n.x-n.w/2,p.y-n.y-n.h/2)>14)||p.x<n.x||p.y<n.y||p.x>n.x+n.w||p.y>n.y+n.h) continue;
     if (other&&other.node===n.id) continue;
     for (const c of portsOf(n)) if (!q||Math.hypot(c.x-p.x,c.y-p.y)<Math.hypot(q.x-p.x,q.y-p.y)) q=c;
   }
+  if (!q||(nodeMap.get(q.node)?.type==='zone'&&!portHit(p,14,other))){ const l=nearLine(p,skip,e.pointerType==='mouse'?9:18); if (l){ joinAt=l; target=l; return {x:l.x,y:l.y}; } }
   target = q;
   if (q) return {node:q.node,side:q.side,index:q.index};
   return snapOn(e)?{x:snapv(p.x),y:snapv(p.y)}:{x:r2(p.x),y:r2(p.y)};
 }
-function abort(){ if (!drag) return; const d=drag; drag=null; connecting=false; target=null; marquee=null; clearGuides(); draft(); svg.classList.remove('panning'); if (d.live) restoreLive(); else renderOver(); }
+function abort(){ if (!drag) return; const d=drag; drag=null; connecting=false; target=null; marquee=null; clearGuides(); draft(); svg.classList.remove('panning'); joinAt=null; if (d.live) restoreLive(); else renderOver(); }
 function restoreLive(){ const o=JSON.parse(hist[hi]); doc.nodes=o.nodes; doc.edges=o.edges; renderAll(); refreshUI(); }
 
 function startPan(e){ const o={x:view.x-e.clientX,y:view.y-e.clientY}; svg.classList.add('panning'); return {move(p,ev){view.x=o.x+ev.clientX;view.y=o.y+ev.clientY;renderView()},up(){svg.classList.remove('panning')}}; }
 function startConnect(from,e,p0){
   const src = nodeMap.get(from.node), edge = newEdge(from,{...p0});
-  return {click(){ quickAdd(src,from.side,from.index) },
+  return {click(){ if (src.type==='joint'){ setSel([src.id]); renderOver(); refreshUI(); } else quickAdd(src,from.side,from.index); },
     move(p,ev){ connecting=true; edge.to=findEnd(p,ev,from); draft(edgeMarkup({...edge,id:'draft'},geometry(edge),theme())); renderOver(); },
     up(){ connecting=false; target=null; draft();
       const same = edge.to.node===from.node&&edge.to.side===from.side&&edge.to.index===from.index, s=portPos(src,from.side,from.index);
-      if (!same && (edge.to.node||Math.hypot(edge.to.x-s.x,edge.to.y-s.y)>=G()/2)){ if (src.type==='class'&&nodeMap.get(edge.to.node)?.type==='class') edge.style.endHead='none'; doc.edges.push(edge); setSel([],[edge.id]); renderAll(); commit(); } else renderOver(); }};
+      if (!same && (edge.to.node||Math.hypot(edge.to.x-s.x,edge.to.y-s.y)>=G()/2)){ if (src.type==='class'&&nodeMap.get(edge.to.node)?.type==='class') edge.style.endHead='none'; joinEnd(edge,'to'); doc.edges.push(edge); setSel([],[edge.id]); renderAll(); commit(); } else renderOver(); }};
 }
 function startEnd(id,key){
   const e = edgeMap.get(id), other = e[key==='from'?'to':'from'];
-  return {live:true,move(p,ev){ connecting=true; e[key]=findEnd(p,ev,other); e.waypoints=[]; delete e.firstDir; drawEdge(e); renderOver(); },
-    up(){ connecting=false; target=null; renderAll(); commit(); }};
+  return {live:true,click(){ pop=pop===key?null:key==='from'?'startHead':'endHead'; refreshUI(); },move(p,ev){ connecting=true; e[key]=findEnd(p,ev,other,id); e.waypoints=[]; delete e.firstDir; drawEdge(e); renderOver(); },
+    up(){ connecting=false; target=null; joinEnd(e,key); renderAll(); commit(); }};
 }
 function startSegment(id,i){
   const e = edgeMap.get(id), P = geo.get(id).pts.map(p=>({...p})), m = stubLen();
@@ -1323,30 +1495,45 @@ const te = (i,a,b,label='',o={}) => { const [na,sa]=a.split('.'), [nb,sb]=b.spli
 const fill = c => ({style:{fill:c}});
 const TPL = {
   blank:()=>({...emptyDoc(),grid:{...doc.grid},options:{...doc.options},font:doc.font}),
-  flow:()=>EXAMPLE,
-  hydro:()=>{ const pipe={style:{stroke:'#1b6ca8',width:2.5}}; let i=0; const p=(a,b)=>te(++i,a,b,'',pipe);
-    return {version:2,title:'Hydraulic scheme',scale:{on:true,base:500,per:50},nodes:[
-      tn('well','well',40,0,'Well',{elev:480}),tn('pump','pump',200,0,'Pumping station',{elev:480}),tn('low','reservoir',360,0,'Lower reservoir',{elev:560}),
-      tn('prv','prv',600,0,'Pressure reducer',{elev:530}),tn('zl','hexagon',780,0,'Lower zone',{elev:510,...fill('#cfe8d5')}),
-      tn('boost','pump',600,0,'Booster',{elev:582}),tn('spring','spring',600,0,'Spring',{elev:660}),tn('up','reservoir',800,0,'Upper reservoir',{elev:620}),
-      tn('meter','meter',1020,0,'Flow meter',{elev:600}),tn('zu','hexagon',1160,0,'Upper zone',{elev:560,...fill('#cfe8d5')})],
-      edges:[p('well.right','pump.left'),p('pump.right','low.left'),p('low.right','prv.left'),p('prv.right','zl.left'),p('low.top','boost.left'),p('boost.right','up.left'),p('spring.right','up.top'),p('up.right','meter.left'),p('meter.right','zu.top')]}; },
-  swim:()=>({version:2,title:'Swimlane process',nodes:[
-      tn('l1','lane',0,0,'Municipality',{w:1120}),tn('l2','lane',0,160,'Authority',{w:1120}),tn('l3','lane',0,320,'Engineer',{w:1120}),
-      tn('s','start',80,60,'Start'),tn('sub','round',180,40,'Submit plan'),tn('chk','round',380,200,'Check documents'),tn('g','gateX',620,200,'Complete?'),
-      tn('rev','round',580,360,'Revise plan'),tn('app','round',780,200,'Review and approve'),tn('inf','round',780,40,'Receive decision',fill('#cfe8d5')),tn('e','end',1020,60,'End')],
-      edges:[te(1,'s.right','sub.left'),te(2,'sub.right','chk.top'),te(3,'chk.right','g.left'),te(4,'g.right','app.left','Yes'),te(5,'g.bottom','rev.top','No',{labelPos:.25}),te(6,'rev.left','chk.bottom'),te(7,'app.top','inf.bottom'),te(8,'inf.right','e.left')]}),
-  data:()=>({version:2,title:'Data model',nodes:[
-      tn('org','class',0,0,'Organisation\nName\nUID'),tn('str','class',380,0,'Structure (abstract)\nName\nYearBuilt'),tn('zone','class',760,0,'SupplyZone\nName\nPressureMin\nPressureMax'),
-      tn('res','class',240,260,'Reservoir\nVolume\nWaterLevel'),tn('pst','class',520,260,'PumpingStation\nFlowRate\nHead')],
-      edges:[te(1,'org.right','str.left','owns',{fromLabel:'1',toLabel:'0..*',style:{endHead:'none'}}),te(2,'str.right','zone.left','supplies',{fromLabel:'1..*',toLabel:'0..*',style:{endHead:'none'}}),
+  flow:()=>{ const d=clone(EXAMPLE), m={Spring:'Quelle',Filter:'Filter','UV disinfection':'UV-Desinfektion',Reservoir:'Reservoir','Pressure sufficient?':'Druck genügend?','Supply zone':'Versorgungszone','Booster pump':'Druckerhöhung','Water level':'Wasserstand','Treatment plant':'Aufbereitung',Yes:'Ja',No:'Nein','Water supply example':'Beispiel Wasserversorgung'};
+    if (lang==='de'){ d.title=m[d.title]; for (const o of [...d.nodes,...d.edges]) o.label=m[o.label]||o.label; } return d; },
+  hydro:()=>{ let i=0; const p=(a,b,status='existing',o={})=>te(++i,a,b,'',{status,...o,style:{...PIPE,stroke:STATUS[status]}}), red={status:'planned',style:{stroke:RED,text:RED}}, A='(A_{0+3})', mu=T.masl;
+    const free={...te(90,'j.top','j.top','',{status:'third',style:{...PIPE,stroke:GREEN}})}, f2=clone(free), f3=clone(free); f2.id='e91'; f3.id='e92';
+    free.to={x:1340,y:380}; f2.to={x:1260,y:240};
+    return {version:2,title:L2('Function scheme','Funktionsschema'),scale:{on:true,base:700,per:25,lo:530,hi:700},nodes:[
+      tn('t1','text',0,-120,L2('Water supply Musterdorf','Wasserversorgung Musterdorf'),{w:400,h:40,style:{size:22,align:'left'}}),tn('t2','text',500,-120,L2('Function scheme','Funktionsschema'),{w:360,h:40,style:{size:30}}),
+      tn('zone','zone',360,0,L2('Village zone','Dorfzone'),{w:600,elev:630,elevLow:585,head:668,ports:{top:5,right:1,bottom:5,left:1}}),
+      tn('shaft','shaft',1020,340,'',red),
+      tn('spring','spring',80,0,'',{elev:685,status:'removed'}),tn('i1','info',200,20,L2('Spring South','Quelle Süd'),{w:160,h:80,note:L2('Remove ','Aufheben ')+A}),
+      tn('res','reservoir',420,0,'',{elev:668,chambers:2,br:300,lr:100,elevLR:665,status:'existing'}),
+      tn('i2','info',1000,60,L2('Reservoir Wood','Reservoir Wald')+'\nBR = ~~600~~ m³\u2003LR = ~~200~~ m³',{w:240,h:120,note:L2('Renovate ','Sanieren ')+A,note2:'BR = 500 m³\u2003LR = 300 m³'}),
+      tn('c0','check',580,220),tn('ff','fireflap',660,220,'',red),tn('m0','meter',740,220),
+      tn('m3','meter',1040,360,'',red),tn('dr','prv',1120,360,'',{...red,rot:2}),
+      tn('i3','info',1020,460,L2('Pressure reducing and metering shaft East\nRight to Q = 750 m³/d ','Druckreduktions- und Messschacht Ost\nBezugsrecht Q = 750 m³/d ')+A+`\n${L2('Elevation','Höhe')} = 605.00 ${mu}\n11.0 bar / 6.2 bar`,{w:280,h:120,...red}),
+      tn('j','joint',1240,360,'',{style:{stroke:GREEN}}),tn('t3','text',1280,280,L2('From reservoir Hill','Von Res. Hügel')+`\nWSP = 717.00 ${mu}`,{w:200,h:40,status:'third',style:{text:GREEN,align:'left',size:13}}),
+      tn('m1','meter',600,500,'',{rot:3}),tn('m2','meter',680,500,'',{rot:3}),tn('c1','check',600,560,'',{rot:3}),tn('c2','check',680,560,'',{rot:3}),
+      tn('pw','well',580,0,'',{elev:535,pumps:2,status:'removed'}),tn('i4','info',800,600,L2('Groundwater station Field','Grundwasserpumpwerk Feld')+'\nQ = 2 x 300 l/min',{w:240,h:80,note:L2('Remove ','Aufheben ')+A}),
+      tn('leg','legend',80,760,'',{w:720,h:120})],
+      edges:[p('spring.bottom','zone.left','removed'),p('res.bottom','c0.left'),p('c0.right','ff.left'),p('ff.right','m0.left'),{...p('m0.right','zone.top'),to:{node:'zone',side:'top',index:4}},
+        p('zone.right','m3.left'),p('m3.right','dr.left','planned'),p('dr.right','j.top','third'),free,f2,
+        {...p('m1.top','zone.bottom'),to:{node:'zone',side:'bottom',index:2}},{...p('m2.top','zone.bottom'),to:{node:'zone',side:'bottom',index:2}},p('c1.top','m1.bottom'),p('c2.top','m2.bottom'),
+        {...p('pw.top','c1.bottom'),from:{node:'pw',side:'top',index:0}},{...p('pw.top','c2.bottom'),from:{node:'pw',side:'top',index:1}}]}; },
+  swim:()=>({version:2,title:L2('Swimlane process','Prozess mit Bahnen'),nodes:[
+      tn('l1','lane',0,0,L2('Municipality','Gemeinde'),{w:1120}),tn('l2','lane',0,160,L2('Authority','Amt'),{w:1120}),tn('l3','lane',0,320,L2('Engineer','Ingenieurbüro'),{w:1120}),
+      tn('s','start',80,60,'Start'),tn('sub','round',180,40,L2('Submit plan','Planung einreichen')),tn('chk','round',380,200,L2('Check documents','Unterlagen prüfen')),tn('g','gateX',620,200,L2('Complete?','Vollständig?')),
+      tn('rev','round',580,360,L2('Revise plan','Planung überarbeiten')),tn('app','round',780,200,L2('Review and approve','Beurteilen und genehmigen')),tn('inf','round',780,40,L2('Receive decision','Entscheid erhalten'),fill('#cfe8d5')),tn('e','end',1020,60,L2('End','Ende'))],
+      edges:[te(1,'s.right','sub.left'),te(2,'sub.right','chk.top'),te(3,'chk.right','g.left'),te(4,'g.right','app.left',L2('Yes','Ja')),te(5,'g.bottom','rev.top',L2('No','Nein'),{labelPos:.25}),te(6,'rev.left','chk.bottom'),te(7,'app.top','inf.bottom'),te(8,'inf.right','e.left')]}),
+  data:()=>({version:2,title:L2('Data model','Datenmodell'),nodes:[
+      tn('org','class',0,0,L2('Organisation\nName\nUID','Organisation\nBezeichnung\nUID')),tn('str','class',380,0,L2('Structure (abstract)\nName\nYearBuilt','Bauwerk (abstrakt)\nBezeichnung\nBaujahr')),tn('zone','class',760,0,L2('SupplyZone\nName\nPressureMin\nPressureMax','Druckzone\nBezeichnung\nHoeheOben\nHoeheUnten')),
+      tn('res','class',240,260,L2('Reservoir\nVolume\nWaterLevel','Reservoir\nBrauchreserve\nLoeschreserve')),tn('pst','class',520,260,L2('PumpingStation\nFlowRate\nHead','Pumpwerk\nFoerdermenge\nFoerderhoehe'))],
+      edges:[te(1,'org.right','str.left',L2('owns','besitzt'),{fromLabel:'1',toLabel:'0..*',style:{endHead:'none'}}),te(2,'str.right','zone.left',L2('supplies','versorgt'),{fromLabel:'1..*',toLabel:'0..*',style:{endHead:'none'}}),
         te(3,'res.top','str.bottom','',{style:{endHead:'triangle'}}),te(4,'pst.top','str.bottom','',{style:{endHead:'triangle'}})]}),
-  sys:()=>({version:2,title:'System and data flow',nodes:[
-      tn('u','actor',0,140,'User'),tn('w','system',180,140,'Web portal'),tn('f','doc',200,340,'Data file'),tn('s','system',460,140,'Validation service'),tn('d','cylinder',760,120,'Database',{w:120,...fill('#c9e4f2')}),tn('g','system',1000,140,'GIS'),tn('c','cloud',740,-60,'External service'),tn('r','doc',480,340,'Report')],
-      edges:[te(1,'u.right','w.left'),te(2,'f.top','w.bottom','Upload'),te(3,'w.right','s.left','Request'),te(4,'s.right','d.left','Write'),te(5,'d.right','g.left','Read'),te(6,'c.left','s.top','',{style:{dash:'dashed'}}),te(7,'s.bottom','r.top')]}),
-  org:()=>{ const no={style:{endHead:'none'}}, b=(i,x,y,t,c)=>tn(i,'rect',x,y,t,c?fill(c):{}); return {version:2,title:'Organisation chart',nodes:[
-      b('a',500,0,'Management','#c9e4f2'),b('b',200,160,'Water supply','#e5e7eb'),b('c',600,160,'Waste water','#e5e7eb'),b('d',900,160,'Services','#e5e7eb'),
-      b('b1',100,320,'Planning'),b('b2',300,320,'Operations'),b('c1',500,320,'Network'),b('c2',700,320,'Treatment'),b('d1',900,320,'Geodata')],
+  sys:()=>({version:2,title:L2('System and data flow','System- und Datenfluss'),nodes:[
+      tn('u','actor',0,140,L2('User','Benutzer')),tn('w','system',180,140,L2('Web portal','Webportal')),tn('f','doc',200,340,L2('Data file','Datei')),tn('s','system',460,140,L2('Validation service','Prüfdienst')),tn('d','cylinder',760,120,L2('Database','Datenbank'),{w:120,...fill('#c9e4f2')}),tn('g','system',1000,140,'GIS'),tn('c','cloud',740,-60,L2('External service','Externer Dienst')),tn('r','doc',480,340,L2('Report','Bericht'))],
+      edges:[te(1,'u.right','w.left'),te(2,'f.top','w.bottom','Upload'),te(3,'w.right','s.left',L2('Request','Anfrage')),te(4,'s.right','d.left',L2('Write','Schreiben')),te(5,'d.right','g.left',L2('Read','Lesen')),te(6,'c.left','s.top','',{style:{dash:'dashed'}}),te(7,'s.bottom','r.top')]}),
+  org:()=>{ const no={style:{endHead:'none'}}, b=(i,x,y,t,c)=>tn(i,'rect',x,y,t,c?fill(c):{}); return {version:2,title:L2('Organisation chart','Organigramm'),nodes:[
+      b('a',500,0,L2('Management','Leitung'),'#c9e4f2'),b('b',200,160,L2('Water supply','Wasserversorgung'),'#e5e7eb'),b('c',600,160,L2('Waste water','Abwasser'),'#e5e7eb'),b('d',900,160,L2('Services','Dienste'),'#e5e7eb'),
+      b('b1',100,320,L2('Planning','Planung')),b('b2',300,320,L2('Operations','Betrieb')),b('c1',500,320,L2('Network','Netz')),b('c2',700,320,L2('Treatment','Reinigung')),b('d1',900,320,L2('Geodata','Geodaten'))],
       edges:[['a','b'],['a','c'],['a','d'],['b','b1'],['b','b2'],['c','c1'],['c','c2'],['d','d1']].map(([p,q],i)=>te(i+1,p+'.bottom',q+'.top','',no))}; }
 };
 const TPL_SETS = {flow:['basic'],hydro:['water'],swim:['process'],data:['data'],sys:['system'],org:['org']};
@@ -1378,10 +1565,12 @@ function exportSVG({sel,margin,white,flip:fl}){
   const ns = sel?doc.nodes.filter(n=>selN.has(n.id)):doc.nodes, ids = new Set(ns.map(n=>n.id));
   const es = sel?doc.edges.filter(e=>selE.has(e.id)||(ids.has(e.from.node)&&ids.has(e.to.node))):doc.edges, b = bounds(ns,es);
   if (!b) return null;
-  if (doc.scale.on){ b.x-=70; b.w+=70; }
+  if (doc.scale.on){ b.x-=95; b.w+=115; }
   const x=Math.floor(b.x-margin),y=Math.floor(b.y-margin),w=Math.ceil(b.x+b.w+margin)-x,h=Math.ceil(b.y+b.h+margin)-y;
   let ax = '', jumps = findJumps(es);
-  if (doc.scale.on){ const st=axisStep(40); for (let k=Math.ceil(yToElev(y+h)/st);k*st<=yToElev(y+14);k++){ const Y=r2(elevToY(k*st)); ax+=`<path d="M${x} ${Y}H${x+w}" stroke="${same('#9cc4c8')}" stroke-width=".8"/><text x="${x+4}" y="${Y-3}" font-family="${FONT}" font-size="11" fill="${same('#00707a')}">${r2(k*st)} m</text>`; } }
+  if (doc.scale.on){ const st=axisStep(34), [lo,hi]=axisRange(st,yToElev(y+h-margin),yToElev(y+margin)), ink=same('#33474f'), X0=x+margin+72, X1=x+w-margin, H=r2(st/doc.scale.per*100);
+    for (let k=lo;k<=hi;k++){ const Y=r2(elevToY(k*st)), lad=q=>k>lo?`<rect x="${q}" y="${Y}" width="8" height="${H}" fill="${k%2?ink:same('#ffffff')}" stroke="${ink}" stroke-width=".8"/>`:'';
+      ax+=`<path d="M${X0} ${Y}H${X1}" stroke="${same('#b3c2c6')}" stroke-width=".9"/>${lad(X0)}${lad(X1-8)}<text x="${X0-6}" y="${Y+4}" text-anchor="end" font-family="${FONT}" font-size="11" fill="${ink}">${r2(k*st)} ${T.masl}</text>`; } }
   const N = n => `<g transform="translate(${r2(n.x)} ${r2(n.y)})">${nodeMarkup(n,same)}</g>`;
   return {w,h,s:`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}">\n<title>${esc(doc.title)}</title>\n`+
     (white?`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffffff"/>\n`:'')+ax+
@@ -1428,28 +1617,32 @@ const ICON = {
   alignL:'<path d="M3 2v16"/>'+box(6,4,11,4.5)+box(6,11.5,6,4.5), alignC:'<path d="M10 2v2M10 8.500v3M10 16v2"/>'+box(4,4,12,4.5)+box(6.5,11.5,7,4.5), alignR:'<path d="M17 2v16"/>'+box(3,4,11,4.5)+box(8,11.5,6,4.5),
   alignT:'<path d="M2 3h16"/>'+box(4,6,4.5,11)+box(11.5,6,4.5,6), alignM:'<path d="M2 10h2M8.500 10h3M16 10h2"/>'+box(4,4,4.5,12)+box(11.5,6.5,4.5,7), alignB:'<path d="M2 17h16"/>'+box(4,3,4.5,11)+box(11.5,8,4.5,6),
   distH:'<path d="M2.500 3v14M17.500 3v14"/>'+box(7.5,5,5,10), distV:'<path d="M3 2.500h14M3 17.500h14"/>'+box(5,7.5,10,5), sameSize:box(2.5,5,6,10)+box(11.5,5,6,10),
-  brush:'<path d="M12 3l5 5-6 3-2-2zM9 9l2 2c-1 5-5 6-8 6 2-2 1-6 6-8z"/>', rotate:'<path d="M16 10a6 6 0 11-2-4.500M14.500 2v4h-4"/>',
+  swap:'<path d="M3 7h13M13 3.500L16.500 7 13 10.500M17 13H4M7 9.500L3.500 13 7 16.500"/>', brush:'<path d="M12 3l5 5-6 3-2-2zM9 9l2 2c-1 5-5 6-8 6 2-2 1-6 6-8z"/>', rotate:'<path d="M16 10a6 6 0 11-2-4.500M14.500 2v4h-4"/>',
   tidy:box(3,3,5,5)+box(12,3,5,5)+box(3,12,5,5)+box(12,12,5,5), editText:'<path d="M4 5V3.500h12V5M10 3.500v13M7.500 16.500h5"/>', duplicate:box(2.5,2.5,10,10)+'<path d="M15.500 7.500h2v10h-10v-2"/>', del:'<path d="M3.500 5.500h13M8 5V3h4v2M5 5.500l1 12h8l1-12"/>'
 };
 const btn = (id,label,extra='') => `<button class="btn" data-a="${id}" title="${esc(label)}" aria-label="${esc(label)}">${I(ICON[id])}${extra}</button>`;
 const kb = s => ' ('+(mac?s.replace('Ctrl+','⌘').replace('Shift+','⇧'):s)+')';
-$('bar').innerHTML = btn('palette',T.palette)+'<div class="sep"></div>'+btn('newDoc',T.newDoc,`<span class="lbl">${T.newDoc}</span>`)+btn('open',T.open+kb('Ctrl+O'),`<span class="lbl">${T.open}</span>`)+btn('save',T.save+kb('Ctrl+S'),`<span class="lbl">${T.save}</span>`)+btn('exportBtn',T.exportBtn,`<span class="lbl">${T.exportBtn}</span>`)+
+function buildChrome(){
+document.documentElement.lang = lang; $('bar').innerHTML = btn('palette',T.palette)+'<div class="sep"></div>'+btn('newDoc',T.newDoc,`<span class="lbl">${T.newDoc}</span>`)+btn('open',T.open+kb('Ctrl+O'),`<span class="lbl">${T.open}</span>`)+btn('save',T.save+kb('Ctrl+S'),`<span class="lbl">${T.save}</span>`)+btn('exportBtn',T.exportBtn,`<span class="lbl">${T.exportBtn}</span>`)+
   '<div class="sep"></div>'+btn('undo',T.undo+kb('Ctrl+Z'))+btn('redo',T.redo+kb('Shift+Ctrl+Z'))+'<div class="sep"></div>'+btn('select',T.select+' (V)')+btn('hand',T.hand+' (H)')+btn('multi',T.multi)+
   '<div class="sep"></div>'+btn('grid',T.gridTip,`<span class="lbl2">${T.grid}</span>`)+btn('snap',T.snapTip,`<span class="lbl2">${T.snap}</span>`)+btn('tidy',T.tidyTip,`<span class="lbl2">${T.tidy}</span>`)+
-  '<div class="grow"></div>'+btn('zoomOut',T.zoomOut)+`<button class="btn" id="zoomv" data-a="zoomReset" title="${T.zoomReset}">100 %</button>`+btn('zoomIn',T.zoomIn)+btn('fit',T.fit)+'<div class="sep"></div>'+btn('theme',T.theme)+btn('panel',T.panel);
+  '<div class="grow"></div>'+btn('zoomOut',T.zoomOut)+`<button class="btn" id="zoomv" data-a="zoomReset" title="${T.zoomReset}">100 %</button>`+btn('zoomIn',T.zoomIn)+btn('fit',T.fit)+'<div class="sep"></div>'+btn('theme',T.theme)+`<button class="btn wideonly" data-a="lang" title="${T.language}" aria-label="${T.language}">${lang==='de'?'DE':'EN'}</button>`+btn('panel',T.panel);
 $('hint').innerHTML = `<strong>${T.emptyTitle}</strong><p>${T.empty}</p><button class="btn" data-a="newDoc">${T.templates}</button>`;
+}
 const tile = t => {
   const [w,h] = SHAPES[t], k = Math.min(46/w,28/h), n = {id:'',type:t,w,h,label:'',style:{...NODE_STYLE,fill:'none',stroke:'currentColor',width:1.6/k,dash:t==='frame'?'dashed':'solid'}};
   const C = c => c==='#ffffff'?'none':c;
-  const m = t==='text' ? '<text x="23" y="21" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="currentColor">T</text>' : `<g transform="translate(${r2((46-w*k)/2)} ${r2((28-h*k)/2)}) scale(${r2(k*100)/100})">${shapeMarkup(n,C)}</g>`;
+  const list = t==='legend'?'<path d="M4 5h8M4 14h8M4 23h8" stroke-width="4"/><path d="M18 5h24M18 14h24M18 23h24"/>':t==='info'?'<path d="M2 2h42v24H2zM2 9h42"/><path d="M7 15h26M7 20.5h18"/>':'';
+  const m = list ? `<g fill="none" stroke="currentColor" stroke-width="1.6">${list}</g>` : t==='text' ? '<text x="23" y="21" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="currentColor">T</text>' : `<g transform="translate(${r2((46-w*k)/2)} ${r2((28-h*k)/2)}) scale(${r2(k*100)/100})">${shapeMarkup(n,C)}</g>`;
   return `<button class="tile" data-shape="${t}" aria-pressed="false"><svg viewBox="-2 -2 50 32" aria-hidden="true">${m}</svg>${T.shapes[t]}</button>`;
 };
 const openSets = new Set((store.get('sets')??'basic').split(',').filter(k=>SETS[k]));
-$('palette').innerHTML = Object.keys(SETS).map(k=>`<button class="set" data-set="${k}">${T.sets[k]}${'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'}</button><div id="set-${k}">${SETS[k].map(tile).join('')}</div>`).join('');
+function buildPalette(){ $('palette').innerHTML = Object.keys(SETS).map(k=>`<button class="set" data-set="${k}"><span>${T.sets[k]}</span>${'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'}</button><div id="set-${k}">${SETS[k].map(tile).join('')}</div>`).join(''); }
 function openSet(k,on){ if (on) openSets.add(k); else openSets.delete(k); store.set('sets',[...openSets].join(',')); showSets(); if (on) document.querySelector(`[data-set=${k}]`).scrollIntoView({block:'start'}); }
 function showSets(){ for (const k in SETS){ const o=openSets.has(k); $('set-'+k).hidden=!o; document.querySelector(`[data-set=${k}]`).setAttribute('aria-expanded',o); } }
 $('palette').addEventListener('click',e=>{ const b=e.target.closest('.set'); if (b) openSet(b.dataset.set,!openSets.has(b.dataset.set)); });
-showSets();
+buildChrome(); buildPalette(); showSets();
+function setLang(l){ if (!STRINGS[l]||l===lang) return; finishEdit(); lang=l; T=STRINGS[l]; store.set('lang',l); $('toast').hidden=true; buildChrome(); buildPalette(); showSets(); syncToggles(); renderAll(); refreshUI(); }
 
 const act = {
   newDoc:newDialog, open(){$('file').click()}, save:saveFile, exportBtn:exportDialog, undo, redo,
@@ -1463,10 +1656,11 @@ const act = {
   copy(){copySel()}, paste(){paste()}, group(){group(true)}, ungroup(){group(false)}, lock(){lock(true)}, unlock(){lock(false)}, forward(){layer(true)}, backward(){layer(false)},
   resetRoute(){ for (const i of selE){const e=edgeMap.get(i);e.waypoints=[];delete e.firstDir;delete e.labelPos} renderAll(); commit(); },
   swap(){ for (const i of selE){const e=edgeMap.get(i);[e.from,e.to]=[e.to,e.from];e.waypoints.reverse();if(e.waypoints.length%2)e.firstDir=e.firstDir==='v'?'h':'v';if('labelPos' in e)e.labelPos=1-e.labelPos} renderAll(); commit(); },
-  rotate, brush:startBrush, addLane, treeDown(){treeLayout(false)}, treeRight(){treeLayout(true)}
+  lang(){ setLang(lang==='de'?'en':'de'); }, rotate, brush:startBrush, addLane, treeDown(){treeLayout(false)}, treeRight(){treeLayout(true)}
 };
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if (b&&!b.disabled){ if (b.dataset.a!=='multi') finishEdit(); act[b.dataset.a](); } });
 $('sel').addEventListener('pointerdown',e=>{ if (e.target.closest('button')) e.preventDefault(); });
+$('sel').addEventListener('click',e=>{ const b=e.target.closest('[data-pop]'); if (b){ pop=pop===b.dataset.pop?null:b.dataset.pop; refreshUI(); } });
 
 function show(id,on,quiet){ const r=svg.getBoundingClientRect(); $(id).hidden=!on; if(!quiet) store.set(id,on?'1':'0'); const q=svg.getBoundingClientRect(); view.x+=r.left-q.left; syncToggles(); renderView(); }
 function setTool(t){ tool=t; arm(null); svg.classList.toggle('hand',t==='hand'); syncToggles(); renderOver(); }
@@ -1517,48 +1711,86 @@ const F = {
   txt:(k,l,v)=>`<label class="f"><span>${l}</span><input type="text" data-p="${k}" value="${esc(v)}" maxlength="200"></label>`
 };
 const A = (id,l,dis) => `<button class="btn" data-a="${id}"${dis?' disabled':''}>${l}</button>`;
-const face = (k,s) => F.sel(k+'.font',T.font,[['',T.fontDefault],...Object.entries(FONTS).map(([q,v])=>[q,v[0]])],s.font||'')+F.num(k+'.size',T.size,s.size,6,96)+F.chk(k+'.bold',T.bold,s.bold)+F.chk(k+'.italic',T.italic,s.italic);
-const typeOptions = v => { const seen=new Set(); return Object.entries(SETS).map(([k,l])=>{ const o=l.filter(t=>!CONT.has(t)&&!seen.has(t)&&seen.add(t)); return o.length?`<optgroup label="${T.sets[k]}">${opt(o.map(t=>[t,T.shapes[t]]),v)}</optgroup>`:''; }).join(''); };
+const face = (k,s) => F.sel(k+'.font',T.font,[['',T.fontDefault],...Object.entries(FONTS).map(([q,v])=>[q,q==='system'?T.systemFont:v[0]])],s.font||'')+F.num(k+'.size',T.size,s.size,6,96)+F.chk(k+'.bold',T.bold,s.bold)+F.chk(k+'.italic',T.italic,s.italic);
+/* Pictures for the arrow settings */
+const lineSvg = m => `<svg viewBox="0 0 44 20" class="ln" aria-hidden="true" fill="none" stroke="currentColor">${m}</svg>`;
+const PIC = {
+  head:(t,start) => { const p={x:start?4:40,y:10},q={x:start?40:4,y:10},h=headMarkup(t,p,q,{stroke:'currentColor',width:1.7},same), x=start?4+h.trim:40-h.trim; return lineSvg(`<path d="M${start?40:4} 10H${r2(x)}" stroke-width="1.7"/>${h.m}`); },
+  dash:d=>lineSvg(`<path d="M4 10H40" stroke-width="2"${dashAttr(d,1.6)}/>`),
+  width:w=>lineSvg(`<path d="M4 10H40" stroke-width="${w}"/>`),
+  route:r=>lineSvg(`<path d="${{orthogonal:'M5 16H22V4H39',straight:'M5 16L39 4',curved:'M5 16C26 16 18 4 39 4'}[r]}" stroke-width="1.8"/><circle cx="5" cy="16" r="2" fill="currentColor"/><circle cx="39" cy="4" r="2" fill="currentColor"/>`),
+  color:c=>`<i class="dot" style="background:${esc(c)}"></i>`
+};
+const HEAD_NAME = () => ({none:T.none,open:T.open2,filled:T.filled,triangle:T.triangle,diamond:T.diamond,diamondOpen:T.diamondOpen,circle:T.circle,one:T.one,many:T.many});
+/* Each entry: property, title, choices as [value, name, picture] */
+const PICK = {
+  startHead:()=>['es.startHead',T.headStart,Object.entries(HEAD_NAME()).map(([k,n])=>[k,n,PIC.head(k,true)])],
+  line:()=>['es.dash',T.lineStyle,dashes().map(([k,n])=>[k,n,PIC.dash(k)])],
+  width:()=>['es.width',T.lineWidth,WIDTHS.map(w=>[w,w+' px',PIC.width(w)])],
+  color:()=>['es.stroke',T.lineColor,LINE_COLORS.map(c=>[c,c,PIC.color(c)])],
+  route:()=>['e.routing',T.route,ROUTES.map(k=>[k,T[k],PIC.route(k)])],
+  endHead:()=>['es.endHead',T.headEnd,Object.entries(HEAD_NAME()).map(([k,n])=>[k,n,PIC.head(k,false)])]
+};
+const cur = (e,p) => { const [o,k]=p.split('.'); return o==='es'?e.style[k]:e[k]; };
+const seg = (k,e,extra='') => { const [p,t,l]=PICK[k](), v=cur(e,p); return `<div class="seg" role="group" aria-label="${esc(t)}">${l.map(([x,n,m])=>`<button data-q="${p}" data-v="${x}" title="${esc(n)}" aria-label="${esc(t+': '+n)}" aria-pressed="${String(x)===String(v)}">${m}</button>`).join('')}${extra}</div>`; };
+let pop = null;
+const STAT = () => [['existing',T.existing],['planned',T.planned],['removed',T.removed],['third',T.third]];
+const statusSeg = v => `<h3>${T.status}</h3><div class="seg st">${STAT().map(([k,n])=>`<button data-q="status.status" data-v="${k}" aria-pressed="${v===k}"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8H22" stroke="${STATUS[k]}" stroke-width="3" stroke-linecap="round"/>${k==='removed'?`<path d="M7 14L17 2" stroke="${RED}" stroke-width="2.2"/>`:''}</svg>${n}</button>`).join('')}</div>`;
+const typeOptions = v => { const seen=new Set(); return Object.entries(SETS).map(([k,l])=>{ const o=l.filter(t=>!CONT.has(t)&&t!=='legend'&&!seen.has(t)&&seen.add(t)); return o.length?`<optgroup label="${T.sets[k]}">${opt(o.map(t=>[t,T.shapes[t].replace('\u00ad','')]),v)}</optgroup>`:''; }).join(''); };
 const dashes = () => [['solid',T.solid],['dashed',T.dashed],['dotted',T.dotted]];
 function refreshUI(){
   document.querySelector('#bar [data-a=undo]').disabled = hi<=0; document.querySelector('#bar [data-a=redo]').disabled = hi>=hist.length-1;
   document.querySelector('#bar [data-a=tidy]').disabled = !doc.nodes.length;
   const ns = [...selN].map(i=>nodeMap.get(i)).filter(Boolean), es = [...selE].map(i=>edgeMap.get(i)).filter(Boolean), c = ns.length+es.length;
-  const bar = $('sel'); bar.hidden = !c;
+  const bar = $('sel'); bar.hidden = !c; if (!c) pop = null;
   if (c){
     const u = units(selN).length, L = [];
     if (u>1) L.push(...['alignL','alignC','alignR','alignT','alignM','alignB'].map(k=>btn(k,T[k])));
     if (u>2) L.push(btn('distH',T.distH),btn('distV',T.distV));
     if (u>1) L.push(btn('sameSize',T.sameSize));
+    let tail = '';
+    if (es.length&&!ns.length){ const e=es[0], b=(k,m)=>`<button class="btn pk" data-pop="${k}" title="${esc(PICK[k]()[1])}" aria-label="${esc(PICK[k]()[1])}" aria-expanded="${pop===k}">${m}<small>${esc(PICK[k]()[1])}</small></button>`;
+      L.push(b('startHead',PIC.head(e.style.startHead,true)),b('line',PIC.dash(e.style.dash)),b('width',PIC.width(Math.min(e.style.width,8))),b('color',PIC.color(e.style.stroke)),b('route',PIC.route(e.routing)),b('endHead',PIC.head(e.style.endHead,false)),btn('swap',T.swap));
+      if (pop) tail = `<div id="pop"><b>${esc(PICK[pop]()[1])}</b>${seg(pop,e,pop==='color'?`<label class="cust" title="${esc(T.custom)}"><input type="color" data-c="1" value="${e.style.stroke}" aria-label="${esc(T.custom)}"></label>`:'')}</div>`;
+    } else pop = null;
     if (c===1) L.push(btn('editText',T.editText+' (Enter)'));
     if (ns.some(n=>ROT.has(n.type))) L.push(btn('rotate',T.rotate));
     if (c===1) L.push(btn('brush',T.brushTip));
-    L.push(btn('fitSel',T.fitSel),btn('duplicate',T.duplicate+kb('Ctrl+D')),btn('del',T.del)); bar.innerHTML = L.join(''); bar.querySelector('[data-a=brush]')?.setAttribute('aria-pressed',!!brush);
+    L.push(btn('fitSel',T.fitSel),btn('duplicate',T.duplicate+kb('Ctrl+D')),btn('del',T.del)); bar.innerHTML = L.join('')+tail; bar.querySelector('[data-a=brush]')?.setAttribute('aria-pressed',!!brush);
   }
   const P = $('panel'), had = P.contains(document.activeElement) ? document.activeElement.dataset.p : null;
   let h = '';
   if (!c){
-    h = `<h2>${T.diagram}</h2>`+F.txt('doc.title',T.title,doc.title)+F.sel('grid.size',T.gridSize,[[10,'10 px'],[20,'20 px'],[40,'40 px']],doc.grid.size)+F.chk('grid.visible',T.showGrid,doc.grid.visible)+F.chk('grid.snap',T.snapGrid,doc.grid.snap)+F.sel('doc.font',T.font,Object.entries(FONTS).map(([k,v])=>[k,v[0]]),doc.font)+F.chk('options.avoid',T.avoid,doc.options.avoid)+F.chk('options.jumps',T.jumps,doc.options.jumps)+
-      `<h3>${T.scaleT}</h3>`+F.chk('scale.on',T.scaleOn,doc.scale.on)+(doc.scale.on?F.num('scale.base',T.scaleBase,doc.scale.base,-1000,9000,'any')+F.num('scale.per',T.scalePer,doc.scale.per,.1,10000,'any'):'')+
+    h = `<h2>${T.diagram}</h2>`+F.sel('ui.lang',T.language,[['de','Deutsch'],['en','English']],lang)+F.txt('doc.title',T.title,doc.title)+F.sel('grid.size',T.gridSize,[[10,'10 px'],[20,'20 px'],[40,'40 px']],doc.grid.size)+F.chk('grid.visible',T.showGrid,doc.grid.visible)+F.chk('grid.snap',T.snapGrid,doc.grid.snap)+F.sel('doc.font',T.font,Object.entries(FONTS).map(([k,v])=>[k,k==='system'?T.systemFont:v[0]]),doc.font)+F.chk('options.avoid',T.avoid,doc.options.avoid)+F.chk('options.jumps',T.jumps,doc.options.jumps)+
+      `<h3>${T.scaleT}</h3>`+F.chk('scale.on',T.scaleOn,doc.scale.on)+(doc.scale.on?F.num('scale.base',T.scaleBase,doc.scale.base,-1000,9000,'any')+F.num('scale.per',T.scalePer,doc.scale.per,.1,10000,'any')+F.num('scale.lo',T.scaleLo,doc.scale.lo??'',-1000,9000,'any')+F.num('scale.hi',T.scaleHi,doc.scale.hi??'',-1000,9000,'any'):'')+
       (doc.edges.length?`<h3>${T.tree}</h3><div class="acts">${A('treeDown',T.treeDown)}${A('treeRight',T.treeRight)}</div>`:'')+
       (clip?`<div class="acts">${A('paste',T.paste)}</div>`:'')+`<h3>${T.helpTitle}</h3>`+T.help.map(([a,b])=>`<p class="help"><b>${a}.</b> ${b}</p>`).join('');
   } else {
     h = `<h2>${c===1?(ns.length?T.shapes[ns[0].type]:T.arrow):[ns.length&&`${ns.length} ${T.symbols}`,es.length&&`${es.length} ${T.arrows}`].filter(Boolean).join(', ')}</h2>`;
     if (ns.length){
       const n=ns[0],s=n.style;
-      if (ns.length===1) h += `<div class="two">${F.num('n.x','X',r2(n.x),-1e6,1e6,G())}${F.num('n.y','Y',r2(n.y),-1e6,1e6,G())}${F.num('n.w',T.width[0],r2(n.w),20,20000,2*G())}${F.num('n.h','H',r2(n.h),20,20000,2*G())}</div>`;
-      if (doc.scale.on&&ns.length===1&&!CONT.has(n.type)) h += `<label class="f"><span>${T.elevation}</span><input type="number" data-p="n.elev" step="any" min="-1000" max="9000" value="${n.elev??''}" placeholder="${r2(yToElev(n.y+refOff(n)))}"></label><p class="help">${T.elevHelp}</p>`;
+      if (ns.length===1) h += `<div class="two">${F.num('n.x','X',r2(n.x),-1e6,1e6,G())}${F.num('n.y','Y',r2(n.y),-1e6,1e6,G())}${F.num('n.w','WBL'[lang==='de'?1:0],r2(n.w),20,20000,2*G())}${F.num('n.h','H',r2(n.h),20,20000,2*G())}</div>`;
+      const X = (k,l,a,b,st='any') => F.num('x.'+k,l,n[k]??'',a,b,st);
+      if (ns.length===1){
+        if (n.type==='zone') h += `<label class="f"><span>${T.elevTop}</span><input type="number" data-p="n.elev" step="any" min="-1000" max="9000" value="${n.elev??''}" placeholder="${doc.scale.on?r2(yToElev(n.y)):''}"></label>`+X('elevLow',T.elevLow,-1000,9000)+X('head',T.head,-1000,9000)+`<p class="help">${T.headHelp}</p>`;
+        if (n.type==='reservoir') h += X('chambers',T.chambers,1,4,1)+X('br',T.br,0,1e7)+X('lr',T.lr,0,1e7)+X('elevLR',T.elevLR,-1000,9000);
+        if (n.type==='well') h += X('pumps',T.pumps,1,3,1);
+        if (n.type==='info') h += F.txt('x.note',T.note,n.note||'')+F.txt('x.note2',T.note2,n.note2||'')+`<p class="help">${esc(T.rich)}</p>`;
+      }
+      if (ns.some(m=>WATER.has(m.type)&&m.type!=='legend')||(doc.scale.on&&ns.every(m=>m.type!=='legend'))) h += statusSeg(ns.every(m=>m.status===n.status)?n.status:'');
+      if (doc.scale.on&&ns.length===1&&!CONT.has(n.type)&&n.type!=='legend') h += `<label class="f"><span>${T.elevation}</span><input type="number" data-p="n.elev" step="any" min="-1000" max="9000" value="${n.elev??''}" placeholder="${r2(yToElev(n.y+refOff(n)))}"></label><p class="help">${T.elevHelp}</p>`;
       if (doc.scale.on&&ns.length===2){ const v=Math.abs(yToElev(n.y+refOff(n))-yToElev(ns[1].y+refOff(ns[1]))); h += `<p class="help"><b>${T.diff}: ${v.toFixed(1)} m</b><br>${(v*.0981).toFixed(1)} ${T.bar}</p>`; }
-      if (ns.every(m=>!CONT.has(m.type))) h += `<label class="f"><span>${T.type}</span><select data-p="type.type">${ns.every(m=>m.type===n.type)?'':'<option value="" selected></option>'}${typeOptions(ns.every(m=>m.type===n.type)?n.type:'')}</select></label>`;
+      if (ns.every(m=>!CONT.has(m.type)&&m.type!=='legend')) h += `<label class="f"><span>${T.type}</span><select data-p="type.type">${ns.every(m=>m.type===n.type)?'':'<option value="" selected></option>'}${typeOptions(ns.every(m=>m.type===n.type)?n.type:'')}</select></label>`;
       if (ns.every(m=>OUT.has(m.type))) h += F.sel('n2.labelSide',T.labelSide,[['',T.auto],['bottom',T.below],['top',T.above],['right',T.right],['left',T.left]],n.labelSide||'');
       if (ns.some(m=>m.type!=='text')) h += `<h3>${T.fill}</h3><div class="sw">${SWATCH.map(q=>`<button data-fill="${q}" title="${q}" aria-label="${T.fill} ${q}"><i style="background:${q}"></i></button>`).join('')}</div>`+F.col('ns.fill',T.color,s.fill)+F.chk('ns.nofill',T.noFill,s.fill==='none')+
         `<h3>${T.border}</h3>`+F.col('ns.stroke',T.color,s.stroke)+F.num('ns.width',T.width,s.width,0,12,.5)+F.sel('ns.dash',T.style,dashes(),s.dash);
       h += `<h3>${T.text}</h3>`+face('ns',s)+F.col('ns.text',T.color,s.text)+F.sel('ns.align',T.align,[['left',T.left],['center',T.center],['right',T.right]],s.align);
       if (ns.every(m=>MULTI_PORT.has(m.type))) h += `<h3>${T.ports}</h3>`+SIDES.map(k=>F.num('np.'+k,T[k],n.ports[k],1,5)).join('');
     }
+    if (es.length&&!ns.length&&(doc.scale.on||es.some(q=>q.status||q.style.stroke===BLUE))) h += statusSeg(es[0].status);
     if (es.length){
-      const e=es[0],s=e.style, H=[['none',T.none],['open',T.open2],['filled',T.filled],['triangle',T.triangle],['diamond',T.diamond],['diamondOpen',T.diamondOpen],['circle',T.circle],['one',T.one],['many',T.many]];
-      h += `<h3>${T.arrow}</h3>`+(c===1?F.txt('e.label',T.label,e.label)+F.txt('e.fromLabel',T.labelFrom,e.fromLabel||'')+F.txt('e.toLabel',T.labelTo,e.toLabel||''):'')+F.sel('e.routing',T.route,ROUTES.map(k=>[k,T[k]]),e.routing)+F.col('es.stroke',T.color,s.stroke)+F.num('es.width',T.width,s.width,.5,12,.5)+F.sel('es.dash',T.style,dashes(),s.dash)+F.sel('es.startHead',T.headStart,H,s.startHead)+F.sel('es.endHead',T.headEnd,H,s.endHead)+`<h3>${T.text}</h3>`+face('es',s)+
+      const e=es[0],s=e.style;
+      h += `<h3>${T.arrow}</h3>`+(c===1?F.txt('e.label',T.label,e.label)+F.txt('e.fromLabel',T.labelFrom,e.fromLabel||'')+F.txt('e.toLabel',T.labelTo,e.toLabel||''):'')+`<h3>${T.headStart}</h3>`+seg('startHead',e)+`<h3>${T.headEnd}</h3>`+seg('endHead',e)+`<h3>${T.lineStyle}</h3>`+seg('line',e)+seg('width',e)+F.num('es.width',T.lineWidth,s.width,.5,12,.5)+`<h3>${T.lineColor}</h3>`+seg('color',e)+F.col('es.stroke',T.custom,s.stroke)+`<h3>${T.route}</h3>`+seg('route',e)+`<h3>${T.text}</h3>`+face('es',s)+
         `<div class="acts">${A('swap',T.swap)}${A('resetRoute',T.resetRoute,!es.some(q=>q.waypoints.length||'labelPos' in q))}</div>`;
     }
     h += `<h3>${T.actions}</h3><div class="acts">${A('copy',T.copy)}${A('paste',T.paste,!clip)}${A('duplicate',T.duplicate)}${A('del',T.del)}`;
@@ -1569,12 +1801,19 @@ function refreshUI(){
 }
 function setProp(el){
   const [o,k] = el.dataset.p.split('.'); let v = el.type==='checkbox'?el.checked:el.value;
-  if (el.dataset.p==='n.elev'){ const n=nodeMap.get([...selN][0]); if (el.value===''||!isFinite(+el.value)) { delete n.elev; if (doc.grid.snap) n.y=snapv(n.y); } else n.elev=clamp(+el.value,-1000,9000); renderAll(); return; }
+  if (el.dataset.p==='n.elev'){ const n=nodeMap.get([...selN][0]); if (el.value===''||!isFinite(+el.value)) { delete n.elev; delete n.elevLow; if (doc.grid.snap) n.y=snapv(n.y); } else n.elev=clamp(+el.value,-1000,9000); renderAll(); return; }
+  if (o==='x'){ const n=nodeMap.get([...selN][0]); if (el.value===''||(el.type==='number'&&!isFinite(+el.value))) delete n[k]; else n[k]=el.type==='number'?clamp(+el.value,+el.min,+el.max):el.value; if (n.type==='info') grow(n); renderAll(); return; }
+  if (o==='scale'&&(k==='lo'||k==='hi')){ doc.scale[k]=el.value===''||!isFinite(+el.value)?null:+el.value; return renderAll(); }
   if (el.type==='number'){ if (el.value===''||!isFinite(+v)) return; v=clamp(+v,+el.min,+el.max); }
+  setVal(o,k,v);
+}
+function setVal(o,k,v){
   const ns = [...selN].map(i=>nodeMap.get(i)), es = [...selE].map(i=>edgeMap.get(i));
   if (o==='options'){ doc.options[k]=v; autosave(); return renderAll(); }
   if (o==='scale'||(o==='doc'&&k==='font')){ if (o==='scale') doc.scale[k]=v; else { doc.font=v; doc.nodes.forEach(grow); } return renderAll(); }
   if (o==='type'){ if (v) changeType(v); return; }
+  if (o==='ui'){ return setLang(v); }
+  if (o==='status'){ for (const q of [...ns,...es]){ if (q.locked) continue; q.status=v; q.style.stroke=STATUS[v]; if (q.style.text&&q.type!=='legend') q.style.text=STATUS[v]; } return renderAll(); }
   if (o==='n2') { for (const n of ns) if (v) n.labelSide=v; else delete n.labelSide; ns.forEach(drawNode); return; }
   if (o==='doc'){ doc.title=v; document.title=(v||T.untitled)+' – Schematic Editor'; return; }
   if (o==='grid'){ doc.grid[k]=k==='size'?+v:v; return gridChanged(k!=='visible'); }
@@ -1588,7 +1827,10 @@ function setProp(el){
   if (o==='es') for (const e of es) e.style[k]=v;
   if (o==='n'||o==='np'||(o==='ns'&&['size','font','bold','italic'].includes(k))) renderAll(); else { ns.forEach(drawNode); if (es.length) drawEdges(es); renderOver(); }
 }
-$('panel').addEventListener('input',e=>{ if (e.target.dataset.p&&(e.target.type==='color'||(e.target.type==='text'))) setProp(e.target); });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-q]'); if (!b||!(selE.size||selN.size)) return; const [o,k]=b.dataset.q.split('.'), v=b.dataset.v; setVal(o,k,k==='width'?+v:v); commit(); });
+$('sel').addEventListener('input',e=>{ if (e.target.dataset.c){ for (const i of selE) edgeMap.get(i).style.stroke=e.target.value; drawEdges([...selE].map(i=>edgeMap.get(i))); renderOver(); } });
+$('sel').addEventListener('change',e=>{ if (e.target.dataset.c) commit(); });
+$('panel').addEventListener('input',e=>{ if (e.target.dataset.p&&(e.target.type==='color'||(e.target.type==='text'&&!e.target.dataset.p.startsWith('x.')))) setProp(e.target); });
 $('panel').addEventListener('change',e=>{
   const el=e.target; if (!el.dataset.p) return; setProp(el); setTimeout(commit,0);
 });

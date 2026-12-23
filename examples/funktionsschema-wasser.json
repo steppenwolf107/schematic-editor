@@ -1,0 +1,1121 @@
+{
+  "version": 2,
+  "title": "Funktionsschema",
+  "font": "arial",
+  "grid": {
+    "size": 20,
+    "visible": true,
+    "snap": true
+  },
+  "options": {
+    "jumps": true,
+    "avoid": true
+  },
+  "scale": {
+    "on": true,
+    "base": 700,
+    "per": 25,
+    "lo": 530,
+    "hi": 700
+  },
+  "nodes": [
+    {
+      "id": "t1",
+      "type": "text",
+      "x": 0,
+      "y": -120,
+      "w": 400,
+      "h": 40,
+      "label": "Wasserversorgung Musterdorf",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "none",
+        "stroke": "#1f2937",
+        "width": 0,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 22,
+        "align": "left",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "t2",
+      "type": "text",
+      "x": 500,
+      "y": -120,
+      "w": 360,
+      "h": 40,
+      "label": "Funktionsschema",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "none",
+        "stroke": "#1f2937",
+        "width": 0,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 30,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "zone",
+      "type": "zone",
+      "x": 360,
+      "y": 280,
+      "w": 600,
+      "h": 180,
+      "label": "Dorfzone",
+      "ports": {
+        "top": 5,
+        "right": 1,
+        "bottom": 5,
+        "left": 1
+      },
+      "style": {
+        "fill": "#e9ef82",
+        "stroke": "#2478b8",
+        "width": 3,
+        "dash": "solid",
+        "text": "#2478b8",
+        "size": 24,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "elev": 630,
+      "elevLow": 585,
+      "head": 668
+    },
+    {
+      "id": "shaft",
+      "type": "shaft",
+      "x": 1020,
+      "y": 340,
+      "w": 160,
+      "h": 80,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#d42a24",
+        "width": 2,
+        "dash": "solid",
+        "text": "#d42a24",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "planned"
+    },
+    {
+      "id": "spring",
+      "type": "spring",
+      "x": 80,
+      "y": 20,
+      "w": 80,
+      "h": 80,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#9bdcf5",
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "text": "#2478b8",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "elev": 685,
+      "status": "removed"
+    },
+    {
+      "id": "i1",
+      "type": "info",
+      "x": 200,
+      "y": 20,
+      "w": 160,
+      "h": 80,
+      "label": "Quelle Süd",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "text": "#2478b8",
+        "size": 14,
+        "align": "left",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "note": "Aufheben (A_{0+3})"
+    },
+    {
+      "id": "res",
+      "type": "reservoir",
+      "x": 420,
+      "y": 92,
+      "w": 240,
+      "h": 120,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#9bdcf5",
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "text": "#2478b8",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "elev": 668,
+      "chambers": 2,
+      "br": 300,
+      "lr": 100,
+      "elevLR": 665,
+      "status": "existing"
+    },
+    {
+      "id": "i2",
+      "type": "info",
+      "x": 1000,
+      "y": 60,
+      "w": 240,
+      "h": 120,
+      "label": "Reservoir Wald\nBR = ~~600~~ m³ LR = ~~200~~ m³",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "text": "#2478b8",
+        "size": 14,
+        "align": "left",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "note": "Sanieren (A_{0+3})",
+      "note2": "BR = 500 m³ LR = 300 m³"
+    },
+    {
+      "id": "c0",
+      "type": "check",
+      "x": 580,
+      "y": 220,
+      "w": 40,
+      "h": 40,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "text": "#2478b8",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "ff",
+      "type": "fireflap",
+      "x": 660,
+      "y": 220,
+      "w": 40,
+      "h": 40,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#d42a24",
+        "width": 2,
+        "dash": "solid",
+        "text": "#d42a24",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "planned"
+    },
+    {
+      "id": "m0",
+      "type": "meter",
+      "x": 740,
+      "y": 220,
+      "w": 40,
+      "h": 40,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "text": "#2478b8",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "m3",
+      "type": "meter",
+      "x": 1040,
+      "y": 360,
+      "w": 40,
+      "h": 40,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#d42a24",
+        "width": 2,
+        "dash": "solid",
+        "text": "#d42a24",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "planned"
+    },
+    {
+      "id": "dr",
+      "type": "prv",
+      "x": 1120,
+      "y": 360,
+      "w": 40,
+      "h": 40,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#d42a24",
+        "width": 2,
+        "dash": "solid",
+        "text": "#d42a24",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "rot": 2,
+      "status": "planned"
+    },
+    {
+      "id": "i3",
+      "type": "info",
+      "x": 1020,
+      "y": 460,
+      "w": 280,
+      "h": 120,
+      "label": "Druckreduktions- und Messschacht Ost\nBezugsrecht Q = 750 m³/d (A_{0+3})\nHöhe = 605.00 m ü. M.\n11.0 bar / 6.2 bar",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#d42a24",
+        "width": 2,
+        "dash": "solid",
+        "text": "#d42a24",
+        "size": 14,
+        "align": "left",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "planned"
+    },
+    {
+      "id": "j",
+      "type": "joint",
+      "x": 1240,
+      "y": 360,
+      "w": 40,
+      "h": 40,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#2f8f3e",
+        "width": 2,
+        "dash": "solid",
+        "text": "#2478b8",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "t3",
+      "type": "text",
+      "x": 1280,
+      "y": 280,
+      "w": 200,
+      "h": 40,
+      "label": "Von Res. Hügel\nWSP = 717.00 m ü. M.",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "none",
+        "stroke": "#1f2937",
+        "width": 0,
+        "dash": "solid",
+        "text": "#2f8f3e",
+        "size": 13,
+        "align": "left",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "third"
+    },
+    {
+      "id": "m1",
+      "type": "meter",
+      "x": 600,
+      "y": 500,
+      "w": 40,
+      "h": 40,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "text": "#2478b8",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "rot": 3
+    },
+    {
+      "id": "m2",
+      "type": "meter",
+      "x": 680,
+      "y": 500,
+      "w": 40,
+      "h": 40,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "text": "#2478b8",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "rot": 3
+    },
+    {
+      "id": "c1",
+      "type": "check",
+      "x": 600,
+      "y": 560,
+      "w": 40,
+      "h": 40,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "text": "#2478b8",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "rot": 3
+    },
+    {
+      "id": "c2",
+      "type": "check",
+      "x": 680,
+      "y": 560,
+      "w": 40,
+      "h": 40,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "text": "#2478b8",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "rot": 3
+    },
+    {
+      "id": "pw",
+      "type": "well",
+      "x": 580,
+      "y": 612,
+      "w": 160,
+      "h": 120,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#9bdcf5",
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "text": "#2478b8",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "elev": 535,
+      "pumps": 2,
+      "status": "removed"
+    },
+    {
+      "id": "i4",
+      "type": "info",
+      "x": 800,
+      "y": 600,
+      "w": 240,
+      "h": 80,
+      "label": "Grundwasserpumpwerk Feld\nQ = 2 x 300 l/min",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "text": "#2478b8",
+        "size": 14,
+        "align": "left",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "note": "Aufheben (A_{0+3})"
+    },
+    {
+      "id": "leg",
+      "type": "legend",
+      "x": 80,
+      "y": 760,
+      "w": 720,
+      "h": 120,
+      "label": "",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "none",
+        "stroke": "#1f2937",
+        "width": 0,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": {
+        "node": "spring",
+        "side": "bottom",
+        "index": 0
+      },
+      "to": {
+        "node": "zone",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "removed"
+    },
+    {
+      "id": "e2",
+      "from": {
+        "node": "res",
+        "side": "bottom",
+        "index": 0
+      },
+      "to": {
+        "node": "c0",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "existing"
+    },
+    {
+      "id": "e3",
+      "from": {
+        "node": "c0",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "ff",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "existing"
+    },
+    {
+      "id": "e4",
+      "from": {
+        "node": "ff",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "m0",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "existing"
+    },
+    {
+      "id": "e5",
+      "from": {
+        "node": "m0",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "zone",
+        "side": "top",
+        "index": 4
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "existing"
+    },
+    {
+      "id": "e6",
+      "from": {
+        "node": "zone",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "m3",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "existing"
+    },
+    {
+      "id": "e7",
+      "from": {
+        "node": "m3",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "dr",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#d42a24",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "planned"
+    },
+    {
+      "id": "e8",
+      "from": {
+        "node": "dr",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "j",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2f8f3e",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "third"
+    },
+    {
+      "id": "e90",
+      "from": {
+        "node": "j",
+        "side": "top",
+        "index": 0
+      },
+      "to": {
+        "x": 1340,
+        "y": 380
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2f8f3e",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "third"
+    },
+    {
+      "id": "e91",
+      "from": {
+        "node": "j",
+        "side": "top",
+        "index": 0
+      },
+      "to": {
+        "x": 1260,
+        "y": 240
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2f8f3e",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "third"
+    },
+    {
+      "id": "e9",
+      "from": {
+        "node": "m1",
+        "side": "top",
+        "index": 0
+      },
+      "to": {
+        "node": "zone",
+        "side": "bottom",
+        "index": 2
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "existing"
+    },
+    {
+      "id": "e10",
+      "from": {
+        "node": "m2",
+        "side": "top",
+        "index": 0
+      },
+      "to": {
+        "node": "zone",
+        "side": "bottom",
+        "index": 2
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "existing"
+    },
+    {
+      "id": "e11",
+      "from": {
+        "node": "c1",
+        "side": "top",
+        "index": 0
+      },
+      "to": {
+        "node": "m1",
+        "side": "bottom",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "existing"
+    },
+    {
+      "id": "e12",
+      "from": {
+        "node": "c2",
+        "side": "top",
+        "index": 0
+      },
+      "to": {
+        "node": "m2",
+        "side": "bottom",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "existing"
+    },
+    {
+      "id": "e13",
+      "from": {
+        "node": "pw",
+        "side": "top",
+        "index": 0
+      },
+      "to": {
+        "node": "c1",
+        "side": "bottom",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "existing"
+    },
+    {
+      "id": "e14",
+      "from": {
+        "node": "pw",
+        "side": "top",
+        "index": 1
+      },
+      "to": {
+        "node": "c2",
+        "side": "bottom",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#2478b8",
+        "width": 2,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "status": "existing"
+    }
+  ]
+}

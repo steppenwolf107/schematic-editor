@@ -62,11 +62,19 @@ A browser-based editor for schematics and flow diagrams. Symbols sit on grid poi
 - Line ends for start and end: none, open, filled, hollow triangle, diamond, hollow diamond, circle, bar (one), crow's foot (many)
 - Line styles: solid, dashed, dotted. Colour and width are adjustable
 - Optional label that can be moved along the line, and short texts at both ends
+- Start, end, line style, thickness, colour and route are chosen from pictures, in the bar above the canvas and on the right. Clicking an arrow end opens the choice for that end
+- An arrow end dropped on another line joins it with a T-joint
+- Lines that start at a water supply symbol are pipes: blue, without an arrowhead
 - Deleting a symbol also deletes its attached arrows, in a single undo step
 
 ### Diagram types
 Each type has its own symbol set that can be opened and closed in the palette, and a template under New.
-- **Hydraulic scheme:** reservoir, spring, well, pump, valve, pressure reducer, check valve, flow meter, hydrant. Pumps, valves and meters can be rotated. The elevation scale has a zero line and a value for metres per 100 px. A symbol with an elevation keeps its height. Two selected symbols show their height difference and the static pressure (0.0981 bar per metre)
+- **Hydraulic function scheme:** pressure zone, reservoir, spring, pumping station, pump, check valve, water meter, fire flap, pressure reducer, valve, hydrant, T-joint, shaft, info box, legend. Fittings can be rotated in quarter turns
+  - Elevation scale with zero line, metres per 100 px and optional limits. Exports show it as a ladder on both sides
+  - A symbol with an elevation keeps its height. A pressure zone gets its height from its upper and lower elevation
+  - Static pressure: 0.0981 bar per metre of height difference, for zones and for two selected symbols
+  - Status for symbols and lines: existing, planned, to be removed, third party
+  - The legend lists the fittings and states in use
 - **Swimlane process:** lanes with a role, start, end, exclusive and parallel gateway, document. Moving a lane moves its contents. A new lane can be added below and moves the lower lanes down
 - **Data model:** classes with attributes, multiplicities, inheritance, aggregation and composition
 - **System and data flow:** system, database, document, user, cloud
@@ -105,7 +113,7 @@ On macOS and iPadOS, Cmd replaces Ctrl. Shortcuts are inactive during text editi
 - Side panels can be collapsed
 - Light and dark mode, following the system setting with manual override
 - Touch targets of at least 44 x 44 px in the toolbar, the palette and the panels
-- UI language: English, with all texts in one central object so that other languages can be added
+- UI languages: German (Swiss spelling) and English, following the browser with manual override. All texts are in one central object so that other languages can be added
 - Autosave in the browser (IndexedDB), restored on the next visit
 - Save and open diagrams as `.json` files
 - Invalid files show a clear error and leave the current diagram unchanged
@@ -143,6 +151,11 @@ On macOS and iPadOS, Cmd replaces Ctrl. Shortcuts are inactive during text editi
 }
 ```
 - `type`: `rect`, `round`, `ellipse`, `diamond`, `para`, `cylinder`, `hexagon`, `text`, `frame`, `reservoir`, `spring`, `well`, `pump`, `valve`, `prv`, `check`, `meter`, `hydrant`, `lane`, `start`, `end`, `gateX`, `gateP`, `doc`, `class`, `system`, `actor` or `cloud`
+- Further types: `zone`, `shaft`, `info`, `fireflap`, `joint` and `legend`
+- `status` on nodes and edges: `existing`, `planned`, `removed` or `third`
+- `elevLow` and `head` belong to a `zone`, `chambers`, `br`, `lr` and `elevLR` to a `reservoir`, `pumps` to a `well`, `note` and `note2` to an `info`
+- `scale.lo` and `scale.hi` limit the elevation lines and can be null
+- Inline marks in texts: `_{low}`, `^{high}`, `~~struck through~~`
 - `font`: `arial`, `verdana`, `georgia`, `times`, `courier` or `system`. In a `style`, an empty value means the font of the diagram. `bold` and `italic` are true or false
 - `scale`: `base` is the elevation in metres at y = 0, `per` is metres per 100 px
 - `elev` on a node is its fixed elevation, `rot` (1 to 3) its quarter turns, `labelSide` the label position of small symbols

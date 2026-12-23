@@ -7,6 +7,8 @@ Grid-based editor for schematics and flow diagrams. It is a single HTML file tha
 - **Locally:** download `index.html` and open it.
 - **As a web page:** publish the repository with GitHub Pages (Settings, Pages, branch `main`, folder `/`). The page then also works offline after the first visit and can be added to the Home Screen on an iPad.
 
+The interface is available in **German and English**. It follows the browser language and can be switched in the toolbar or on the right when nothing is selected.
+
 ## Drawing
 
 | Goal | How |
@@ -14,6 +16,8 @@ Grid-based editor for schematics and flow diagrams. It is a single HTML file tha
 | Add a symbol | Drag it from the left, or click it and then click the canvas |
 | Connect | Drag from a connection point to another symbol |
 | Add an aligned, connected symbol | Click a connection point |
+| Change an arrow | Select it. The bar shows start, line, thickness, colour, route and end as pictures. A click on the arrow tip opens the choice for that end |
+| Join two lines | Drop an arrow end on a line. A T-joint is inserted |
 | Move a line segment | Select the arrow and drag the segment |
 | Write text | Select a symbol or an arrow and type. This replaces the old text |
 | Edit text | Double-click or Enter, finish with Ctrl+Enter or a click outside |
@@ -35,11 +39,24 @@ Grid-based editor for schematics and flow diagrams. It is a single HTML file tha
 | System and data flow | System, database, document, user, cloud |
 | Organisation chart | "Arrange as tree" places connected symbols automatically |
 
-**Elevations:** switch on "Show elevations" on the right and set the scale. A symbol with a typed elevation stays at that height and only moves sideways. For a reservoir the elevation is the water level, for all other symbols it is the centre. Select two symbols to see the height difference and the static pressure.
+### Hydraulic function scheme
+
+- **Elevation scale:** switch on "Show elevations" on the right. Set the elevation of the zero line, the metres per 100 px and, if needed, the lowest and highest line. A symbol with a typed elevation stays at that height and only moves sideways. For reservoirs and pumping stations the elevation is the water level.
+- **Pressure zone:** upper and lower elevation set the height of the zone. The fill is the colour of the band. With the water level that supplies the zone, it also shows the static pressure at the upper and lower edge.
+- **Reservoir:** 1 to 4 chambers, supply reserve (BR) and fire reserve (LR) per chamber, level of the fire reserve.
+- **Pumping station:** water level and 1 to 3 pumps, each with its own connection at the top.
+- **Shaft:** a box around fittings. Its contents move with it.
+- **Info box:** the first line is the title, further lines are details. A red measure can be added above and below.
+- **Status:** existing (blue), planned (red), to be removed (crossed out in red), third party (green). It applies to symbols and lines.
+- **Legend:** lists the fittings and states used in the diagram and updates itself.
+- **Special text:** `A_{0+3}` lowers, `m^{3}` raises and `~~600~~` strikes through.
+- Select two symbols to see the height difference and the static pressure.
+
+Static pressure is the height difference times 0.0981 bar per metre, without head losses.
 
 **Classes:** the first line of the text is the class name, every further line is an attribute.
 
-The water supply symbols are simplified drawings, not an official symbol standard.
+The water supply symbols follow a sample GWP function scheme. They are not taken from an official symbol standard.
 
 ## Text
 
@@ -83,7 +100,7 @@ On macOS and iPadOS, Cmd replaces Ctrl.
 - The current diagram is saved automatically in the browser. Use **Save** to keep it as a `.json` file.
 - **Export** creates SVG, PNG (1x, 2x, 4x) or a print view for A4 and A3, which can also be saved as PDF.
 - Dark mode flips the lightness of colours on screen only. Files and exports keep the chosen colours.
-- The file format is described in section 10 of [SPEC.md](SPEC.md). Examples for all diagram types are in [examples](examples).
+- The file format is described in section 10 of [SPEC.md](SPEC.md). Examples for all diagram types are in [examples](examples), including a German function scheme.
 
 ## Code
 
