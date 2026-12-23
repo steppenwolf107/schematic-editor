@@ -1,0 +1,270 @@
+{
+  "version": 2,
+  "title": "Data model",
+  "font": "arial",
+  "grid": {
+    "size": 20,
+    "visible": true,
+    "snap": true
+  },
+  "options": {
+    "jumps": true,
+    "avoid": true
+  },
+  "scale": {
+    "on": false,
+    "base": 500,
+    "per": 25
+  },
+  "nodes": [
+    {
+      "id": "org",
+      "type": "class",
+      "x": 0,
+      "y": 0,
+      "w": 200,
+      "h": 120,
+      "label": "Organisation\nName\nUID",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "str",
+      "type": "class",
+      "x": 380,
+      "y": 0,
+      "w": 200,
+      "h": 120,
+      "label": "Structure (abstract)\nName\nYearBuilt",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "zone",
+      "type": "class",
+      "x": 760,
+      "y": 0,
+      "w": 200,
+      "h": 120,
+      "label": "SupplyZone\nName\nPressureMin\nPressureMax",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "res",
+      "type": "class",
+      "x": 240,
+      "y": 260,
+      "w": 200,
+      "h": 120,
+      "label": "Reservoir\nVolume\nWaterLevel",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "pst",
+      "type": "class",
+      "x": 520,
+      "y": 260,
+      "w": 200,
+      "h": 120,
+      "label": "PumpingStation\nFlowRate\nHead",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": {
+        "node": "org",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "str",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "owns",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "fromLabel": "1",
+      "toLabel": "0..*"
+    },
+    {
+      "id": "e2",
+      "from": {
+        "node": "str",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "zone",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "supplies",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "fromLabel": "1..*",
+      "toLabel": "0..*"
+    },
+    {
+      "id": "e3",
+      "from": {
+        "node": "res",
+        "side": "top",
+        "index": 0
+      },
+      "to": {
+        "node": "str",
+        "side": "bottom",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "triangle",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e4",
+      "from": {
+        "node": "pst",
+        "side": "top",
+        "index": 0
+      },
+      "to": {
+        "node": "str",
+        "side": "bottom",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "triangle",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    }
+  ]
+}

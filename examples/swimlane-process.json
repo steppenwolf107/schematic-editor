@@ -1,0 +1,537 @@
+{
+  "version": 2,
+  "title": "Swimlane process",
+  "font": "arial",
+  "grid": {
+    "size": 20,
+    "visible": true,
+    "snap": true
+  },
+  "options": {
+    "jumps": true,
+    "avoid": true
+  },
+  "scale": {
+    "on": false,
+    "base": 500,
+    "per": 25
+  },
+  "nodes": [
+    {
+      "id": "l1",
+      "type": "lane",
+      "x": 0,
+      "y": 0,
+      "w": 1120,
+      "h": 160,
+      "label": "Municipality",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#f8faf9",
+        "stroke": "#6b7c82",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "l2",
+      "type": "lane",
+      "x": 0,
+      "y": 160,
+      "w": 1120,
+      "h": 160,
+      "label": "Authority",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#f8faf9",
+        "stroke": "#6b7c82",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "l3",
+      "type": "lane",
+      "x": 0,
+      "y": 320,
+      "w": 1120,
+      "h": 160,
+      "label": "Engineer",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#f8faf9",
+        "stroke": "#6b7c82",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "s",
+      "type": "start",
+      "x": 80,
+      "y": 60,
+      "w": 40,
+      "h": 40,
+      "label": "Start",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "sub",
+      "type": "round",
+      "x": 180,
+      "y": 40,
+      "w": 160,
+      "h": 80,
+      "label": "Submit plan",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "chk",
+      "type": "round",
+      "x": 380,
+      "y": 200,
+      "w": 160,
+      "h": 80,
+      "label": "Check documents",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "g",
+      "type": "gateX",
+      "x": 620,
+      "y": 200,
+      "w": 80,
+      "h": 80,
+      "label": "Complete?",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "rev",
+      "type": "round",
+      "x": 580,
+      "y": 360,
+      "w": 160,
+      "h": 80,
+      "label": "Revise plan",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "app",
+      "type": "round",
+      "x": 780,
+      "y": 200,
+      "w": 160,
+      "h": 80,
+      "label": "Review and approve",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "inf",
+      "type": "round",
+      "x": 780,
+      "y": 40,
+      "w": 160,
+      "h": 80,
+      "label": "Receive decision",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#cfe8d5",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e",
+      "type": "end",
+      "x": 1020,
+      "y": 60,
+      "w": 40,
+      "h": 40,
+      "label": "End",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": {
+        "node": "s",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "sub",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e2",
+      "from": {
+        "node": "sub",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "chk",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e3",
+      "from": {
+        "node": "chk",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "g",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e4",
+      "from": {
+        "node": "g",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "app",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "Yes",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e5",
+      "from": {
+        "node": "g",
+        "side": "bottom",
+        "index": 0
+      },
+      "to": {
+        "node": "rev",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "No",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "labelPos": 0.25
+    },
+    {
+      "id": "e6",
+      "from": {
+        "node": "rev",
+        "side": "left",
+        "index": 0
+      },
+      "to": {
+        "node": "chk",
+        "side": "bottom",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e7",
+      "from": {
+        "node": "app",
+        "side": "top",
+        "index": 0
+      },
+      "to": {
+        "node": "inf",
+        "side": "bottom",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e8",
+      "from": {
+        "node": "inf",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "e",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    }
+  ]
+}

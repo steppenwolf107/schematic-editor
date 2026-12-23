@@ -50,7 +50,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 #zoomv{min-width:58px;font-variant-numeric:tabular-nums}
 #palette{width:7.4rem;border-right:1px solid var(--line);overflow-y:auto;padding:6px}
 .tile{width:100%;min-height:58px;border:0;border-radius:8px;background:none;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:3px;padding:6px 2px;cursor:grab;touch-action:none;font-size:.86rem;color:var(--muted)}
+  align-items:center;justify-content:center;gap:3px;padding:6px 2px;cursor:grab;touch-action:pan-y;font-size:.86rem;color:var(--muted)}
+.set{width:100%;min-height:44px;border:0;border-top:1px solid var(--line);background:none;display:flex;align-items:center;justify-content:space-between;gap:2px;padding:0 2px 0 6px;font-size:.86rem;font-weight:600;text-align:left;cursor:pointer}
+.set:first-child{border-top:0}
+.set svg{width:18px;flex:none}.set[aria-expanded=false] svg{transform:rotate(-90deg)}
 .tile svg{width:42px;height:27px;color:var(--ink)}
 .tile[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
 @media (hover:hover){.tile:hover:not([aria-pressed=true]){background:var(--hover)}}
@@ -95,6 +98,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 dialog{border:1px solid var(--line);border-radius:14px;background:var(--chrome);color:var(--ink);padding:18px 20px;width:min(25rem,calc(100vw - 32px));box-shadow:var(--shadow)}
 dialog::backdrop{background:rgba(10,20,24,.4)}
 dialog h2{margin:0 0 8px;font-size:1.2rem}
+dialog.wide{width:min(56rem,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow-y:auto}
+.tpls{display:grid;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));gap:10px}
+.tpls button{border:1px solid var(--line);border-radius:10px;background:none;padding:8px 8px 10px;cursor:pointer;display:flex;flex-direction:column;gap:8px;text-align:left}
+@media (hover:hover){.tpls button:hover{background:var(--hover)}}
+.pic{height:8.4rem;border-radius:6px;background:var(--paper);display:grid;place-items:center;overflow:hidden;padding:6px}
+.pic svg{width:100%;height:100%;min-height:0}
 dialog .end{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 #ghost{position:fixed;pointer-events:none;z-index:9;width:60px;margin:-20px 0 0 -30px;opacity:.75}
 @media (max-width:900px){
@@ -125,6 +134,7 @@ dialog .end{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
       </defs>
       <rect id="bgMajor" width="100%" height="100%" fill="url(#pMajor)"/>
       <rect id="bgMinor" width="100%" height="100%" fill="url(#pMinor)"/>
+      <g id="axis" pointer-events="none"></g>
       <g id="world"><g id="lFrames"></g><g id="lNodes"></g><g id="lEdges"></g><g id="lDraft" pointer-events="none"></g></g>
       <g id="over"></g>
     </svg>
@@ -149,7 +159,18 @@ const STRINGS = { en: {
   grid:'Grid', snap:'Snap', gridTip:'Show or hide the grid', snapTip:'Snap to grid points',
   theme:'Appearance', themeAuto:'follows the system', themeLight:'light', themeDark:'dark',
   palette:'Symbols panel', panel:'Properties panel',
-  shapes:{rect:'Rectangle',round:'Rounded',ellipse:'Ellipse',diamond:'Decision',para:'In / out',cylinder:'Cylinder',hexagon:'Hexagon',text:'Text',frame:'Frame'},
+  shapes:{rect:'Rectangle',round:'Rounded',ellipse:'Ellipse',diamond:'Decision',para:'In / out',cylinder:'Cylinder',hexagon:'Hexagon',text:'Text',frame:'Frame',
+    reservoir:'Reservoir',spring:'Spring',well:'Well',pump:'Pump',valve:'Valve',prv:'Pressure reducer',check:'Check valve',meter:'Flow meter',hydrant:'Hydrant',
+    lane:'Lane',start:'Start',end:'End',gateX:'Either / or',gateP:'In parallel',doc:'Document',class:'Class',system:'System',actor:'User',cloud:'Cloud'},
+  sets:{basic:'Basic',water:'Water supply',process:'Process',data:'Data model',system:'Systems',org:'Organisation'},
+  laneTitle:'Role', className:'ClassName', addLane:'Add lane below', rotate:'Rotate', brush:'Copy style', brushTip:'Copy style, then click other symbols or arrows', brushOn:'Click the targets for this style. Esc ends it.',
+  font:'Font', fontDefault:'Diagram font', systemFont:'System font', bold:'Bold', italic:'Italic', type:'Type', labelSide:'Label position', auto:'Automatic', below:'Below', above:'Above',
+  jumps:'Line jumps at crossings', avoid:'Arrows go around symbols', labelFrom:'Text at start', labelTo:'Text at end',
+  one:'One (bar)', many:'Many (crow\u2019s foot)', triangle:'Hollow triangle', diamondOpen:'Hollow diamond',
+  scaleT:'Elevation scale', scaleOn:'Show elevations', scaleBase:'Elevation at zero line (m)', scalePer:'Metres per 100 px', elevation:'Elevation (m)', masl:'m a.s.l.',
+  elevHelp:'A symbol with an elevation keeps its height when you move it. Clear the field to release it.', diff:'Height difference', bar:'bar static pressure',
+  tree:'Arrange as tree', treeDown:'Top to bottom', treeRight:'Left to right', noTree:'There are no connected symbols to arrange', arranged:'Symbols arranged',
+  newTitle:'New diagram', templates:'Choose a template', tpl:{blank:'Empty',flow:'Flow diagram',hydro:'Hydraulic scheme',swim:'Swimlane process',data:'Data model',sys:'System and data flow',org:'Organisation chart'},
   frameTitle:'Frame', textLabel:'Text',
   alignL:'Align left', alignC:'Align centres on a vertical line', alignR:'Align right', alignT:'Align top', alignM:'Align centres on a horizontal line', alignB:'Align bottom',
   distH:'Equal horizontal gaps', distV:'Equal vertical gaps', sameSize:'Same size as the largest', tidy:'Tidy up',
@@ -167,7 +188,7 @@ const STRINGS = { en: {
   helpTitle:'How it works',
   help:[['Connect','Drag from a connection point to another symbol.'],['Add in line','Click a connection point to add an aligned, connected symbol.'],
     ['Align','Orange lines show when edges, centres or gaps match. Select several symbols for the alignment tools.'],
-    ['Text','Double-click a symbol or an arrow.'],['View','Two fingers, the wheel or Space and drag. Pinch or Ctrl and wheel to zoom.'],
+    ['Text','Select a symbol or an arrow and type. Double-click to edit existing text.'],['View','Two fingers, the wheel or Space and drag. Pinch or Ctrl and wheel to zoom.'],
     ['Free placement','Hold Alt while dragging.']],
   emptyTitle:'Start with a symbol', empty:'Drag a symbol from the left onto the grid. It snaps to the grid points.', example:'Open the example',
   tapPlace:'Click on the canvas to place the symbol',
@@ -197,19 +218,28 @@ const mac = /Mac|iPad|iPhone/.test(navigator.platform || '');
 const store = { get(k){try{return localStorage.getItem('schematic-'+k)}catch{return null}}, set(k,v){try{localStorage.setItem('schematic-'+k,v)}catch{}} };
 
 const FONT = 'Arial, Helvetica, sans-serif';
+const FONTS = {arial:['Arial',FONT],verdana:['Verdana','Verdana, Geneva, sans-serif'],georgia:['Georgia','Georgia, serif'],times:['Times New Roman','Times New Roman, Times, serif'],courier:['Courier New','Courier New, Courier, monospace'],system:[T.systemFont,'system-ui, sans-serif']};
 const INK = '#1f2937';
-const NODE_STYLE = {fill:'#ffffff',stroke:INK,width:1.5,dash:'solid',text:INK,size:14,align:'center'};
-const EDGE_STYLE = {stroke:INK,width:1.5,dash:'solid',startHead:'none',endHead:'filled'};
-const SHAPES = {rect:[160,80],round:[160,80],ellipse:[160,80],diamond:[160,80],para:[160,80],cylinder:[80,120],hexagon:[160,80],text:[160,40],frame:[400,240]};
+const NODE_STYLE = {fill:'#ffffff',stroke:INK,width:1.5,dash:'solid',text:INK,size:14,align:'center',font:'',bold:false,italic:false};
+const EDGE_STYLE = {stroke:INK,width:1.5,dash:'solid',startHead:'none',endHead:'filled',size:13,font:'',bold:false,italic:false};
+const SHAPES = {rect:[160,80],round:[160,80],ellipse:[160,80],diamond:[160,80],para:[160,80],cylinder:[80,120],hexagon:[160,80],text:[160,40],frame:[400,240],
+  reservoir:[120,80],spring:[40,40],well:[40,40],pump:[40,40],valve:[40,40],prv:[40,40],check:[40,40],meter:[40,40],hydrant:[40,40],
+  lane:[960,160],start:[40,40],end:[40,40],gateX:[80,80],gateP:[80,80],doc:[120,80],class:[200,120],system:[160,80],actor:[80,80],cloud:[160,80]};
+const SETS = {basic:['rect','round','ellipse','diamond','para','cylinder','hexagon','text','frame'],water:['reservoir','spring','well','pump','valve','prv','check','meter','hydrant'],
+  process:['lane','start','round','gateX','gateP','doc','end'],data:['class','frame','text'],system:['system','cylinder','doc','actor','cloud','round'],org:['rect','round','actor']};
+const CONT = new Set(['frame','lane']);                         /* contain other symbols */
+const OUT = new Set(['reservoir','spring','well','pump','valve','prv','check','meter','hydrant','start','end','gateX','gateP','actor']); /* label outside */
+const ROT = new Set(['pump','valve','prv','check','meter']);    /* two connections, can be rotated */
+const NEXT = {frame:'rect',start:'round',end:'round',gateX:'round',gateP:'round',actor:'system'};
 const SIDES = ['top','right','bottom','left'];
 const DIR = {right:{x:1,y:0},bottom:{x:0,y:1},left:{x:-1,y:0},top:{x:0,y:-1}};
 const OPP = {top:'bottom',bottom:'top',left:'right',right:'left'};
-const MULTI_PORT = new Set(['rect','round','frame']);
-const DASH = ['solid','dashed','dotted'], HEADS = ['none','open','filled','diamond','circle'], ROUTES = ['orthogonal','straight','curved'];
+const MULTI_PORT = new Set(['rect','round','frame','class','system']);
+const DASH = ['solid','dashed','dotted'], HEADS = ['none','open','filled','diamond','circle','triangle','diamondOpen','one','many'], ROUTES = ['orthogonal','straight','curved'];
 const SWATCH = ['#ffffff','#e5e7eb','#fde9b8','#fbd3c4','#cfe8d5','#c9e4f2','#d5d8f5','#f3d3e4'];
 
 /* ---------- State ---------- */
-const emptyDoc = () => ({version:1,title:T.untitled,grid:{size:20,visible:true,snap:true},nodes:[],edges:[]});
+const emptyDoc = () => ({version:2,title:T.untitled,font:'arial',grid:{size:20,visible:true,snap:true},options:{jumps:true,avoid:true},scale:{on:false,base:500,per:25},nodes:[],edges:[]});
 let doc = emptyDoc();
 let nodeMap = new Map(), edgeMap = new Map(), geo = new Map();
 const nodeEl = new Map(), edgeEl = new Map();
@@ -217,7 +247,7 @@ const selN = new Set(), selE = new Set();
 const view = {x:0,y:0,z:1};
 let tool = 'select', multi = false, armed = null, hoverId = null, spaceDown = false;
 let guides = [], gaps = [], marquee = null, target = null, connecting = false;
-let clip = null, pasteN = 0, dark = false, touchMode = matchMedia('(pointer:coarse)').matches;
+let brush = null, used = new Map(), clip = null, pasteN = 0, dark = false, touchMode = matchMedia('(pointer:coarse)').matches;
 
 const G = () => doc.grid.size;
 const snapv = v => Math.round(v/G())*G();
@@ -226,12 +256,20 @@ const snapOn = e => doc.grid.snap && !(e && e.altKey);
 const onGrid = v => Math.abs(v - snapv(v)) < .01;
 const toWorld = (cx,cy) => {const r=svg.getBoundingClientRect(); return {x:(cx-r.left-view.x)/view.z, y:(cy-r.top-view.y)/view.z}};
 const sx = x => r2(x*view.z+view.x), sy = y => r2(y*view.z+view.y);
-function reindex(){ nodeMap = new Map(doc.nodes.map(n=>[n.id,n])); edgeMap = new Map(doc.edges.map(e=>[e.id,e])); }
+function reindex(){ nodeMap = new Map(doc.nodes.map(n=>[n.id,n])); edgeMap = new Map(doc.edges.map(e=>[e.id,e]));
+  used = new Map(); for (const e of doc.edges) for (const q of [e.from,e.to]) if (q.node){ if(!used.has(q.node)) used.set(q.node,new Set()); used.get(q.node).add(q.side); } }
+
+/* ---------- Elevations: y = 0 is the zero line of the scale ---------- */
+const elevToY = m => (doc.scale.base-m)/doc.scale.per*100, yToElev = y => doc.scale.base-y*doc.scale.per/100;
+const refOff = n => n.type==='reservoir' ? n.h*.3 : n.h/2;      /* water level or centre */
+const pinned = n => doc.scale.on && typeof n.elev==='number';
+function pinAll(){ if (doc.scale.on) for (const n of doc.nodes) if (pinned(n)) n.y = r2(elevToY(n.elev)-refOff(n)); }
 
 /* ---------- Connection points ---------- */
 const skew = n => Math.min(40, n.w/4);
+const sidesOf = n => n.type==='text'||n.type==='lane' ? [] : ROT.has(n.type) ? ((n.rot||0)%2?['top','bottom']:['left','right']) : SIDES;
 function portCount(n, side){
-  if (n.type==='text') return 0;
+  if (!sidesOf(n).includes(side)) return 0;
   return MULTI_PORT.has(n.type) ? clamp(n.ports[side]||1,1,5) : 1;
 }
 function portPos(n, side, index){
@@ -271,33 +309,44 @@ function simplify(pts){
 const stubLen = () => Math.max(20, G());
 const D4 = [[1,0],[0,1],[-1,0],[0,-1]];
 const dirIdx = d => D4.findIndex(v=>v[0]===d.x&&v[1]===d.y);
+const inBox = (n,p) => p.x>n.x&&p.x<n.x+n.w&&p.y>n.y&&p.y<n.y+n.h;
+/* Finds a route around the connected symbols, then adds every other symbol that is in the way and tries again. */
 function route(a, b){
   const m = stubLen(), along = (d,from,to) => (to.x-from.x)*d.x+(to.y-from.y)*d.y, off = (d,f,t) => Math.abs((t.x-f.x)*d.y)+Math.abs((t.y-f.y)*d.x);
+  const others = doc.options.avoid ? doc.nodes.filter(n=>n!==a.node&&n!==b.node&&!CONT.has(n.type)&&n.type!=='text'&&!inBox(n,a.p)&&!inBox(n,b.p)) : [];
+  const hits = pts => others.filter(n=>{ for (let i=1;i<pts.length;i++){ const p=pts[i-1],q=pts[i]; if (Math.max(p.x,q.x)>n.x+.5&&Math.min(p.x,q.x)<n.x+n.w-.5&&Math.max(p.y,q.y)>n.y+.5&&Math.min(p.y,q.y)<n.y+n.h-.5) return true; } return false; });
   let la = m, lb = m;
   if (a.dir && b.dir && a.dir.x===-b.dir.x && a.dir.y===-b.dir.y){
     const dist = along(a.dir,a.p,b.p);
-    if (dist>0 && off(a.dir,a.p,b.p)<.01) return [a.p,b.p];
+    if (dist>0 && off(a.dir,a.p,b.p)<.01 && !hits([a.p,b.p]).length) return [a.p,b.p];
     if (dist>0 && dist<2*m) la = lb = dist/2;
   } else for (const [p,q,set] of [[a,b,v=>la=v],[b,a,v=>lb=v]]) if (p.dir && !q.dir){
     const dist = along(p.dir,p.p,q.p);
-    if (dist>0 && off(p.dir,p.p,q.p)<.01) return [a.p,b.p];
+    if (dist>0 && off(p.dir,p.p,q.p)<.01 && !hits([a.p,b.p]).length) return [a.p,b.p];
     if (dist>0) set(Math.min(m,dist));
   }
   const s0 = a.dir ? {x:a.p.x+a.dir.x*la,y:a.p.y+a.dir.y*la} : a.p, s1 = b.dir ? {x:b.p.x+b.dir.x*lb,y:b.p.y+b.dir.y*lb} : b.p;
-  const inside = (n,p) => p.x>n.x&&p.x<n.x+n.w&&p.y>n.y&&p.y<n.y+n.h;
   const obs = [];
-  if (a.node && !inside(a.node,b.p)) obs.push(a.node);
-  if (b.node && b.node!==a.node && !inside(b.node,a.p)) obs.push(b.node);
+  if (a.node && !inBox(a.node,b.p)) obs.push(a.node);
+  if (b.node && b.node!==a.node && !inBox(b.node,a.p)) obs.push(b.node);
   const mid = (u,v) => {const s = snapv((u+v)/2); return s>=Math.min(u,v)&&s<=Math.max(u,v)?s:(u+v)/2};
   const mx = mid(s0.x,s1.x), my = mid(s0.y,s1.y);
-  const X = new Set([s0.x,s1.x,mx]), Y = new Set([s0.y,s1.y,my]);
-  for (const o of obs){ X.add(o.x-m).add(o.x+o.w+m); Y.add(o.y-m).add(o.y+o.h+m); }
-  const xs = [...X].sort((p,q)=>p-q), ys = [...Y].sort((p,q)=>p-q);
-  for (const pad of [m-1,0,null]){
-    const path = search(xs,ys,s0,s1,a.dir,b.dir,obs,pad,mx,my);
-    if (path) return simplify([a.p,...path,b.p]);
+  const solve = () => {
+    const X = new Set([s0.x,s1.x,mx]), Y = new Set([s0.y,s1.y,my]);
+    for (const o of obs){ X.add(o.x-m).add(o.x+o.w+m); Y.add(o.y-m).add(o.y+o.h+m); }
+    const xs = [...X].sort((p,q)=>p-q), ys = [...Y].sort((p,q)=>p-q);
+    for (const pad of [m-1,0]){ const path = search(xs,ys,s0,s1,a.dir,b.dir,obs,pad,mx,my); if (path) return simplify([a.p,...path,b.p]); }
+    if (obs.length<=2){ const path = search(xs,ys,s0,s1,a.dir,b.dir,obs,null,mx,my); if (path) return simplify([a.p,...path,b.p]); }
+    return null;
+  };
+  let best = solve() || simplify([a.p,s0,{x:s1.x,y:s0.y},s1,b.p]), n = hits(best).length;
+  let cur = best;
+  for (let i=0;i<(drag?3:12)&&n;i++){ /* fewer rounds while dragging, the full search runs on release */
+    const more = hits(cur).filter(o=>!obs.includes(o)); if (!more.length||(drag&&obs.length+more.length>12)) break;
+    obs.push(...more); cur = solve(); if (!cur) break;
+    const k = hits(cur).length; if (k<n){ n=k; best=cur; }
   }
-  return simplify([a.p,s0,{x:s1.x,y:s0.y},s1,b.p]);
+  return best;
 }
 function search(xs,ys,s0,s1,da,db,obs,pad,mx,my){
   const nx = xs.length, ny = ys.length, N = nx*ny*4;
@@ -309,23 +358,24 @@ function search(xs,ys,s0,s1,da,db,obs,pad,mx,my){
   const turn = (d,i,j) => 60 + (d%2 ? soft(Math.abs(xs[i]-mx)) : soft(Math.abs(ys[j]-my)));
   const blocked = (x1,y1,x2,y2) => pad!==null && obs.some(o => Math.max(x1,x2)>o.x-pad && Math.min(x1,x2)<o.x+o.w+pad && Math.max(y1,y2)>o.y-pad && Math.min(y1,y2)<o.y+o.h+pad);
   let best = Infinity, bestS = -1;
-  for (;;){
-    let u = -1, c = best;
-    for (let k=0;k<N;k++) if (!done[k] && cost[k]<c){c=cost[k];u=k}
-    if (u<0) break;
+  const heap = [], put = k => { let i=heap.push([cost[k],k])-1; while (i){ const p=(i-1)>>1; if (heap[p][0]<=heap[i][0]) break; [heap[p],heap[i]]=[heap[i],heap[p]]; i=p; } };
+  const take = () => { const top=heap[0], l=heap.pop(); if (heap.length){ heap[0]=l; let i=0; for(;;){ let c=2*i+1; if (c>=heap.length) break; if (c+1<heap.length&&heap[c+1][0]<heap[c][0]) c++; if (heap[i][0]<=heap[c][0]) break; [heap[c],heap[i]]=[heap[i],heap[c]]; i=c; } } return top; };
+  for (let k=0;k<N;k++) if (cost[k]===0) put(k);
+  while (heap.length){
+    const [c,u] = take(); if (c>=best) break; if (done[u]) continue;
     done[u] = 1;
     const d = u%4, j = ((u-d)/4)%ny, i = ((u-d)/4-j)/ny;
     if (i===i1&&j===j1){
-      const extra = need<0||d===need ? 0 : (d+2)%4===need ? Infinity : 60;
+      const extra = need<0||d===need ? 0 : (d+2)%4===need ? Infinity : turn(need,i,j);
       if (c+extra<best){best=c+extra;bestS=u}
-      if (!extra) continue;
+      if (need<0||d===need) continue;
     }
     for (let nd=0;nd<4;nd++){
       if ((nd+2)%4===d) continue;
       const ni = i+D4[nd][0], nj = j+D4[nd][1];
       if (ni<0||nj<0||ni>=nx||nj>=ny||blocked(xs[i],ys[j],xs[ni],ys[nj])) continue;
       const k = id(ni,nj,nd), nc = c+Math.abs(xs[ni]-xs[i])+Math.abs(ys[nj]-ys[j])+(nd===d?0:turn(nd,i,j));
-      if (nc<cost[k]){cost[k]=nc;prev[k]=u}
+      if (nc<cost[k]){cost[k]=nc;prev[k]=u;put(k)}
     }
   }
   if (bestS<0) return null;
@@ -386,10 +436,13 @@ function labelPoint(e,g){
 /* ---------- Drawing: the same markup is used on screen and in exports ---------- */
 const mctx = document.createElement('canvas').getContext('2d');
 const wrapCache = new Map();
-function wrapText(text,width,size,bold){
-  const key = [text,Math.round(width),size,bold].join('\u0001');
+const fontCss = st => (FONTS[st.font]||FONTS[doc.font]||FONTS.arial)[1];
+const setFont = st => { mctx.font = `${st.italic?'italic ':''}${st.bold?'bold ':''}${st.size}px ${fontCss(st)}`; };
+const fontAttr = st => `font-family="${fontCss(st)}" font-size="${st.size}"${st.bold?' font-weight="bold"':''}${st.italic?' font-style="italic"':''}`;
+function wrapText(text,width,st){
+  const key = [text,Math.round(width),st.size,!!st.bold,!!st.italic,fontCss(st)].join('\u0001');
   if (wrapCache.has(key)) return wrapCache.get(key);
-  mctx.font = `${bold?'bold ':''}${size}px ${FONT}`;
+  setFont(st);
   const w = s => mctx.measureText(s).width, lines = [];
   for (const para of String(text).split('\n')){
     let line = '';
@@ -402,7 +455,7 @@ function wrapText(text,width,size,bold){
     }
     lines.push(line);
   }
-  const res = {lines,width:Math.max(0,...lines.map(w))};
+  const res = {lines,width:Math.max(0,...lines.map(w)),word:Math.max(0,...String(text).split(/\s/).map(w))};
   if (wrapCache.size>3000) wrapCache.clear();
   wrapCache.set(key,res);
   return res;
@@ -421,33 +474,93 @@ const same = c => c;
 const dashAttr = (d,w) => d==='dashed'?` stroke-dasharray="${r2(4*w+2)} ${r2(3*w+1)}"`:d==='dotted'?` stroke-dasharray="0.1 ${r2(2.4*w+1)}" stroke-linecap="round"`:'';
 function shapeMarkup(n,C,live){
   const {w,h,style:s} = n, a = `fill="${C(s.fill)}" stroke="${s.width?C(s.stroke):'none'}" stroke-width="${s.width}" stroke-linejoin="round"${dashAttr(s.dash,s.width)}${live?' pointer-events="all"':''}`;
-  const poly = p => `<polygon points="${p.map(q=>q.map(r2).join(',')).join(' ')}" ${a}/>`;
+  const ink = C(s.stroke), line = `fill="none" stroke="${ink}" stroke-width="${s.width}" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"`, full = `fill="${ink}" pointer-events="none"`;
+  const poly = (p,b=a) => `<polygon points="${p.map(q=>q.map(r2).join(',')).join(' ')}" ${b}/>`, circ = (r=0,b=a) => `<ellipse cx="${w/2}" cy="${h/2}" rx="${w/2-r}" ry="${h/2-r}" ${b}/>`;
+  const hit = live ? `<rect width="${w}" height="${h}" fill="none" pointer-events="all"/>` : '';
+  const letter = t => `<text x="${w/2}" y="${r2(h/2+Math.min(w,h)*.19)}" font-family="${FONT}" font-size="${r2(Math.min(w,h)*.52)}" font-weight="bold" text-anchor="middle" ${full}>${t}</text>`;
+  if (ROT.has(n.type)){
+    const o = n.rot||0, W = o%2?h:w, H = o%2?w:h, k = Math.min(H/2,W*.36), t=H/2-k, u=H/2+k, R=Math.min(W,H)/2; let m;
+    if (n.type==='pump') m = `<ellipse cx="${W/2}" cy="${H/2}" rx="${W/2}" ry="${H/2}" ${a}/>`+poly([[W*.3,H*.2],[W,H/2],[W*.3,H*.8]],full);
+    else if (n.type==='meter') m = `<ellipse cx="${W/2}" cy="${H/2}" rx="${W/2}" ry="${H/2}" ${a}/>`;
+    else if (n.type==='check') m = poly([[0,t],[W*.82,H/2],[0,u]])+`<path d="M${r2(W*.82)} ${r2(t)}V${r2(u)}M${r2(W*.82)} ${H/2}H${W}" ${line}/>`;
+    else { m = poly([[0,t],[W/2,H/2],[0,u]])+poly([[W,t],[W/2,H/2],[W,u]],n.type==='prv'?a.replace(/fill="[^"]*"/,`fill="${ink}"`):a);
+      if (n.type==='prv') m += `<path d="M${W/2} ${H/2}V${r2(H/2-R*.95)}M${r2(W*.32)} ${r2(H/2-R*.95)}H${r2(W*.68)}" ${line}/>`; }
+    return hit+(o?`<g transform="translate(${w/2} ${h/2}) rotate(${o*90}) translate(${-W/2} ${-H/2})">${m}</g>`:m)+(n.type==='meter'?letter('Q'):'');
+  }
   switch (n.type){
     case 'round': return `<rect width="${w}" height="${h}" rx="${Math.min(18,h/2,w/2)}" ${a}/>`;
-    case 'ellipse': return `<ellipse cx="${w/2}" cy="${h/2}" rx="${w/2}" ry="${h/2}" ${a}/>`;
+    case 'ellipse': return circ();
     case 'diamond': return poly([[w/2,0],[w,h/2],[w/2,h],[0,h/2]]);
     case 'para': {const k=skew(n);return poly([[k,0],[w,0],[w-k,h],[0,h]])}
     case 'hexagon': {const k=Math.min(w/4,h/2);return poly([[k,0],[w-k,0],[w,h/2],[w-k,h],[k,h],[0,h/2]])}
-    case 'cylinder': {const r=cylR(n);return `<path d="M0 ${r}A${w/2} ${r} 0 0 1 ${w} ${r}V${h-r}A${w/2} ${r} 0 0 1 0 ${h-r}Z" ${a}/><path d="M0 ${r}A${w/2} ${r} 0 0 0 ${w} ${r}" ${a.replace(/fill="[^"]*"/,'fill="none"').replace('pointer-events="all"','pointer-events="none"')}/>`}
-    case 'text': return live ? `<rect width="${w}" height="${h}" fill="none" pointer-events="all"/>` : '';
+    case 'cylinder': {const r=cylR(n);return `<path d="M0 ${r}A${w/2} ${r} 0 0 1 ${w} ${r}V${h-r}A${w/2} ${r} 0 0 1 0 ${h-r}Z" ${a}/><path d="M0 ${r}A${w/2} ${r} 0 0 0 ${w} ${r}" ${line}/>`}
+    case 'text': return hit;
+    case 'lane': return `<rect width="${w}" height="${h}" ${a}/><path d="M40 0V${h}" ${line}/>`;
+    case 'reservoir': {const y=r2(h*.3),q=Math.min(7,h*.09);return `<rect width="${w}" height="${h}" fill="${C('#ffffff')}"${live?' pointer-events="all"':''}/><rect y="${y}" width="${w}" height="${r2(h-y)}" fill="${C(s.fill)}" pointer-events="none"/><rect width="${w}" height="${h}" ${a.replace(/fill="[^"]*"/,'fill="none"')}/><path d="M0 ${y}H${w}" ${line}/>`+poly([[w/2-q,y-q*1.5],[w/2+q,y-q*1.5],[w/2,y]],full)}
+    case 'spring': return hit+`<ellipse cx="${w/2}" cy="${h/2}" rx="${w/2}" ry="${h/2}" ${a.replace(/fill="[^"]*"/,`fill="${C('#ffffff')}"`)}/><path d="M0 ${h/2}A${w/2} ${h/2} 0 0 0 ${w} ${h/2}Q${w*.75} ${h*.34} ${w/2} ${h/2}T0 ${h/2}Z" fill="${C(s.fill)}" stroke="${ink}" stroke-width="${s.width}" stroke-linejoin="round" pointer-events="none"/>`;
+    case 'well': return hit+circ()+circ(Math.min(w,h)*.3,full);
+    case 'hydrant': return hit+circ()+letter('H');
+    case 'start': return hit+circ();
+    case 'end': return hit+circ(1,a.replace(/stroke-width="[^"]*"/,`stroke-width="${Math.max(3.5,s.width*2.6)}"`));
+    case 'gateX': case 'gateP': {const k=Math.min(w,h)*.15,X=w/2,Y=h/2;return poly([[X,0],[w,Y],[X,h],[0,Y]])+`<path d="${n.type==='gateX'?`M${X-k} ${Y-k}L${X+k} ${Y+k}M${X+k} ${Y-k}L${X-k} ${Y+k}`:`M${X-k*1.2} ${Y}H${X+k*1.2}M${X} ${Y-k*1.2}V${Y+k*1.2}`}" ${line.replace(/stroke-width="[^"]*"/,`stroke-width="${Math.max(3,s.width*2)}"`)}/>`}
+    case 'doc': {const k=Math.min(16,w/4,h/4);return poly([[0,0],[w-k,0],[w,k],[w,h],[0,h]])+`<path d="M${w-k} 0V${k}H${w}" ${line}/>`}
+    case 'class': {const y=r2(classLayout(n).head);return `<rect width="${w}" height="${h}" ${a}/><path d="M0 ${y}H${w}" ${line}/>`}
+    case 'system': return `<rect width="${w}" height="${h}" rx="4" ${a}/><path d="M0 14H${w}" ${line}/>`+[8,16,24].map(x=>`<circle cx="${x}" cy="7" r="2" ${full}/>`).join('');
+    case 'actor': return hit+circ()+`<circle cx="${w/2}" cy="${r2(h*.37)}" r="${r2(Math.min(w,h)*.15)}" ${full}/><path d="M${r2(w*.24)} ${r2(h*.78)}C${r2(w*.24)} ${r2(h*.5)} ${r2(w*.76)} ${r2(h*.5)} ${r2(w*.76)} ${r2(h*.78)}Z" ${full}/>`;
+    case 'cloud': {const q=(x,y)=>r2(x*w)+' '+r2(y*h);return `<path d="M${q(.2,1)}C${q(-.0667,1)} ${q(-.0667,0)} ${q(.2,.3)}C${q(.28,-.1)} ${q(.72,-.1)} ${q(.8,.3)}C${q(1.0667,0)} ${q(1.0667,1)} ${q(.8,1)}Z" ${a}/>`}
     default: return `<rect width="${w}" height="${h}" ${a}/>`;
   }
 }
 const cylR = n => Math.min(14,n.h/5);
+/* First line: class name, other lines: attributes */
+function classLayout(n){
+  const s=n.style, lh=s.size*1.25, [t,...r]=String(n.label||'').split('\n'), title=wrapText(t,n.w-16,{...s,bold:true}), attrs=r.length?wrapText(r.join('\n'),n.w-20,s):{lines:[],word:0};
+  const head = title.lines.length*lh+12; return {title:title.lines,attrs:attrs.lines,head,lh,need:head+attrs.lines.length*lh+10,word:Math.max(title.word+16,attrs.word+20)};
+}
+/* Free area for text inside a symbol */
+function innerBox(n){
+  const {w,h} = n; let x = 8, W = w-16, H = h-10, cy = h/2;
+  if (n.type==='diamond'){x=w*.2;W=w*.6;H=h*.55}
+  else if (n.type==='ellipse'){x=w*.12;W=w*.76;H=h*.7}
+  else if (n.type==='para'){x=skew(n)*.8;W=w-2*x}
+  else if (n.type==='hexagon'){x=Math.min(w/4,h/2)*.6;W=w-2*x}
+  else if (n.type==='cylinder'){cy=h/2+cylR(n)*.8;H=h-cylR(n)*3}
+  else if (n.type==='system'){cy=h/2+7;H=h-22}
+  else if (n.type==='cloud'){x=w*.12;W=w*.76;cy=h*.55;H=h*.7}
+  else if (n.type==='doc') H=h-14;
+  else if (n.type==='text') H=h;
+  return {x,w:W,h:H,cy};
+}
+/* Enlarges a symbol in grid steps until its text fits. The centre stays, so arrows stay straight. */
+function grow(n){
+  if (n.locked||!n.label||CONT.has(n.type)||OUT.has(n.type)) return;
+  const st = 2*G();
+  for (let i=0;i<80;i++){
+    let wide, high;
+    if (n.type==='class'){ const c=classLayout(n); wide=c.word>n.w; high=c.need>n.h; }
+    else { const b=innerBox(n), t=wrapText(n.label,Math.max(10,b.w),n.style); wide=t.word>b.w+.5; high=t.lines.length*n.style.size*1.25>b.h+.5; }
+    if (wide&&n.w<800){ n.w+=st; n.x-=st/2; } else if (high&&n.h<4000){ n.h+=st; n.y-=st/2; } else break;
+  }
+}
+/* Label outside a symbol: automatic placement uses the first side without an arrow */
+function outLabel(n){
+  const text = [n.label,pinned(n)?`${r2(n.elev)} ${T.masl}`:''].filter(Boolean).join('\n'); if (!text) return null;
+  const s=n.style, t=wrapText(text,Math.max(150,n.w),s), lh=s.size*1.25, H=t.lines.length*lh, u=used.get(n.id)||new Set();
+  let side = n.labelSide; if (!side) side = ['bottom','top','right','left'].find(k=>!u.has(k))||'corner';
+  const p = {bottom:[n.w/2,n.h+4,'middle'],top:[n.w/2,-H-4,'middle'],right:[n.w+7,n.h/2-H/2,'start'],left:[-7,n.h/2-H/2,'end'],corner:[n.w+5,n.h/2+6,'start']}[side];
+  return {lines:t.lines,lh,anchor:p[2],x:p[0],y:p[1],w:t.width,h:H,bx:p[2]==='middle'?p[0]-t.width/2:p[2]==='end'?p[0]-t.width:p[0]};
+}
 function textMarkup(n,C){
+  const s = n.style, col = `fill="${C(s.text)}" pointer-events="none"`;
+  const spans = (lines,x,top,lh) => lines.map((l,i)=>l?`<tspan x="${r2(x)}" y="${r2(top+i*lh+lh/2+s.size*.35)}">${esc(l)}</tspan>`:'').join('');
+  if (OUT.has(n.type)){ const o=outLabel(n); return o?`<text ${fontAttr(s)} text-anchor="${o.anchor}" ${col}>${spans(o.lines,o.x,o.y,o.lh)}</text>`:''; }
   if (!n.label) return '';
-  const s = n.style, frame = n.type==='frame', pad = 8;
-  let x = pad, w = n.w-2*pad, cy = n.h/2;
-  if (n.type==='diamond'){x=n.w*.2;w=n.w*.6}
-  else if (n.type==='ellipse'){x=n.w*.12;w=n.w*.76}
-  else if (n.type==='para'){x=skew(n)*.8;w=n.w-2*x}
-  else if (n.type==='hexagon'){x=Math.min(n.w/4,n.h/2)*.6;w=n.w-2*x}
-  else if (n.type==='cylinder') cy = n.h/2+cylR(n)*.8;
-  const {lines} = wrapText(n.label,Math.max(10,w),s.size,frame), lh = s.size*1.25;
-  const top = frame ? 8 : cy-lines.length*lh/2;
-  const [anchor,tx] = s.align==='left'?['start',x]:s.align==='right'?['end',x+w]:['middle',x+w/2];
-  return `<text font-family="${FONT}" font-size="${s.size}"${frame?' font-weight="bold"':''} fill="${C(s.text)}" text-anchor="${anchor}" pointer-events="none">`+
-    lines.map((l,i)=>l?`<tspan x="${r2(tx)}" y="${r2(top+i*lh+lh/2+s.size*.35)}">${esc(l)}</tspan>`:'').join('')+'</text>';
+  if (n.type==='class'){ const c=classLayout(n); return `<text ${fontAttr({...s,bold:true})} text-anchor="middle" ${col}>${spans(c.title,n.w/2,6,c.lh)}</text>`+(c.attrs.length?`<text ${fontAttr(s)} text-anchor="start" ${col}>${spans(c.attrs,10,c.head+5,c.lh)}</text>`:''); }
+  const lh = s.size*1.25;
+  if (n.type==='lane'){ const {lines}=wrapText(n.label,n.h-12,{...s,bold:true}); return `<text transform="translate(20 ${n.h/2}) rotate(-90)" ${fontAttr({...s,bold:true})} text-anchor="middle" ${col}>${spans(lines,0,-lines.length*lh/2,lh)}</text>`; }
+  const frame = n.type==='frame', b = innerBox(n), st = frame?{...s,bold:true}:s, {lines} = wrapText(n.label,Math.max(10,b.w),st);
+  const top = frame ? 8 : b.cy-lines.length*lh/2, [anchor,tx] = s.align==='left'?['start',b.x]:s.align==='right'?['end',b.x+b.w]:['middle',b.x+b.w/2];
+  return `<text ${fontAttr(st)} text-anchor="${anchor}" ${col}>${spans(lines,tx,top,lh)}</text>`;
 }
 const nodeMarkup = (n,C,live) => shapeMarkup(n,C,live)+textMarkup(n,C);
 
@@ -458,27 +571,69 @@ function headMarkup(type,p,q,s,C){
   if (type==='open') return {m:`<polyline points="${at(k,k*.45)} ${at(0,0)} ${at(k,-k*.45)}" fill="none" stroke="${col}" stroke-width="${s.width}" stroke-linejoin="round" stroke-linecap="round"/>`,trim:0};
   if (type==='filled') return {m:`<polygon points="${at(0,0)} ${at(k,k*.42)} ${at(k,-k*.42)}" fill="${col}"/>`,trim:k*.85};
   if (type==='diamond') return {m:`<polygon points="${at(0,0)} ${at(k*.75,k*.4)} ${at(k*1.5,0)} ${at(k*.75,-k*.4)}" fill="${col}"/>`,trim:k*1.3};
+  const ln = `fill="none" stroke="${col}" stroke-width="${s.width}" stroke-linejoin="round" stroke-linecap="round"`;
+  if (type==='triangle') return {m:`<polygon points="${at(0,0)} ${at(k*1.3,k*.65)} ${at(k*1.3,-k*.65)}" ${ln}/>`,trim:k*1.3};
+  if (type==='diamondOpen') return {m:`<polygon points="${at(0,0)} ${at(k*.75,k*.4)} ${at(k*1.5,0)} ${at(k*.75,-k*.4)}" ${ln}/>`,trim:k*1.5};
+  if (type==='one') return {m:`<polyline points="${at(k*.8,k*.55)} ${at(k*.8,-k*.55)}" ${ln}/>`,trim:0};
+  if (type==='many') return {m:`<polyline points="${at(0,k*.6)} ${at(k*1.2,0)} ${at(0,-k*.6)}" ${ln}/>`,trim:0};
   return {m:`<circle cx="${r2(p.x-ux*k*.4)}" cy="${r2(p.y-uy*k*.4)}" r="${r2(k*.4)}" fill="${col}"/>`,trim:k*.7};
 }
 function labelBox(e,g){
-  const p = labelPoint(e,g), t = wrapText(e.label,180,13), w = t.width+10, h = t.lines.length*16+4;
-  return {x:p.x-w/2,y:p.y-h/2,w,h,cx:p.x,cy:p.y,lines:t.lines};
+  const p = labelPoint(e,g), z = e.style.size, lh = z*1.23, t = wrapText(e.label,180,e.style), w = t.width+10, h = t.lines.length*lh+4;
+  return {x:p.x-w/2,y:p.y-h/2,w,h,cx:p.x,cy:p.y,lines:t.lines,lh};
 }
-function edgeMarkup(e,g,C,live){
+/* Short texts at both ends, for example 1 and 0..* */
+function endTexts(e,g){
+  const out = [], P = g.poly, n = P.length, z = e.style.size;
+  for (const [text,p,q] of [[e.fromLabel,P[0],g.curve?g.curve[0]:P[1]],[e.toLabel,P[n-1],g.curve?g.curve[1]:P[n-2]]]) if (text){
+    const dx=q.x-p.x, dy=q.y-p.y, w=wrapText(text,1e4,e.style).width, hor=Math.abs(dx)>=Math.abs(dy), end=hor&&dx<0;
+    const x=p.x+(hor?(end?-8:8):9), y=hor?p.y-7:dy>0?p.y+z+5:p.y-9; out.push({text,x,y,end,bx:end?x-w:x,by:y-z,w,h:z*1.3});
+  }
+  return out;
+}
+/* Horizontal lines jump over vertical ones. Branches from the same point do not. */
+const samePort = (a,b) => !!a.node&&a.node===b.node&&a.side===b.side&&a.index===b.index;
+const sharesPort = (a,b) => samePort(a.from,b.from)||samePort(a.to,b.to)||samePort(a.from,b.to)||samePort(a.to,b.from);
+const JR = 5;
+function findJumps(edges){
+  const V = [], res = new Map(); if (!doc.options.jumps) return res;
+  const each = (e,f) => { const g=geo.get(e.id); if (!g||g.curve) return; for (let i=1;i<g.poly.length;i++) f(g.poly[i-1],g.poly[i],i-1); };
+  for (const e of edges) each(e,(p,q)=>{ if (Math.abs(p.x-q.x)<.01) V.push([p.x,Math.min(p.y,q.y)+2,Math.max(p.y,q.y)-2,e]); });
+  V.sort((m,n)=>m[0]-n[0]);
+  const from = x => { let a=0,b=V.length; while (a<b){ const m=(a+b)>>1; if (V[m][0]<=x) a=m+1; else b=m; } return a; };
+  for (const e of edges){ const o={}; let any=false;
+    each(e,(p,q,i)=>{ if (Math.abs(p.y-q.y)>.01) return; const a=Math.min(p.x,q.x)+JR+5,b=Math.max(p.x,q.x)-JR-5, xs=[];
+      for (let k=from(a);k<V.length&&V[k][0]<b;k++){ const v=V[k]; if (v[3]!==e&&p.y>v[1]&&p.y<v[2]&&!sharesPort(v[3],e)) xs.push(v[0]); }
+      if (xs.length){ o[i]=xs.filter((x,k)=>!k||x-xs[k-1]>.01); any=true; } });
+    if (any) res.set(e.id,o);
+  }
+  return res;
+}
+function polyPath(p,jumps){
+  const xy = q => `${r2(q.x)} ${r2(q.y)}`; let d = 'M'+xy(p[0]);
+  for (let i=1;i<p.length;i++){
+    const a=p[i-1], b=p[i], s=b.x>a.x?1:-1; let at=a.x;
+    for (const x of (jumps?.[i-1]||[]).slice().sort((m,n)=>(m-n)*s)) if ((x-JR*s-at)*s>=0&&(b.x-x-JR*s)*s>=0){ d+=`L${r2(x-JR*s)} ${r2(a.y)}A${JR} ${JR} 0 0 ${s>0?1:0} ${r2(x+JR*s)} ${r2(a.y)}`; at=x+JR*s; }
+    d += 'L'+xy(b);
+  }
+  return d;
+}
+function edgeMarkup(e,g,C,live,jumps=g.jumps){
   const s = e.style, P = g.poly, n = P.length;
   const from = g.curve ? g.curve[0] : P[1], to = g.curve ? g.curve[1] : P[n-2];
   const h1 = headMarkup(s.startHead,P[0],from,s,C), h2 = headMarkup(s.endHead,P[n-1],to,s,C);
   const cut = (p,q,t) => {const L=Math.hypot(q.x-p.x,q.y-p.y);if(!L||!t)return p;const f=Math.min(t,L*.9)/L;return {x:p.x+(q.x-p.x)*f,y:p.y+(q.y-p.y)*f}};
   const a = cut(P[0],from,h1.trim), b = cut(P[n-1],to,h2.trim), xy = p => `${r2(p.x)} ${r2(p.y)}`;
-  const d = g.curve ? `M${xy(a)}C${xy(g.curve[0])} ${xy(g.curve[1])} ${xy(b)}` : 'M'+[a,...P.slice(1,-1),b].map(xy).join('L');
+  const d = g.curve ? `M${xy(a)}C${xy(g.curve[0])} ${xy(g.curve[1])} ${xy(b)}` : polyPath([a,...P.slice(1,-1),b],jumps);
   let mask = '', ref = '', label = '';
   if (e.label){
     const l = labelBox(e,g), bb = boxOf(P,40+l.w), mid = 'm-'+e.id.replace(/[^\w-]/g,'_');
     mask = `<mask id="${mid}" maskUnits="userSpaceOnUse" x="${r2(bb.x)}" y="${r2(bb.y)}" width="${r2(bb.w)}" height="${r2(bb.h)}"><rect x="${r2(bb.x)}" y="${r2(bb.y)}" width="${r2(bb.w)}" height="${r2(bb.h)}" fill="#fff"/><rect x="${r2(l.x)}" y="${r2(l.y)}" width="${r2(l.w)}" height="${r2(l.h)}" fill="#000"/></mask>`;
     ref = ` mask="url(#${mid})"`;
-    label = `<text font-family="${FONT}" font-size="13" text-anchor="middle" fill="${C(s.stroke)}" pointer-events="none">`+l.lines.map((t,i)=>`<tspan x="${r2(l.cx)}" y="${r2(l.y+2+i*16+12.5)}">${esc(t)}</tspan>`).join('')+'</text>';
+    label = `<text ${fontAttr(s)} text-anchor="middle" fill="${C(s.stroke)}" pointer-events="none">`+l.lines.map((t,i)=>`<tspan x="${r2(l.cx)}" y="${r2(l.y+2+i*l.lh+s.size*.96)}">${esc(t)}</tspan>`).join('')+'</text>';
     if (live) label = `<rect data-label="1" x="${r2(l.x)}" y="${r2(l.y)}" width="${r2(l.w)}" height="${r2(l.h)}" fill="none" pointer-events="all"/>`+label;
   }
+  for (const t of endTexts(e,g)) label += `<text ${fontAttr(s)} x="${r2(t.x)}" y="${r2(t.y)}" text-anchor="${t.end?'end':'start'}" fill="${C(s.stroke)}" pointer-events="none">${esc(t.text)}</text>`;
   const hit = live ? `<path d="${d}" fill="none" stroke="transparent" stroke-width="${touchMode?26:14}" vector-effect="non-scaling-stroke" pointer-events="stroke"/>` : '';
   return mask+`<g${ref}><path d="${d}" fill="none" stroke="${C(s.stroke)}" stroke-width="${s.width}" stroke-linejoin="round"${dashAttr(s.dash,s.width)}/>${h1.m}${h2.m}</g>${hit}${label}`;
 }
@@ -495,18 +650,26 @@ const theme = () => dark ? flip : same;
 function placeNode(n){ nodeEl.get(n.id)?.setAttribute('transform',`translate(${r2(n.x)} ${r2(n.y)})`); }
 function drawNode(n){
   let el = nodeEl.get(n.id);
-  if (!el){ el=document.createElementNS(NS,'g'); el.setAttribute('data-node',n.id); nodeEl.set(n.id,el); $(n.type==='frame'?'lFrames':'lNodes').append(el); }
+  if (!el){ el=document.createElementNS(NS,'g'); el.setAttribute('data-node',n.id); nodeEl.set(n.id,el); $(CONT.has(n.type)?'lFrames':'lNodes').append(el); }
   el.innerHTML = nodeMarkup(n,theme(),true); placeNode(n);
 }
-function drawEdge(e){
+function paintEdge(e){
   let el = edgeEl.get(e.id);
   if (!el){ el=document.createElementNS(NS,'g'); el.setAttribute('data-edge',e.id); edgeEl.set(e.id,el); $('lEdges').append(el); }
-  const g = geometry(e); geo.set(e.id,g); el.innerHTML = edgeMarkup(e,g,theme(),true);
+  el.innerHTML = edgeMarkup(e,geo.get(e.id),theme(),true);
 }
+/* Redraws the given arrows and all others whose line jumps have changed */
+function drawEdges(list){
+  const now = new Set(list);
+  for (const e of now) geo.set(e.id,geometry(e));
+  const jumps = findJumps(doc.edges);
+  for (const e of doc.edges){ const g=geo.get(e.id); if (!g) continue; const j=jumps.get(e.id), k=j?JSON.stringify(j):''; if (now.has(e)||g.key!==k){ g.jumps=j; g.key=k; paintEdge(e); } }
+}
+const drawEdge = e => drawEdges([e]);
 function renderAll(){
-  reindex(); nodeEl.clear(); edgeEl.clear(); geo.clear();
+  reindex(); pinAll(); nodeEl.clear(); edgeEl.clear(); geo.clear();
   for (const l of ['lFrames','lNodes','lEdges']) $(l).textContent='';
-  doc.nodes.forEach(drawNode); doc.edges.forEach(drawEdge);
+  doc.nodes.forEach(drawNode); drawEdges(doc.edges);
   for (const i of selN) if (!nodeMap.has(i)) selN.delete(i);
   for (const i of selE) if (!edgeMap.has(i)) selE.delete(i);
   if (!nodeMap.has(hoverId)) hoverId = null;
@@ -524,9 +687,15 @@ function renderView(){
   ma.firstChild.setAttribute('d',`M0 .5H${M}M.5 0V${M}`);
   $('bgMinor').style.display = doc.grid.visible && g>=7 ? '' : 'none';
   $('bgMajor').style.display = doc.grid.visible && M>=12 ? '' : 'none';
+  let ax = '';
+  if (doc.scale.on){ const r=svg.getBoundingClientRect(), st=axisStep(60/z);
+    for (let k=Math.ceil(yToElev((r.height-y)/z)/st);k*st<=yToElev(-y/z);k++){ const Y=r2(elevToY(k*st)*z+y); ax+=`<path d="M0 ${Y}H${r2(r.width)}" stroke="var(--accent)" stroke-opacity=".35"/><text x="6" y="${Y-4}" font-size="12" fill="var(--accent)">${r2(k*st)} m</text>`; } }
+  $('axis').innerHTML = ax;
   $('zoomv').textContent = Math.round(z*100)+' %';
   renderOver();
 }
+/* Round distance in metres that covers at least px pixels */
+function axisStep(px){ const m=px*doc.scale.per/100, p=10**Math.floor(Math.log10(m)); return [1,2,5,10].map(k=>k*p).find(k=>k>=m-1e-9); }
 function renderOver(){
   let h = '';
   const z = view.z, rect = (n,c,p=0) => `<rect x="${sx(n.x)-p}" y="${sy(n.y)-p}" width="${r2(n.w*z)+2*p}" height="${r2(n.h*z)+2*p}" fill="none" stroke="var(--accent)" ${c}/>`;
@@ -571,14 +740,14 @@ function draft(html){ $('lDraft').innerHTML = html||''; }
 
 /* ---------- History and autosave ---------- */
 let hist = [], hi = -1;
-const ser = () => JSON.stringify({title:doc.title,nodes:doc.nodes,edges:doc.edges});
+const ser = () => JSON.stringify({title:doc.title,font:doc.font,scale:doc.scale,nodes:doc.nodes,edges:doc.edges});
 function commit(){
   const s = ser();
   if (s===hist[hi]) { refreshUI(); return false; }
   hist.length = hi+1; hist.push(s); if (hist.length>250) hist.shift(); hi = hist.length-1;
   autosave(); refreshUI(); return true;
 }
-function restore(i){ const o=JSON.parse(hist[i]); hi=i; doc.title=o.title; doc.nodes=o.nodes; doc.edges=o.edges; renderAll(); autosave(); refreshUI(); }
+function restore(i){ const o=JSON.parse(hist[i]); hi=i; doc.title=o.title; doc.font=o.font; doc.scale=o.scale; doc.nodes=o.nodes; doc.edges=o.edges; renderAll(); autosave(); refreshUI(); }
 const undo = () => { finishEdit(); if (hi>0) restore(hi-1); };
 const redo = () => { finishEdit(); if (hi<hist.length-1) restore(hi+1); };
 
@@ -599,20 +768,28 @@ addEventListener('pagehide',()=>{ if (saveTimer) flush(); });
 function normalize(raw){
   const fail = m => { throw new Error(m) };
   if (!raw||typeof raw!=='object'||!Array.isArray(raw.nodes)||!Array.isArray(raw.edges)||typeof raw.version!=='number') fail(T.errFormat);
-  if (raw.version>1) fail(T.errVersion);
+  if (raw.version>2) fail(T.errVersion);
   const num = (v,d,a=-1e6,b=1e6) => typeof v==='number'&&isFinite(v) ? clamp(v,a,b) : d;
   const col = (v,d) => typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v.toLowerCase():v==='none'?'none':d;
   const pick = (v,l,d) => l.includes(v)?v:d, str = (v,n=5000) => typeof v==='string'?v.slice(0,n):'';
   const g = raw.grid||{}, d = emptyDoc(), ids = new Set();
   d.title = str(raw.title,200)||T.untitled;
   d.grid = {size:pick(g.size,[10,20,40],20),visible:g.visible!==false,snap:g.snap!==false};
+  d.font = pick(raw.font,Object.keys(FONTS),'arial');
+  const op = raw.options||{}, sc = raw.scale||{};
+  d.options = {jumps:op.jumps!==false,avoid:op.avoid!==false};
+  d.scale = {on:sc.on===true,base:num(sc.base,500,-1000,9000),per:num(sc.per,25,.1,10000)};
+  const face = s => ({font:pick(s.font,Object.keys(FONTS),''),bold:s.bold===true,italic:s.italic===true});
   d.nodes = raw.nodes.map((n,i)=>{
     const bad = () => fail(T.errNode+(i+1));
     if (!n||typeof n.id!=='string'||!n.id||ids.has(n.id)||!Object.hasOwn(SHAPES,n.type)||[n.x,n.y,n.w,n.h].some(v=>typeof v!=='number'||!isFinite(v))||n.w<=0||n.h<=0) bad();
     ids.add(n.id);
     const s = n.style||{}, p = n.ports||{}, o = {id:n.id,type:n.type,x:num(n.x),y:num(n.y),w:num(n.w,0,10,2e4),h:num(n.h,0,10,2e4),label:str(n.label),
       ports:Object.fromEntries(SIDES.map(k=>[k,Math.round(num(p[k],1,1,5))])),
-      style:{fill:col(s.fill,NODE_STYLE.fill),stroke:col(s.stroke,INK),width:num(s.width,1.5,0,12),dash:pick(s.dash,DASH,'solid'),text:col(s.text,INK),size:num(s.size,14,6,96),align:pick(s.align,['left','center','right'],'center')}};
+      style:{fill:col(s.fill,NODE_STYLE.fill),stroke:col(s.stroke,INK),width:num(s.width,1.5,0,12),dash:pick(s.dash,DASH,'solid'),text:col(s.text,INK),size:num(s.size,14,6,96),align:pick(s.align,['left','center','right'],'center'),...face(s)}};
+    if (ROT.has(o.type)&&[1,2,3].includes(n.rot)) o.rot = n.rot;
+    if (OUT.has(o.type)&&SIDES.includes(n.labelSide)) o.labelSide = n.labelSide;
+    if (typeof n.elev==='number'&&isFinite(n.elev)) o.elev = num(n.elev,0,-1000,9000);
     if (n.locked===true) o.locked = true;
     if (typeof n.group==='string') o.group = n.group;
     return o;
@@ -629,7 +806,8 @@ function normalize(raw){
     };
     const s = e.style||{}, o = {id:e.id,from:end(e.from),to:end(e.to),routing:pick(e.routing,ROUTES,'orthogonal'),
       waypoints:Array.isArray(e.waypoints)?e.waypoints.slice(0,100).map(end).filter(p=>!p.node):[],label:str(e.label),
-      style:{stroke:col(s.stroke,INK),width:num(s.width,1.5,.5,12),dash:pick(s.dash,DASH,'solid'),startHead:pick(s.startHead,HEADS,'none'),endHead:pick(s.endHead,HEADS,'filled')}};
+      style:{stroke:col(s.stroke,INK),width:num(s.width,1.5,.5,12),dash:pick(s.dash,DASH,'solid'),startHead:pick(s.startHead,HEADS,'none'),endHead:pick(s.endHead,HEADS,'filled'),size:num(s.size,13,6,96),...face(s)}};
+    for (const k of ['fromLabel','toLabel']) if (str(e[k],60)) o[k] = str(e[k],60);
     if (o.waypoints.length) o.firstDir = e.firstDir==='v'?'v':'h';
     if (typeof e.labelPos==='number') o.labelPos = num(e.labelPos,.5,0,1);
     return o;
@@ -640,13 +818,13 @@ function normalize(raw){
 /* ---------- Editing ---------- */
 const units = ids => { /* a group counts as one unit, contents of a selected frame move with it */
   const list = [...ids].map(i=>nodeMap.get(i)).filter(Boolean), inFrames = new Set();
-  for (const f of list) if (f.type==='frame') contents(f).forEach(n=>inFrames.add(n.id));
+  for (const f of list) if (CONT.has(f.type)) contents(f).forEach(n=>inFrames.add(n.id));
   const m = new Map();
   for (const n of list){ if (inFrames.has(n.id)) continue; const k=n.group||n.id; if(!m.has(k)) m.set(k,[]); m.get(k).push(n); }
   return [...m.values()].map(nodes=>({nodes,locked:nodes.some(n=>n.locked),...boxNodes(nodes)}));
 };
 const contents = f => doc.nodes.filter(n=>n!==f&&n.x>=f.x&&n.y>=f.y&&n.x+n.w<=f.x+f.w&&n.y+n.h<=f.y+f.h&&(n.w<f.w||n.h<f.h));
-function withContents(nodes){ const s = new Set(); for (const n of nodes) if (!n.locked){ s.add(n); if (n.type==='frame') contents(n).forEach(c=>{if(!c.locked)s.add(c)}); } return [...s]; }
+function withContents(nodes){ const s = new Set(); for (const n of nodes) if (!n.locked){ s.add(n); if (CONT.has(n.type)) contents(n).forEach(c=>{if(!c.locked)s.add(c)}); } return [...s]; }
 function edgesOf(ids){ return doc.edges.filter(e=>ids.has(e.from.node)||ids.has(e.to.node)); }
 
 /* Moves nodes and everything that travels with them. Returns a function (dx,dy). */
@@ -657,22 +835,22 @@ function mover(nodes,edgeIds=new Set()){
     return {e,f:e.from.node?null:{...e.from},t:e.to.node?null:{...e.to},mf:goes(e.from),mt:goes(e.to),w:clone(e.waypoints||[])};
   });
   return {ids,list,move(dx,dy){
-    for (const [n,x,y] of o){ n.x=x+dx; n.y=y+dy; placeNode(n); }
+    for (const [n,x,y] of o){ n.x=x+dx; if (!pinned(n)) n.y=y+dy; placeNode(n); }
     for (const q of es){
       if (q.f&&q.mf) q.e.from={x:q.f.x+dx,y:q.f.y+dy};
       if (q.t&&q.mt) q.e.to={x:q.t.x+dx,y:q.t.y+dy};
       if (q.mf&&q.mt) q.e.waypoints=q.w.map(p=>({x:p.x+dx,y:p.y+dy}));
-      drawEdge(q.e);
     }
+    drawEdges(es.map(q=>q.e));
   }};
 }
 
 /* Snapping of a box: aligned positions attract first, otherwise the nearest grid point is used. */
-function snapBox(b,skip,e){
+function snapBox(b,skip,e,fixY){
   const grid = snapOn(e), z = view.z, tol = grid ? G()*.7 : (e&&e.altKey?0:7/z);
   const r = svg.getBoundingClientRect(), a = toWorld(r.left,r.top), c = toWorld(r.right,r.bottom);
   const others = doc.nodes.filter(n=>!skip.has(n.id)&&n.x<c.x&&n.y<c.y&&n.x+n.w>a.x&&n.y+n.h>a.y);
-  const lane = (p,s,cp,cs) => others.filter(o=>o.type!=='frame'&&o[cp]<b[cp]+b[cs]&&o[cp]+o[cs]>b[cp]).sort((m,n)=>m[p]-n[p]);
+  const lane = (p,s,cp,cs) => others.filter(o=>!CONT.has(o.type)&&o[cp]<b[cp]+b[cs]&&o[cp]+o[cs]>b[cp]).sort((m,n)=>m[p]-n[p]);
   const axis = (p,s,cp,cs) => {
     const raw = b[p], size = b[s], cand = [];
     for (const o of others){ cand.push([o[p]+o[s]/2-size/2,0]); cand.push([o[p],.25]); cand.push([o[p]+o[s]-size,.25]); }
@@ -684,7 +862,7 @@ function snapBox(b,skip,e){
     for (const [v,bias] of cand){ const d=Math.abs(v-raw)+bias*(grid?G():2/z); if (d<bd&&(!grid||onGrid(v))){bd=d;best=v} }
     return best!==null ? best : grid ? snapv(raw) : raw;
   };
-  const res = {x:axis('x','w','y','h'),y:axis('y','h','x','w'),w:b.w,h:b.h};
+  const res = {x:axis('x','w','y','h'),y:fixY?b.y:axis('y','h','x','w'),w:b.w,h:b.h};
   showGuides(res,others);
   return res;
 }
@@ -699,7 +877,7 @@ function showGuides(b,others){
       if (eq(o[p]+o[s],b[p]+b[s])) add(b[p]+b[s],o);
     }
     for (const [pos,[lo,hi]] of m) guides.push(v?{x1:pos,x2:pos,y1:lo-12/view.z,y2:hi+12/view.z}:{y1:pos,y2:pos,x1:lo-12/view.z,x2:hi+12/view.z});
-    const row = others.filter(o=>o.type!=='frame'&&o[cp]<b[cp]+b[cs]&&o[cp]+o[cs]>b[cp]);
+    const row = others.filter(o=>!CONT.has(o.type)&&o[cp]<b[cp]+b[cs]&&o[cp]+o[cs]>b[cp]);
     const L = row.filter(o=>o[p]+o[s]<=b[p]).sort((m1,n)=>m1[p]+m1[s]-n[p]-n[s]).slice(-2), R = row.filter(o=>o[p]>=b[p]+b[s]).sort((m1,n)=>m1[p]-n[p]).slice(0,2);
     const seq = [...L,b,...R], gp = [];
     for (let i=1;i<seq.length;i++) gp.push({d:seq[i][p]-seq[i-1][p]-seq[i-1][s],a:seq[i-1][p]+seq[i-1][s],b:seq[i][p],i});
@@ -714,12 +892,11 @@ const clearGuides = () => { guides=[]; gaps=[]; };
 
 function newNode(type,x,y){
   const [w,h] = SHAPES[type], snap = doc.grid.snap;
-  const n = {id:uid('n'),type,x,y,w:snap?fitSize(w):w,h:snap?fitSize(h):h,label:type==='text'?T.textLabel:type==='frame'?T.frameTitle:'',ports:{top:1,right:1,bottom:1,left:1},style:{...NODE_STYLE}};
-  if (type==='frame') Object.assign(n.style,{fill:'#f1f5f4',dash:'dashed',align:'left',stroke:'#6b7c82'});
-  if (type==='text') Object.assign(n.style,{fill:'none',width:0});
-  return n;
+  const n = {id:uid('n'),type,x,y,w:snap?fitSize(w):w,h:snap?fitSize(h):h,label:{text:T.textLabel,frame:T.frameTitle,lane:T.laneTitle,class:T.className}[type]||'',ports:{top:1,right:1,bottom:1,left:1},style:{...NODE_STYLE}};
+  Object.assign(n.style,typeStyle(type)); return n;
 }
-function addNode(n){ if (n.type==='frame') doc.nodes.unshift(n); else doc.nodes.push(n); }
+const typeStyle = t => t==='frame'?{fill:'#f1f5f4',dash:'dashed',align:'left',stroke:'#6b7c82'}:t==='lane'?{fill:'#f8faf9',stroke:'#6b7c82'}:t==='text'?{fill:'none',width:0}:['reservoir','spring','well'].includes(t)?{fill:'#a9d3ea'}:{};
+function addNode(n){ if (CONT.has(n.type)) doc.nodes.unshift(n); else doc.nodes.push(n); }
 function setSel(ns=[],es=[]){ selN.clear(); selE.clear(); ns.forEach(i=>selN.add(i)); es.forEach(i=>selE.add(i)); }
 const groupOf = n => n.group ? doc.nodes.filter(m=>m.group===n.group).map(m=>m.id) : [n.id];
 
@@ -731,19 +908,19 @@ function dropShape(type,p,e){
   const n = ghostAt(type,p,e); clearGuides(); draft(); addNode(n); setSel([n.id]); renderAll(); commit();
 }
 function quickAdd(src,side,index){
-  const t = src.type==='frame'?'rect':src.type, p = portPos(src,side,index), d = DIR[side];
-  const n = newNode(t,0,0); if (src.type!=='frame'){ n.w=src.w; n.h=src.h; n.style={...src.style}; n.ports={...src.ports}; }
+  const t = NEXT[src.type]||src.type, p = portPos(src,side,index), d = DIR[side];
+  const n = newNode(t,0,0); if (t===src.type){ n.w=src.w; n.h=src.h; n.style={...src.style}; n.ports={...src.ports}; if (src.rot) n.rot=src.rot; if (!sidesOf(n).includes(OPP[side])) n.rot=d.y?1:0; }
   const gap = Math.max(80,2*G()), base = d.x ? {x:d.x>0?p.x+gap:p.x-gap-n.w,y:p.y-n.h/2} : {x:p.x-n.w/2,y:d.y>0?p.y+gap:p.y-gap-n.h};
   const x0 = src.type==='para'&&d.x ? base.x-d.x*skew(src)/2 : base.x;
   const step = (d.x?n.h:n.w)+2*G();
   for (let i=0;i<40;i++){
     const k = (i%2?1:-1)*Math.ceil(i/2)*step;
     n.x = x0+(d.x?0:k); n.y = base.y+(d.x?k:0);
-    if (!doc.nodes.some(o=>o.type!=='frame'&&o.x<n.x+n.w&&o.x+o.w>n.x&&o.y<n.y+n.h&&o.y+o.h>n.y)) break;
+    if (!doc.nodes.some(o=>!CONT.has(o.type)&&o.x<n.x+n.w&&o.x+o.w>n.x&&o.y<n.y+n.h&&o.y+o.h>n.y)) break;
   }
   addNode(n);
   const c = portCount(n,OPP[side]);
-  doc.edges.push(newEdge({node:src.id,side,index},{node:n.id,side:OPP[side],index:(c-1)>>1}));
+  const ne = newEdge({node:src.id,side,index},{node:n.id,side:OPP[side],index:(c-1)>>1}); if (t==='class') ne.style.endHead='none'; doc.edges.push(ne);
   setSel([n.id]); renderAll(); commit(); reveal(n);
 }
 const newEdge = (from,to) => ({id:uid('e'),from,to,routing:'orthogonal',waypoints:[],label:'',style:{...EDGE_STYLE}});
@@ -772,7 +949,7 @@ function insert(c,off){
   const nodes = src.nodes.map(n=>{ const id=uid('n'); map.set(n.id,id); n.id=id; n.x+=off; n.y+=off; delete n.locked; if(n.group){if(!grp.has(n.group))grp.set(n.group,uid('g'));n.group=grp.get(n.group)} return n; });
   const mv = p => p.node?{...p,node:map.get(p.node)}:{x:p.x+off,y:p.y+off};
   const edges = src.edges.map(e=>({...e,id:uid('e'),from:mv(e.from),to:mv(e.to),waypoints:(e.waypoints||[]).map(mv)}));
-  nodes.filter(n=>n.type==='frame').reverse().forEach(n=>doc.nodes.unshift(n)); doc.nodes.push(...nodes.filter(n=>n.type!=='frame')); doc.edges.push(...edges);
+  nodes.filter(n=>CONT.has(n.type)).reverse().forEach(n=>doc.nodes.unshift(n)); doc.nodes.push(...nodes.filter(n=>!CONT.has(n.type))); doc.edges.push(...edges);
   setSel(nodes.map(n=>n.id),edges.map(e=>e.id)); renderAll(); commit();
 }
 function copySel(){ const c=grab(); if(c){clip=c;pasteN=0;refreshUI()} return c; }
@@ -799,7 +976,9 @@ function distribute(h){
   applyUnits(us,u=>h?[to.get(u)-u.x,0]:[0,to.get(u)-u.y]); commit();
 }
 function sameSize(){
-  const ns = [...selN].map(i=>nodeMap.get(i)).filter(n=>n&&n.type!=='frame'&&!n.locked); if (ns.length<2) return;
+  const lanes = [...selN].map(i=>nodeMap.get(i)).filter(n=>n&&n.type==='lane'&&!n.locked);
+  if (lanes.length>1){ const x=Math.min(...lanes.map(n=>n.x)), w=Math.max(...lanes.map(n=>n.x+n.w))-x; for (const n of lanes){n.x=x;n.w=w} renderAll(); commit(); return; }
+  const ns = [...selN].map(i=>nodeMap.get(i)).filter(n=>n&&!CONT.has(n.type)&&!n.locked); if (ns.length<2) return;
   let w = Math.max(...ns.map(n=>n.w)), h = Math.max(...ns.map(n=>n.h)); if (doc.grid.snap){w=fitSize(w);h=fitSize(h)}
   for (const n of ns){ n.x+=(n.w-w)/2; n.y+=(n.h-h)/2; n.w=w; n.h=h; if (doc.grid.snap){n.x=snapv(n.x);n.y=snapv(n.y)} }
   renderAll(); commit();
@@ -808,7 +987,7 @@ function sameSize(){
 function tidy(){
   const ids = new Set(selN.size?selN:doc.nodes.map(n=>n.id)), ns = doc.nodes.filter(n=>ids.has(n.id)&&!n.locked);
   for (const n of ns){ const cx=n.x+n.w/2, cy=n.y+n.h/2; n.w=fitSize(n.w); n.h=fitSize(n.h); n.x=snapv(cx)-n.w/2; n.y=snapv(cy)-n.h/2; }
-  const us = units(ids).filter(u=>u.nodes[0].type!=='frame'), tol = Math.max(30,1.5*G());
+  const us = units(ids).filter(u=>!CONT.has(u.nodes[0].type)), tol = Math.max(30,1.5*G());
   for (const [p,s] of [['x','w'],['y','h']]){
     const list = us.map(u=>({u,c:u[p]+u[s]/2})).sort((a,b)=>a.c-b.c); let run = [];
     const done = () => {
@@ -824,40 +1003,99 @@ function tidy(){
   }
   renderAll(); toast(commit()?T.tidied:T.alreadyTidy);
 }
+/* Tree layout: the first arrow into a symbol decides its parent */
+function treeLayout(right){
+  const ids = new Set(selN.size>1?selN:doc.nodes.map(n=>n.id)), ok = i => {const n=nodeMap.get(i);return n&&ids.has(i)&&!CONT.has(n.type)&&!n.locked}, kids = new Map(), parent = new Map(), via = [];
+  const es = doc.edges.filter(e=>ok(e.from.node)&&ok(e.to.node)&&e.from.node!==e.to.node);
+  const up = (a,b) => { for (let k=a;k;k=parent.get(k)) if (k===b) return true; return false; };
+  for (const e of es){ const a=e.from.node,b=e.to.node; if (parent.has(b)||up(a,b)) continue; parent.set(b,a); if(!kids.has(a))kids.set(a,[]); kids.get(a).push(b); via.push(e); }
+  if (!via.length) return toast(T.noTree);
+  const [p,s,q,z] = right?['y','h','x','w']:['x','w','y','h'], roots = [...kids.keys()].filter(i=>!parent.has(i)), g = G(), size = new Map(), depth = [];
+  const own = i => {const n=nodeMap.get(i);return OUT.has(n.type)?Math.max(n[s],right?80:160):n[s]};
+  const measure = (i,d) => { const n=nodeMap.get(i); depth[d]=Math.max(depth[d]||0,n[z]); const k=kids.get(i)||[]; const t=k.reduce((a,c)=>a+measure(c,d+1),0)+Math.max(0,k.length-1)*2*g; size.set(i,Math.max(own(i),t)); return size.get(i); };
+  roots.forEach(r=>measure(r,0));
+  const r0 = nodeMap.get(roots[0]), lv = []; let c = snapv(r0[q]+r0[z]/2)-depth[0]/2; for (const d of depth){ lv.push(c+d/2); c += d+4*g; }
+  let start = snapv(r0[p]+r0[s]/2-size.get(roots[0])/2);
+  const put = (i,from,d) => { const n=nodeMap.get(i), k=kids.get(i)||[], w=size.get(i); let at=from+(w-(k.reduce((a,c)=>a+size.get(c),0)+Math.max(0,k.length-1)*2*g))/2; const cs=[];
+    for (const c of k){ cs.push(put(c,at,d+1)); at+=size.get(c)+2*g; }
+    const mid = snapv(cs.length?(cs[0]+cs[cs.length-1])/2:from+w/2); n[p]=mid-n[s]/2; n[q]=snapv(lv[d])-n[z]/2; return mid; };
+  for (const r of roots){ put(r,start,0); start+=size.get(r)+4*g; }
+  for (const e of via){ const f=nodeMap.get(e.from.node), t=nodeMap.get(e.to.node), [sf,st]=right?['right','left']:['bottom','top']; for (const [n,k] of [[f,sf],[t,st]]) if (ROT.has(n.type)) n.rot=right?0:1;
+    e.from.side=sf; e.to.side=st; e.from.index=Math.max(0,(portCount(f,sf)-1)>>1); e.to.index=Math.max(0,(portCount(t,st)-1)>>1); e.waypoints=[]; delete e.firstDir; }
+  renderAll(); commit(); fit(); toast(T.arranged,T.undo,undo);
+}
+const turnSide = k => SIDES[(SIDES.indexOf(k)+1)%4];
+function rotate(){
+  for (const i of selN){ const n=nodeMap.get(i); if (!ROT.has(n.type)||n.locked) continue; n.rot=((n.rot||0)+1)%4; if (!n.rot) delete n.rot; [n.w,n.h,n.x,n.y]=[n.h,n.w,n.x+(n.w-n.h)/2,n.y+(n.h-n.w)/2];
+    for (const e of doc.edges) for (const q of [e.from,e.to]) if (q.node===i){ q.side=turnSide(q.side); e.waypoints=[]; delete e.firstDir; } }
+  renderAll(); commit();
+}
+function changeType(type){
+  for (const i of selN){ const n=nodeMap.get(i); if (n.locked||CONT.has(n.type)||n.type===type) continue;
+    const cx=n.x+n.w/2, cy=n.y+n.h/2, before=n.type; n.type=type; delete n.rot; delete n.labelSide;
+    if (OUT.has(before)||OUT.has(type)||type==='text'||before==='text'||type==='cylinder'||before==='cylinder'){ [n.w,n.h]=SHAPES[type].map(v=>doc.grid.snap?fitSize(v):v); }
+    for (const [t,a,b] of [[before,typeStyle(before),NODE_STYLE],[type,NODE_STYLE,typeStyle(type)]]) for (const k in typeStyle(t)) if (n.style[k]===a[k]) n.style[k]=b[k];
+    n.x=cx-n.w/2; n.y=cy-n.h/2; grow(n);
+    const ok=sidesOf(n);
+    if (!ok.length) doc.edges=doc.edges.filter(e=>e.from.node!==i&&e.to.node!==i);
+    for (const e of doc.edges) for (const [q,o] of [[e.from,e.to],[e.to,e.from]]) if (q.node===i){ const c=portCount(n,q.side); if (c) q.index=Math.min(q.index,c-1); else { const p=endInfo(o).p; q.side = ok[ok[0]==='left'?+(p.x>cx):+(p.y>cy)]; q.index=0; } }
+  }
+  renderAll(); commit();
+}
+function addLane(){
+  const l = [...selN].map(i=>nodeMap.get(i)).filter(n=>n.type==='lane').sort((a,b)=>b.y-a.y)[0]; if (!l) return;
+  const n = newNode('lane',l.x,l.y+l.h); n.w=l.w; n.h=l.h; n.style={...l.style}; const m=mover(doc.nodes.filter(o=>o!==l&&o.y>=l.y+l.h-.01&&o.x>=l.x&&o.x+o.w<=l.x+l.w)); m.move(0,l.h);
+  addNode(n); setSel([n.id]); renderAll(); commit(); reveal(n);
+}
+/* Copy style: the next clicks apply it */
+function startBrush(){
+  if (brush) return endBrush(); const n=nodeMap.get([...selN][0]), e=edgeMap.get([...selE][0]);
+  brush = n&&!CONT.has(n.type)||n?.type==='frame'||n?.type==='lane' ? {node:true,style:{...n.style},plain:n.type==='text'} : e ? {node:false,style:{...e.style}} : null;
+  if (brush){ svg.classList.add('place'); toast(T.brushOn); refreshUI(); }
+}
+function endBrush(){ brush=null; svg.classList.remove('place'); refreshUI(); }
+function useBrush(kind,id){
+  if (kind==='node'&&brush.node){ const n=nodeMap.get(id), plain=brush.plain||n.type==='text', keep=['font','bold','italic','size','text','align']; if (n.locked) return toast(T.locked);
+    for (const k in brush.style) if (!plain||keep.includes(k)) n.style[k]=brush.style[k]; grow(n); }
+  else if (kind==='edge'&&!brush.node) edgeMap.get(id).style={...brush.style}; else return;
+  renderAll(); commit();
+}
 function group(on){ const g=uid('g'); for (const i of selN){const n=nodeMap.get(i); if(on)n.group=g; else delete n.group} commit(); }
 function lock(on){ for (const i of selN){const n=nodeMap.get(i); if(on)n.locked=true; else delete n.locked} renderOver(); commit(); }
 function layer(up){
   const a = doc.nodes, idx = a.map((n,i)=>i).filter(i=>selN.has(a[i].id)); if (up) idx.reverse();
   for (const i of idx){
-    let j = i; const f = a[i].type==='frame';
-    do j += up?1:-1; while (a[j]&&(a[j].type==='frame')!==f);
+    let j = i; const f = CONT.has(a[i].type);
+    do j += up?1:-1; while (a[j]&&(CONT.has(a[j].type))!==f);
     if (a[j]&&!selN.has(a[j].id)) [a[i],a[j]]=[a[j],a[i]];
   }
   renderAll(); commit();
 }
 function nudge(dx,dy){
   const nodes = [...selN].map(i=>nodeMap.get(i)); if (!nodes.length&&!selE.size) return;
-  mover(nodes,selE).move(dx,dy); renderOver(); commit();
+  mover(nodes,selE).move(dx,dy); renderAll(); commit();
 }
 
 /* ---------- Text editing ---------- */
 let editing = null;
-function editText(kind,id){
+function editText(kind,id,fresh){
   finishEdit();
   const o = (kind==='node'?nodeMap:edgeMap).get(id); if (!o) return;
-  const ta = document.createElement('textarea'); ta.id='edit'; ta.value=o.label; ta.title=T.textKeys; ta.setAttribute('aria-label',T.editText);
+  const ta = document.createElement('textarea'); ta.id='edit'; ta.value=fresh?'':o.label; ta.title=T.textKeys; ta.setAttribute('aria-label',T.editText);
   let x,y,w,h,fs;
-  if (kind==='node'){ x=sx(o.x); y=sy(o.y); w=o.w*view.z; h=(o.type==='frame'?40:o.h)*view.z; fs=o.style.size*view.z; }
-  else { const p=labelPoint(o,geo.get(id)); w=170; h=56; x=sx(p.x)-85; y=sy(p.y)-28; fs=13*view.z; }
+  if (kind==='node'){ x=sx(o.x); y=sy(o.y); w=o.w*view.z; h=(CONT.has(o.type)?40:o.h)*view.z; fs=o.style.size*view.z; }
+  if (kind==='node'&&OUT.has(o.type)){ w=150; h=44; x=sx(o.x+o.w/2)-75; y=sy(o.y+o.h)+4; }
+  if (kind==='node'&&o.type==='lane'){ w=150; h=44; y+=o.h*view.z/2-22; }
+  if (kind==='edge') { const p=labelPoint(o,geo.get(id)); w=170; h=56; x=sx(p.x)-85; y=sy(p.y)-28; fs=o.style.size*view.z; }
   const W=Math.max(w,150),H=Math.max(h,48); x-=(W-w)/2; y-=(H-h)/2;
-  Object.assign(ta.style,{left:x+'px',top:y+'px',width:W+'px',height:H+'px',fontSize:clamp(fs,touchMode?16:12,40)+'px'});
+  Object.assign(ta.style,{left:x+'px',top:y+'px',width:W+'px',height:H+'px',fontSize:clamp(fs,touchMode?16:12,40)+'px',fontFamily:fontCss(o.style),fontWeight:o.style.bold?'bold':'',fontStyle:o.style.italic?'italic':'',textAlign:o.type==='class'?'left':''});
   stage.append(ta); editing={ta,o}; ta.focus(); ta.select();
   ta.addEventListener('blur',finishEdit);
   ta.addEventListener('keydown',e=>{ e.stopPropagation(); if (e.key==='Escape'||(e.key==='Enter'&&(e.ctrlKey||e.metaKey))){e.preventDefault();finishEdit();svg.focus({preventScroll:true})} });
 }
 function finishEdit(){
   if (!editing) return; const {ta,o} = editing; editing = null; 
-  o.label = ta.value.replace(/\s+$/,''); ta.remove(); renderAll(); commit();
+  o.label = ta.value.replace(/\s+$/,''); ta.remove(); if (o.type) grow(o); renderAll(); commit();
 }
 
 /* ---------- Pointer input ---------- */
@@ -870,7 +1108,7 @@ function portHit(p,rad,skip){
 function findEnd(p,e,other){
   let q = portHit(p,e.pointerType==='mouse'?12:24,other);
   if (!q) for (let i=doc.nodes.length-1;i>=0&&!q;i--){
-    const n=doc.nodes[i]; if (n.type==='frame'||n.type==='text'||p.x<n.x||p.y<n.y||p.x>n.x+n.w||p.y>n.y+n.h) continue;
+    const n=doc.nodes[i]; if (CONT.has(n.type)||n.type==='text'||p.x<n.x||p.y<n.y||p.x>n.x+n.w||p.y>n.y+n.h) continue;
     if (other&&other.node===n.id) continue;
     for (const c of portsOf(n)) if (!q||Math.hypot(c.x-p.x,c.y-p.y)<Math.hypot(q.x-p.x,q.y-p.y)) q=c;
   }
@@ -888,12 +1126,12 @@ function startConnect(from,e,p0){
     move(p,ev){ connecting=true; edge.to=findEnd(p,ev,from); draft(edgeMarkup({...edge,id:'draft'},geometry(edge),theme())); renderOver(); },
     up(){ connecting=false; target=null; draft();
       const same = edge.to.node===from.node&&edge.to.side===from.side&&edge.to.index===from.index, s=portPos(src,from.side,from.index);
-      if (!same && (edge.to.node||Math.hypot(edge.to.x-s.x,edge.to.y-s.y)>=G()/2)){ doc.edges.push(edge); setSel([],[edge.id]); renderAll(); commit(); } else renderOver(); }};
+      if (!same && (edge.to.node||Math.hypot(edge.to.x-s.x,edge.to.y-s.y)>=G()/2)){ if (src.type==='class'&&nodeMap.get(edge.to.node)?.type==='class') edge.style.endHead='none'; doc.edges.push(edge); setSel([],[edge.id]); renderAll(); commit(); } else renderOver(); }};
 }
 function startEnd(id,key){
   const e = edgeMap.get(id), other = e[key==='from'?'to':'from'];
   return {live:true,move(p,ev){ connecting=true; e[key]=findEnd(p,ev,other); e.waypoints=[]; delete e.firstDir; drawEdge(e); renderOver(); },
-    up(){ connecting=false; target=null; renderOver(); commit(); }};
+    up(){ connecting=false; target=null; renderAll(); commit(); }};
 }
 function startSegment(id,i){
   const e = edgeMap.get(id), P = geo.get(id).pts.map(p=>({...p})), m = stubLen();
@@ -914,32 +1152,32 @@ function startResize(c){
     let w=Math.max(10,(p.x-fx)*(c.includes('w')?-1:1)), h=Math.max(10,(p.y-fy)*(c.includes('n')?-1:1));
     if (ev.shiftKey){const k=Math.max(w/o.w,h/o.h);w=o.w*k;h=o.h*k}
     if (snapOn(ev)){w=fitSize(w);h=fitSize(h)} else {w=Math.max(20,Math.round(w));h=Math.max(20,Math.round(h))}
-    Object.assign(n,{w,h,x:c.includes('w')?fx-w:fx,y:c.includes('n')?fy-h:fy}); drawNode(n); es.forEach(drawEdge);
+    Object.assign(n,{w,h,x:c.includes('w')?fx-w:fx,y:c.includes('n')?fy-h:fy}); drawNode(n); drawEdges(es);
     showGuides(n,doc.nodes.filter(m=>m!==n)); gaps=[]; renderOver();
-  },up(){clearGuides();renderOver();commit()}};
+  },up(){clearGuides();renderAll();commit()}};
 }
 function startMove(p0){
   const nodes = [...selN].map(i=>nodeMap.get(i)).filter(n=>!n.locked); if (!nodes.length&&!selE.size) return null;
-  const m = mover(nodes,selE), b = m.list.length ? boxNodes(nodes) : null;
+  const m = mover(nodes,selE), b = m.list.length ? boxNodes(nodes) : null, fix = m.list.length>0&&nodes.every(pinned);
   return {live:true,move(p,ev){
     let dx=p.x-p0.x,dy=p.y-p0.y;
-    if (b){ const s=snapBox({x:b.x+dx,y:b.y+dy,w:b.w,h:b.h},m.ids,ev); dx=s.x-b.x; dy=s.y-b.y; } else if (snapOn(ev)){dx=snapv(dx);dy=snapv(dy)}
+    if (b){ const s=snapBox({x:b.x+dx,y:b.y+dy,w:b.w,h:b.h,...(fix?{y:b.y}:{})},m.ids,ev,fix); dx=s.x-b.x; dy=s.y-b.y; } else if (snapOn(ev)){dx=snapv(dx);dy=snapv(dy)}
     m.move(dx,dy); renderOver();
-  },up(){clearGuides();renderOver();commit()}};
+  },up(){clearGuides();renderAll();commit()}};
 }
 function startMarquee(p0,add){
   const n0=new Set(add?selN:[]),e0=new Set(add?selE:[]);
   return {move(p){
     marquee={x:Math.min(p0.x,p.x),y:Math.min(p0.y,p.y),w:Math.abs(p.x-p0.x),h:Math.abs(p.y-p0.y)};
     const b=marquee, hit=q=>q.x<b.x+b.w&&q.y<b.y+b.h&&q.x+q.w>b.x&&q.y+q.h>b.y, full=q=>q.x>=b.x&&q.y>=b.y&&q.x+q.w<=b.x+b.w&&q.y+q.h<=b.y+b.h;
-    setSel(n0,e0); for (const n of doc.nodes) if (n.type==='frame'?full(n):hit(n)) groupOf(n).forEach(i=>selN.add(i));
+    setSel(n0,e0); for (const n of doc.nodes) if (CONT.has(n.type)?full(n):hit(n)) groupOf(n).forEach(i=>selN.add(i));
     for (const e of doc.edges) if (full(boxOf(geo.get(e.id).poly))) selE.add(e.id);
     renderOver();
   },up(){marquee=null;renderOver();refreshUI()}};
 }
 
 svg.addEventListener('pointerdown',e=>{
-  const tm = e.pointerType!=='mouse'; if (tm!==touchMode){touchMode=tm;doc.edges.forEach(drawEdge)}
+  const tm = e.pointerType!=='mouse'; if (tm!==touchMode){touchMode=tm;drawEdges(doc.edges)}
   finishEdit(); svg.focus({preventScroll:true});
   pts.set(e.pointerId,e); try{svg.setPointerCapture(e.pointerId)}catch{}
   if (pts.size===2){ abort(); const [a,b]=[...pts.values()]; pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,z:view.z,w:toWorld((a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2)}; return; }
@@ -949,13 +1187,14 @@ svg.addEventListener('pointerdown',e=>{
   if (e.button===1||e.button===2||spaceDown||tool==='hand') d = startPan(e);
   else if (e.button!==0) return;
   else if (armed){ const type=armed; d={place:true,click(){},move(q,ev){const n=ghostAt(type,q,ev);draft(`<g opacity=".6" transform="translate(${n.x} ${n.y})">${nodeMarkup(n,theme())}</g>`);renderOver()},up(ev){arm(null);dropShape(type,toWorld(ev.clientX,ev.clientY),ev)}}; d.click=d.up; }
+  else if (brush){ const g=e.target.closest?.('[data-node],[data-edge]')||(t?.dataset.port&&nodeEl.get(t.dataset.port)); d={move(){},up(){},click(){ if (g) useBrush(g.dataset.node?'node':'edge',g.dataset.node||g.dataset.edge); else endBrush(); }}; }
   else if (t?.dataset.end) d = startEnd([...selE][0],t.dataset.end);
   else if (t?.dataset.seg) d = startSegment([...selE][0],+t.dataset.seg);
   else if (t?.dataset.size) d = startResize(t.dataset.size);
   else if (t?.dataset.port) d = startConnect({node:t.dataset.port,side:t.dataset.side,index:+t.dataset.index},e,p);
   else if (t?.dataset.node){
     const n = nodeMap.get(t.dataset.node), ids = groupOf(n), was = selN.has(n.id);
-    if (add&&n.type==='frame'){ d=startMarquee(p,true); d.click=()=>{ids.forEach(i=>was?selN.delete(i):selN.add(i));renderOver();refreshUI()}; }
+    if (add&&CONT.has(n.type)){ d=startMarquee(p,true); d.click=()=>{ids.forEach(i=>was?selN.delete(i):selN.add(i));renderOver();refreshUI()}; }
     else {
       if (!was){ if (!add) setSel(ids); else ids.forEach(i=>selN.add(i)); renderOver(); refreshUI(); }
       d = startMove(p)||{move(){},up(){}};
@@ -1022,11 +1261,13 @@ function zoomAt(f,cx,cy){
 }
 function bounds(ns,es){
   const p = ns.flatMap(n=>[{x:n.x-n.style.width/2,y:n.y-n.style.width/2},{x:n.x+n.w+n.style.width/2,y:n.y+n.h+n.style.width/2}]);
-  for (const e of es){ const g=geo.get(e.id), k=3+e.style.width*2; for (const q of g.poly) p.push({x:q.x-k,y:q.y-k},{x:q.x+k,y:q.y+k}); if (e.label){const l=labelBox(e,g);p.push({x:l.x,y:l.y},{x:l.x+l.w,y:l.y+l.h})} }
+  for (const e of es){ const g=geo.get(e.id), k=3+e.style.width*2; for (const q of g.poly) p.push({x:q.x-k,y:q.y-k},{x:q.x+k,y:q.y+k}); if (e.label){const l=labelBox(e,g);p.push({x:l.x,y:l.y},{x:l.x+l.w,y:l.y+l.h})} for (const l of endTexts(e,g)) p.push({x:l.bx,y:l.by},{x:l.bx+l.w,y:l.by+l.h}); }
+  for (const n of ns) if (OUT.has(n.type)){ const l=outLabel(n); if (l) p.push({x:n.x+l.bx,y:n.y+l.y},{x:n.x+l.bx+l.w,y:n.y+l.y+l.h}); }
   return p.length?boxOf(p):null;
 }
 function fit(sel){
   const b = sel ? bounds(doc.nodes.filter(n=>selN.has(n.id)),doc.edges.filter(e=>selE.has(e.id))) : bounds(doc.nodes,doc.edges), r = svg.getBoundingClientRect();
+  if (b&&doc.scale.on){ b.x-=80; b.w+=80; }
   if (!b){ view.z=1; view.x=Math.round(r.width/2); view.y=Math.round(r.height/2); return renderView(); }
   view.z = clamp(Math.min((r.width-80)/Math.max(b.w,1),(r.height-130)/Math.max(b.h,1)),.1,sel?2:1.25);
   view.x = r.width/2-(b.x+b.w/2)*view.z; view.y = r.height/2+20-(b.y+b.h/2)*view.z; renderView();
@@ -1035,10 +1276,16 @@ function fit(sel){
 /* ---------- Keyboard and clipboard ---------- */
 const typing = e => /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName||'') || $('dlg').open;
 addEventListener('keydown',e=>{
+  if (e.key==='Escape'&&e.target.closest?.('#panel')){ svg.focus({preventScroll:true}); return; }
   if (typing(e)) return;
   const c = e.ctrlKey||e.metaKey, k = e.key.toLowerCase(), stop = f => { e.preventDefault(); f(); };
-  if (e.key==='Escape'){ if (drag) abort(); else if (armed) arm(null); else { setSel(); renderOver(); refreshUI(); } return; }
+  if (e.key==='Escape'){ if (drag) abort(); else if (brush) endBrush(); else if (armed) arm(null); else { setSel(); renderOver(); refreshUI(); } return; }
   if (drag) return;
+  /* Typing on a selected symbol or arrow opens its text. The browser then puts the character into the new field, which also works for accents. */
+  const altGr = e.getModifierState?.('AltGraph')||(mac&&e.altKey), one = selN.size+selE.size===1;
+  if (one&&!e.isComposing&&(!c||altGr)&&(!e.altKey||altGr)&&e.key!==' '&&(e.key.length===1||e.key==='Dead')&&!e.target.closest?.('#panel')){
+    if (!nodeMap.get([...selN][0])?.locked){ if (selN.size) editText('node',[...selN][0],true); else editText('edge',[...selE][0],true); } return;
+  }
   if (c){
     if (k==='z') return stop(e.shiftKey?redo:undo); if (k==='y') return stop(redo); if (k==='d') return stop(duplicate); if (k==='s') return stop(saveFile); if (k==='o') return stop(()=>$('file').click());
     if (k==='a') return stop(()=>{setSel(doc.nodes.map(n=>n.id),doc.edges.map(n=>n.id));renderOver();refreshUI()});
@@ -1070,6 +1317,52 @@ async function deliver(blob,name){
   if (matchMedia('(pointer:coarse)').matches&&mac&&navigator.canShare?.({files:[f]})){ try{ await navigator.share({files:[f]}); return true; }catch(x){ if (x.name==='AbortError') return false; } }
   const a = document.createElement('a'), u = URL.createObjectURL(blob); a.href=u; a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),30000); return true;
 }
+/* Templates */
+const tn = (id,type,x,y,label='',o={}) => { const {w=SHAPES[type][0],h=SHAPES[type][1],style,...r}=o; return {id,type,x,y,w,h,label,style:{...NODE_STYLE,...typeStyle(type),...style},...r}; };
+const te = (i,a,b,label='',o={}) => { const [na,sa]=a.split('.'), [nb,sb]=b.split('.'), {style,...r}=o; return {id:'e'+i,from:{node:na,side:sa,index:0},to:{node:nb,side:sb,index:0},label,style:{...EDGE_STYLE,...style},...r}; };
+const fill = c => ({style:{fill:c}});
+const TPL = {
+  blank:()=>({...emptyDoc(),grid:{...doc.grid},options:{...doc.options},font:doc.font}),
+  flow:()=>EXAMPLE,
+  hydro:()=>{ const pipe={style:{stroke:'#1b6ca8',width:2.5}}; let i=0; const p=(a,b)=>te(++i,a,b,'',pipe);
+    return {version:2,title:'Hydraulic scheme',scale:{on:true,base:500,per:50},nodes:[
+      tn('well','well',40,0,'Well',{elev:480}),tn('pump','pump',200,0,'Pumping station',{elev:480}),tn('low','reservoir',360,0,'Lower reservoir',{elev:560}),
+      tn('prv','prv',600,0,'Pressure reducer',{elev:530}),tn('zl','hexagon',780,0,'Lower zone',{elev:510,...fill('#cfe8d5')}),
+      tn('boost','pump',600,0,'Booster',{elev:582}),tn('spring','spring',600,0,'Spring',{elev:660}),tn('up','reservoir',800,0,'Upper reservoir',{elev:620}),
+      tn('meter','meter',1020,0,'Flow meter',{elev:600}),tn('zu','hexagon',1160,0,'Upper zone',{elev:560,...fill('#cfe8d5')})],
+      edges:[p('well.right','pump.left'),p('pump.right','low.left'),p('low.right','prv.left'),p('prv.right','zl.left'),p('low.top','boost.left'),p('boost.right','up.left'),p('spring.right','up.top'),p('up.right','meter.left'),p('meter.right','zu.top')]}; },
+  swim:()=>({version:2,title:'Swimlane process',nodes:[
+      tn('l1','lane',0,0,'Municipality',{w:1120}),tn('l2','lane',0,160,'Authority',{w:1120}),tn('l3','lane',0,320,'Engineer',{w:1120}),
+      tn('s','start',80,60,'Start'),tn('sub','round',180,40,'Submit plan'),tn('chk','round',380,200,'Check documents'),tn('g','gateX',620,200,'Complete?'),
+      tn('rev','round',580,360,'Revise plan'),tn('app','round',780,200,'Review and approve'),tn('inf','round',780,40,'Receive decision',fill('#cfe8d5')),tn('e','end',1020,60,'End')],
+      edges:[te(1,'s.right','sub.left'),te(2,'sub.right','chk.top'),te(3,'chk.right','g.left'),te(4,'g.right','app.left','Yes'),te(5,'g.bottom','rev.top','No',{labelPos:.25}),te(6,'rev.left','chk.bottom'),te(7,'app.top','inf.bottom'),te(8,'inf.right','e.left')]}),
+  data:()=>({version:2,title:'Data model',nodes:[
+      tn('org','class',0,0,'Organisation\nName\nUID'),tn('str','class',380,0,'Structure (abstract)\nName\nYearBuilt'),tn('zone','class',760,0,'SupplyZone\nName\nPressureMin\nPressureMax'),
+      tn('res','class',240,260,'Reservoir\nVolume\nWaterLevel'),tn('pst','class',520,260,'PumpingStation\nFlowRate\nHead')],
+      edges:[te(1,'org.right','str.left','owns',{fromLabel:'1',toLabel:'0..*',style:{endHead:'none'}}),te(2,'str.right','zone.left','supplies',{fromLabel:'1..*',toLabel:'0..*',style:{endHead:'none'}}),
+        te(3,'res.top','str.bottom','',{style:{endHead:'triangle'}}),te(4,'pst.top','str.bottom','',{style:{endHead:'triangle'}})]}),
+  sys:()=>({version:2,title:'System and data flow',nodes:[
+      tn('u','actor',0,140,'User'),tn('w','system',180,140,'Web portal'),tn('f','doc',200,340,'Data file'),tn('s','system',460,140,'Validation service'),tn('d','cylinder',760,120,'Database',{w:120,...fill('#c9e4f2')}),tn('g','system',1000,140,'GIS'),tn('c','cloud',740,-60,'External service'),tn('r','doc',480,340,'Report')],
+      edges:[te(1,'u.right','w.left'),te(2,'f.top','w.bottom','Upload'),te(3,'w.right','s.left','Request'),te(4,'s.right','d.left','Write'),te(5,'d.right','g.left','Read'),te(6,'c.left','s.top','',{style:{dash:'dashed'}}),te(7,'s.bottom','r.top')]}),
+  org:()=>{ const no={style:{endHead:'none'}}, b=(i,x,y,t,c)=>tn(i,'rect',x,y,t,c?fill(c):{}); return {version:2,title:'Organisation chart',nodes:[
+      b('a',500,0,'Management','#c9e4f2'),b('b',200,160,'Water supply','#e5e7eb'),b('c',600,160,'Waste water','#e5e7eb'),b('d',900,160,'Services','#e5e7eb'),
+      b('b1',100,320,'Planning'),b('b2',300,320,'Operations'),b('c1',500,320,'Network'),b('c2',700,320,'Treatment'),b('d1',900,320,'Geodata')],
+      edges:[['a','b'],['a','c'],['a','d'],['b','b1'],['b','b2'],['c','c1'],['c','c2'],['d','d1']].map(([p,q],i)=>te(i+1,p+'.bottom',q+'.top','',no))}; }
+};
+const TPL_SETS = {flow:['basic'],hydro:['water'],swim:['process'],data:['data'],sys:['system'],org:['org']};
+function thumb(k){ /* draws a template without touching the open diagram */
+  const keep = doc, g = new Map(geo); let out = '';
+  try { doc=normalize(clone(TPL[k]())); reindex(); pinAll(); geo.clear(); for (const e of doc.edges) geo.set(e.id,geometry(e)); out=exportSVG({margin:10,flip:dark})?.s||''; }
+  finally { doc=keep; geo=g; reindex(); }
+  return out.replace(/id="m-/g,`id="${k}-`).replace(/url\(#m-/g,`url(#${k}-`).replace(/<title>.*?<\/title>/,'').replace(/ width="\d+" height="\d+"/,'');
+}
+function newDialog(){
+  finishEdit(); const d=$('dlg'); d.className='wide';
+  d.innerHTML = `<h2>${T.newTitle}</h2><div class="tpls">${Object.keys(TPL).map(k=>`<button type="button" data-t="${k}"><span class="pic">${k==='blank'?'':thumb(k)}</span>${T.tpl[k]}</button>`).join('')}</div><div class="end"><button class="btn" type="button" id="x-no">${T.cancel}</button></div>`;
+  $('x-no').onclick = () => d.close();
+  d.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ const k=b.dataset.t; d.close(); if (TPL_SETS[k]){ openSets.clear(); TPL_SETS[k].forEach(i=>openSet(i,true)); } load(normalize(clone(TPL[k]())),k==='blank'?T.cleared:T.opened); });
+  d.showModal();
+}
 async function saveFile(){ finishEdit(); if (await deliver(new Blob([JSON.stringify(doc,null,2)],{type:'application/json'}),fileName('json'))) toast(T.saved); }
 function load(d,msg){ abort(); finishEdit(); doc=d; setSel(); renderAll(); commit(); flush(); fit(); syncToggles(); toast(msg,T.undo,undo); }
 async function openFile(f){
@@ -1080,15 +1373,19 @@ $('file').addEventListener('change',e=>{ const f=e.target.files[0]; e.target.val
 stage.addEventListener('dragover',e=>e.preventDefault());
 stage.addEventListener('drop',e=>{ e.preventDefault(); const f=e.dataTransfer.files[0]; if (f) openFile(f); });
 
-function exportSVG({sel,margin,white}){
+function exportSVG({sel,margin,white,flip:fl}){
+  const same = fl ? flip : c => c;
   const ns = sel?doc.nodes.filter(n=>selN.has(n.id)):doc.nodes, ids = new Set(ns.map(n=>n.id));
   const es = sel?doc.edges.filter(e=>selE.has(e.id)||(ids.has(e.from.node)&&ids.has(e.to.node))):doc.edges, b = bounds(ns,es);
   if (!b) return null;
+  if (doc.scale.on){ b.x-=70; b.w+=70; }
   const x=Math.floor(b.x-margin),y=Math.floor(b.y-margin),w=Math.ceil(b.x+b.w+margin)-x,h=Math.ceil(b.y+b.h+margin)-y;
+  let ax = '', jumps = findJumps(es);
+  if (doc.scale.on){ const st=axisStep(40); for (let k=Math.ceil(yToElev(y+h)/st);k*st<=yToElev(y+14);k++){ const Y=r2(elevToY(k*st)); ax+=`<path d="M${x} ${Y}H${x+w}" stroke="${same('#9cc4c8')}" stroke-width=".8"/><text x="${x+4}" y="${Y-3}" font-family="${FONT}" font-size="11" fill="${same('#00707a')}">${r2(k*st)} m</text>`; } }
   const N = n => `<g transform="translate(${r2(n.x)} ${r2(n.y)})">${nodeMarkup(n,same)}</g>`;
   return {w,h,s:`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}">\n<title>${esc(doc.title)}</title>\n`+
-    (white?`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffffff"/>\n`:'')+
-    [...ns.filter(n=>n.type==='frame'),...ns.filter(n=>n.type!=='frame')].map(N).join('\n')+'\n'+es.map(e=>`<g>${edgeMarkup(e,geo.get(e.id),same)}</g>`).join('\n')+'\n</svg>\n'};
+    (white?`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffffff"/>\n`:'')+ax+
+    [...ns.filter(n=>CONT.has(n.type)),...ns.filter(n=>!CONT.has(n.type))].map(N).join('\n')+'\n'+es.map(e=>`<g>${edgeMarkup(e,geo.get(e.id),same,false,jumps.get(e.id)||null)}</g>`).join('\n')+'\n</svg>\n'};
 }
 async function exportPNG(o,scale){
   const W=o.w*scale,H=o.h*scale; if (W>16000||H>16000||W*H>2e8) throw new Error(T.errBig);
@@ -1097,7 +1394,7 @@ async function exportPNG(o,scale){
   const b = await new Promise(r=>c.toBlob(r,'image/png')); if (!b) throw new Error(T.errPng); return b;
 }
 function exportDialog(){
-  finishEdit(); if (!doc.nodes.length&&!doc.edges.length) return toast(T.nothing);
+  finishEdit(); $('dlg').className=''; if (!doc.nodes.length&&!doc.edges.length) return toast(T.nothing);
   const d = $('dlg'), sel = (id,l,o) => `<label class="f" id="r-${id}"><span>${l}</span><select id="x-${id}">${o.map(([v,t,s])=>`<option value="${v}"${s?' selected':''}>${t}</option>`).join('')}</select></label>`;
   d.innerHTML = `<h2>${T.exportBtn}</h2><form method="dialog">`+sel('fmt',T.format,[['svg','SVG'],['png','PNG'],['print',T.print+' / PDF']])+
     sel('area',T.area,[['all',T.whole],...(selN.size+selE.size?[['sel',T.selection]]:[])])+sel('scale',T.scale,[[1,'1x'],[2,'2x',1],[4,'4x']])+
@@ -1131,6 +1428,7 @@ const ICON = {
   alignL:'<path d="M3 2v16"/>'+box(6,4,11,4.5)+box(6,11.5,6,4.5), alignC:'<path d="M10 2v2M10 8.500v3M10 16v2"/>'+box(4,4,12,4.5)+box(6.5,11.5,7,4.5), alignR:'<path d="M17 2v16"/>'+box(3,4,11,4.5)+box(8,11.5,6,4.5),
   alignT:'<path d="M2 3h16"/>'+box(4,6,4.5,11)+box(11.5,6,4.5,6), alignM:'<path d="M2 10h2M8.500 10h3M16 10h2"/>'+box(4,4,4.5,12)+box(11.5,6.5,4.5,7), alignB:'<path d="M2 17h16"/>'+box(4,3,4.5,11)+box(11.5,8,4.5,6),
   distH:'<path d="M2.500 3v14M17.500 3v14"/>'+box(7.5,5,5,10), distV:'<path d="M3 2.500h14M3 17.500h14"/>'+box(5,7.5,10,5), sameSize:box(2.5,5,6,10)+box(11.5,5,6,10),
+  brush:'<path d="M12 3l5 5-6 3-2-2zM9 9l2 2c-1 5-5 6-8 6 2-2 1-6 6-8z"/>', rotate:'<path d="M16 10a6 6 0 11-2-4.500M14.500 2v4h-4"/>',
   tidy:box(3,3,5,5)+box(12,3,5,5)+box(3,12,5,5)+box(12,12,5,5), editText:'<path d="M4 5V3.500h12V5M10 3.500v13M7.500 16.500h5"/>', duplicate:box(2.5,2.5,10,10)+'<path d="M15.500 7.500h2v10h-10v-2"/>', del:'<path d="M3.500 5.500h13M8 5V3h4v2M5 5.500l1 12h8l1-12"/>'
 };
 const btn = (id,label,extra='') => `<button class="btn" data-a="${id}" title="${esc(label)}" aria-label="${esc(label)}">${I(ICON[id])}${extra}</button>`;
@@ -1139,15 +1437,22 @@ $('bar').innerHTML = btn('palette',T.palette)+'<div class="sep"></div>'+btn('new
   '<div class="sep"></div>'+btn('undo',T.undo+kb('Ctrl+Z'))+btn('redo',T.redo+kb('Shift+Ctrl+Z'))+'<div class="sep"></div>'+btn('select',T.select+' (V)')+btn('hand',T.hand+' (H)')+btn('multi',T.multi)+
   '<div class="sep"></div>'+btn('grid',T.gridTip,`<span class="lbl2">${T.grid}</span>`)+btn('snap',T.snapTip,`<span class="lbl2">${T.snap}</span>`)+btn('tidy',T.tidyTip,`<span class="lbl2">${T.tidy}</span>`)+
   '<div class="grow"></div>'+btn('zoomOut',T.zoomOut)+`<button class="btn" id="zoomv" data-a="zoomReset" title="${T.zoomReset}">100 %</button>`+btn('zoomIn',T.zoomIn)+btn('fit',T.fit)+'<div class="sep"></div>'+btn('theme',T.theme)+btn('panel',T.panel);
-$('hint').innerHTML = `<strong>${T.emptyTitle}</strong><p>${T.empty}</p><button class="btn" data-a="example">${T.example}</button>`;
-$('palette').innerHTML = Object.keys(SHAPES).map(t=>{
-  const n = {type:t,w:t==='cylinder'?26:46,h:28,label:'',style:{fill:'none',stroke:'currentColor',width:1.6,dash:t==='frame'?'dashed':'solid'}};
-  const m = t==='text' ? '<text x="23" y="21" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="currentColor">T</text>' : `<g transform="translate(${t==='cylinder'?10:0} 0)">${shapeMarkup(n,same)}</g>`;
+$('hint').innerHTML = `<strong>${T.emptyTitle}</strong><p>${T.empty}</p><button class="btn" data-a="newDoc">${T.templates}</button>`;
+const tile = t => {
+  const [w,h] = SHAPES[t], k = Math.min(46/w,28/h), n = {id:'',type:t,w,h,label:'',style:{...NODE_STYLE,fill:'none',stroke:'currentColor',width:1.6/k,dash:t==='frame'?'dashed':'solid'}};
+  const C = c => c==='#ffffff'?'none':c;
+  const m = t==='text' ? '<text x="23" y="21" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="currentColor">T</text>' : `<g transform="translate(${r2((46-w*k)/2)} ${r2((28-h*k)/2)}) scale(${r2(k*100)/100})">${shapeMarkup(n,C)}</g>`;
   return `<button class="tile" data-shape="${t}" aria-pressed="false"><svg viewBox="-2 -2 50 32" aria-hidden="true">${m}</svg>${T.shapes[t]}</button>`;
-}).join('');
+};
+const openSets = new Set((store.get('sets')??'basic').split(',').filter(k=>SETS[k]));
+$('palette').innerHTML = Object.keys(SETS).map(k=>`<button class="set" data-set="${k}">${T.sets[k]}${'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'}</button><div id="set-${k}">${SETS[k].map(tile).join('')}</div>`).join('');
+function openSet(k,on){ if (on) openSets.add(k); else openSets.delete(k); store.set('sets',[...openSets].join(',')); showSets(); if (on) document.querySelector(`[data-set=${k}]`).scrollIntoView({block:'start'}); }
+function showSets(){ for (const k in SETS){ const o=openSets.has(k); $('set-'+k).hidden=!o; document.querySelector(`[data-set=${k}]`).setAttribute('aria-expanded',o); } }
+$('palette').addEventListener('click',e=>{ const b=e.target.closest('.set'); if (b) openSet(b.dataset.set,!openSets.has(b.dataset.set)); });
+showSets();
 
 const act = {
-  newDoc(){ if (doc.nodes.length||doc.edges.length) load({...emptyDoc(),grid:doc.grid},T.cleared); }, open(){$('file').click()}, save:saveFile, exportBtn:exportDialog, undo, redo,
+  newDoc:newDialog, open(){$('file').click()}, save:saveFile, exportBtn:exportDialog, undo, redo,
   select(){setTool('select')}, hand(){setTool('hand')}, multi(){multi=!multi;syncToggles()},
   zoomOut(){zoomAt(.8)}, zoomIn(){zoomAt(1.25)}, zoomReset(){zoomAt(1/view.z)}, fit(){fit()}, fitSel(){fit(true)},
   grid(){doc.grid.visible=!doc.grid.visible;gridChanged()}, snap(){doc.grid.snap=!doc.grid.snap;gridChanged(true)}, tidy,
@@ -1158,7 +1463,7 @@ const act = {
   copy(){copySel()}, paste(){paste()}, group(){group(true)}, ungroup(){group(false)}, lock(){lock(true)}, unlock(){lock(false)}, forward(){layer(true)}, backward(){layer(false)},
   resetRoute(){ for (const i of selE){const e=edgeMap.get(i);e.waypoints=[];delete e.firstDir;delete e.labelPos} renderAll(); commit(); },
   swap(){ for (const i of selE){const e=edgeMap.get(i);[e.from,e.to]=[e.to,e.from];e.waypoints.reverse();if(e.waypoints.length%2)e.firstDir=e.firstDir==='v'?'h':'v';if('labelPos' in e)e.labelPos=1-e.labelPos} renderAll(); commit(); },
-  example(){ load(normalize(clone(EXAMPLE)),T.opened); }
+  rotate, brush:startBrush, addLane, treeDown(){treeLayout(false)}, treeRight(){treeLayout(true)}
 };
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if (b&&!b.disabled){ if (b.dataset.a!=='multi') finishEdit(); act[b.dataset.a](); } });
 $('sel').addEventListener('pointerdown',e=>{ if (e.target.closest('button')) e.preventDefault(); });
@@ -1212,6 +1517,8 @@ const F = {
   txt:(k,l,v)=>`<label class="f"><span>${l}</span><input type="text" data-p="${k}" value="${esc(v)}" maxlength="200"></label>`
 };
 const A = (id,l,dis) => `<button class="btn" data-a="${id}"${dis?' disabled':''}>${l}</button>`;
+const face = (k,s) => F.sel(k+'.font',T.font,[['',T.fontDefault],...Object.entries(FONTS).map(([q,v])=>[q,v[0]])],s.font||'')+F.num(k+'.size',T.size,s.size,6,96)+F.chk(k+'.bold',T.bold,s.bold)+F.chk(k+'.italic',T.italic,s.italic);
+const typeOptions = v => { const seen=new Set(); return Object.entries(SETS).map(([k,l])=>{ const o=l.filter(t=>!CONT.has(t)&&!seen.has(t)&&seen.add(t)); return o.length?`<optgroup label="${T.sets[k]}">${opt(o.map(t=>[t,T.shapes[t]]),v)}</optgroup>`:''; }).join(''); };
 const dashes = () => [['solid',T.solid],['dashed',T.dashed],['dotted',T.dotted]];
 function refreshUI(){
   document.querySelector('#bar [data-a=undo]').disabled = hi<=0; document.querySelector('#bar [data-a=redo]').disabled = hi>=hist.length-1;
@@ -1224,49 +1531,62 @@ function refreshUI(){
     if (u>2) L.push(btn('distH',T.distH),btn('distV',T.distV));
     if (u>1) L.push(btn('sameSize',T.sameSize));
     if (c===1) L.push(btn('editText',T.editText+' (Enter)'));
-    L.push(btn('fitSel',T.fitSel),btn('duplicate',T.duplicate+kb('Ctrl+D')),btn('del',T.del)); bar.innerHTML = L.join('');
+    if (ns.some(n=>ROT.has(n.type))) L.push(btn('rotate',T.rotate));
+    if (c===1) L.push(btn('brush',T.brushTip));
+    L.push(btn('fitSel',T.fitSel),btn('duplicate',T.duplicate+kb('Ctrl+D')),btn('del',T.del)); bar.innerHTML = L.join(''); bar.querySelector('[data-a=brush]')?.setAttribute('aria-pressed',!!brush);
   }
   const P = $('panel'), had = P.contains(document.activeElement) ? document.activeElement.dataset.p : null;
   let h = '';
   if (!c){
-    h = `<h2>${T.diagram}</h2>`+F.txt('doc.title',T.title,doc.title)+F.sel('grid.size',T.gridSize,[[10,'10 px'],[20,'20 px'],[40,'40 px']],doc.grid.size)+F.chk('grid.visible',T.showGrid,doc.grid.visible)+F.chk('grid.snap',T.snapGrid,doc.grid.snap)+
+    h = `<h2>${T.diagram}</h2>`+F.txt('doc.title',T.title,doc.title)+F.sel('grid.size',T.gridSize,[[10,'10 px'],[20,'20 px'],[40,'40 px']],doc.grid.size)+F.chk('grid.visible',T.showGrid,doc.grid.visible)+F.chk('grid.snap',T.snapGrid,doc.grid.snap)+F.sel('doc.font',T.font,Object.entries(FONTS).map(([k,v])=>[k,v[0]]),doc.font)+F.chk('options.avoid',T.avoid,doc.options.avoid)+F.chk('options.jumps',T.jumps,doc.options.jumps)+
+      `<h3>${T.scaleT}</h3>`+F.chk('scale.on',T.scaleOn,doc.scale.on)+(doc.scale.on?F.num('scale.base',T.scaleBase,doc.scale.base,-1000,9000,'any')+F.num('scale.per',T.scalePer,doc.scale.per,.1,10000,'any'):'')+
+      (doc.edges.length?`<h3>${T.tree}</h3><div class="acts">${A('treeDown',T.treeDown)}${A('treeRight',T.treeRight)}</div>`:'')+
       (clip?`<div class="acts">${A('paste',T.paste)}</div>`:'')+`<h3>${T.helpTitle}</h3>`+T.help.map(([a,b])=>`<p class="help"><b>${a}.</b> ${b}</p>`).join('');
   } else {
     h = `<h2>${c===1?(ns.length?T.shapes[ns[0].type]:T.arrow):[ns.length&&`${ns.length} ${T.symbols}`,es.length&&`${es.length} ${T.arrows}`].filter(Boolean).join(', ')}</h2>`;
     if (ns.length){
       const n=ns[0],s=n.style;
       if (ns.length===1) h += `<div class="two">${F.num('n.x','X',r2(n.x),-1e6,1e6,G())}${F.num('n.y','Y',r2(n.y),-1e6,1e6,G())}${F.num('n.w',T.width[0],r2(n.w),20,20000,2*G())}${F.num('n.h','H',r2(n.h),20,20000,2*G())}</div>`;
+      if (doc.scale.on&&ns.length===1&&!CONT.has(n.type)) h += `<label class="f"><span>${T.elevation}</span><input type="number" data-p="n.elev" step="any" min="-1000" max="9000" value="${n.elev??''}" placeholder="${r2(yToElev(n.y+refOff(n)))}"></label><p class="help">${T.elevHelp}</p>`;
+      if (doc.scale.on&&ns.length===2){ const v=Math.abs(yToElev(n.y+refOff(n))-yToElev(ns[1].y+refOff(ns[1]))); h += `<p class="help"><b>${T.diff}: ${v.toFixed(1)} m</b><br>${(v*.0981).toFixed(1)} ${T.bar}</p>`; }
+      if (ns.every(m=>!CONT.has(m.type))) h += `<label class="f"><span>${T.type}</span><select data-p="type.type">${ns.every(m=>m.type===n.type)?'':'<option value="" selected></option>'}${typeOptions(ns.every(m=>m.type===n.type)?n.type:'')}</select></label>`;
+      if (ns.every(m=>OUT.has(m.type))) h += F.sel('n2.labelSide',T.labelSide,[['',T.auto],['bottom',T.below],['top',T.above],['right',T.right],['left',T.left]],n.labelSide||'');
       if (ns.some(m=>m.type!=='text')) h += `<h3>${T.fill}</h3><div class="sw">${SWATCH.map(q=>`<button data-fill="${q}" title="${q}" aria-label="${T.fill} ${q}"><i style="background:${q}"></i></button>`).join('')}</div>`+F.col('ns.fill',T.color,s.fill)+F.chk('ns.nofill',T.noFill,s.fill==='none')+
         `<h3>${T.border}</h3>`+F.col('ns.stroke',T.color,s.stroke)+F.num('ns.width',T.width,s.width,0,12,.5)+F.sel('ns.dash',T.style,dashes(),s.dash);
-      h += `<h3>${T.text}</h3>`+F.col('ns.text',T.color,s.text)+F.num('ns.size',T.size,s.size,6,96)+F.sel('ns.align',T.align,[['left',T.left],['center',T.center],['right',T.right]],s.align);
+      h += `<h3>${T.text}</h3>`+face('ns',s)+F.col('ns.text',T.color,s.text)+F.sel('ns.align',T.align,[['left',T.left],['center',T.center],['right',T.right]],s.align);
       if (ns.every(m=>MULTI_PORT.has(m.type))) h += `<h3>${T.ports}</h3>`+SIDES.map(k=>F.num('np.'+k,T[k],n.ports[k],1,5)).join('');
     }
     if (es.length){
-      const e=es[0],s=e.style, H=[['none',T.none],['open',T.open2],['filled',T.filled],['diamond',T.diamond],['circle',T.circle]];
-      h += `<h3>${T.arrow}</h3>`+(c===1?F.txt('e.label',T.label,e.label):'')+F.sel('e.routing',T.route,ROUTES.map(k=>[k,T[k]]),e.routing)+F.col('es.stroke',T.color,s.stroke)+F.num('es.width',T.width,s.width,.5,12,.5)+F.sel('es.dash',T.style,dashes(),s.dash)+F.sel('es.startHead',T.headStart,H,s.startHead)+F.sel('es.endHead',T.headEnd,H,s.endHead)+
+      const e=es[0],s=e.style, H=[['none',T.none],['open',T.open2],['filled',T.filled],['triangle',T.triangle],['diamond',T.diamond],['diamondOpen',T.diamondOpen],['circle',T.circle],['one',T.one],['many',T.many]];
+      h += `<h3>${T.arrow}</h3>`+(c===1?F.txt('e.label',T.label,e.label)+F.txt('e.fromLabel',T.labelFrom,e.fromLabel||'')+F.txt('e.toLabel',T.labelTo,e.toLabel||''):'')+F.sel('e.routing',T.route,ROUTES.map(k=>[k,T[k]]),e.routing)+F.col('es.stroke',T.color,s.stroke)+F.num('es.width',T.width,s.width,.5,12,.5)+F.sel('es.dash',T.style,dashes(),s.dash)+F.sel('es.startHead',T.headStart,H,s.startHead)+F.sel('es.endHead',T.headEnd,H,s.endHead)+`<h3>${T.text}</h3>`+face('es',s)+
         `<div class="acts">${A('swap',T.swap)}${A('resetRoute',T.resetRoute,!es.some(q=>q.waypoints.length||'labelPos' in q))}</div>`;
     }
     h += `<h3>${T.actions}</h3><div class="acts">${A('copy',T.copy)}${A('paste',T.paste,!clip)}${A('duplicate',T.duplicate)}${A('del',T.del)}`;
-    if (ns.length) h += (ns.length>1&&!(ns[0].group&&ns.every(n=>n.group===ns[0].group))?A('group',T.group):'')+(ns.some(n=>n.group)?A('ungroup',T.ungroup):'')+A(ns.some(n=>n.locked)?'unlock':'lock',ns.some(n=>n.locked)?T.unlock:T.lock)+A('forward',T.forward)+A('backward',T.backward);
+    if (ns.length) h += (ns.some(n=>n.type==='lane')?A('addLane',T.addLane):'')+(ns.length>1&&es.length+doc.edges.length?A('treeDown',T.tree+': '+T.treeDown.toLowerCase())+A('treeRight',T.tree+': '+T.treeRight.toLowerCase()):'')+(ns.length>1&&!(ns[0].group&&ns.every(n=>n.group===ns[0].group))?A('group',T.group):'')+(ns.some(n=>n.group)?A('ungroup',T.ungroup):'')+A(ns.some(n=>n.locked)?'unlock':'lock',ns.some(n=>n.locked)?T.unlock:T.lock)+A('forward',T.forward)+A('backward',T.backward);
     h += '</div>';
   }
   P.innerHTML = h; if (had) P.querySelector(`[data-p="${had}"]`)?.focus();
 }
 function setProp(el){
   const [o,k] = el.dataset.p.split('.'); let v = el.type==='checkbox'?el.checked:el.value;
+  if (el.dataset.p==='n.elev'){ const n=nodeMap.get([...selN][0]); if (el.value===''||!isFinite(+el.value)) { delete n.elev; if (doc.grid.snap) n.y=snapv(n.y); } else n.elev=clamp(+el.value,-1000,9000); renderAll(); return; }
   if (el.type==='number'){ if (el.value===''||!isFinite(+v)) return; v=clamp(+v,+el.min,+el.max); }
   const ns = [...selN].map(i=>nodeMap.get(i)), es = [...selE].map(i=>edgeMap.get(i));
+  if (o==='options'){ doc.options[k]=v; autosave(); return renderAll(); }
+  if (o==='scale'||(o==='doc'&&k==='font')){ if (o==='scale') doc.scale[k]=v; else { doc.font=v; doc.nodes.forEach(grow); } return renderAll(); }
+  if (o==='type'){ if (v) changeType(v); return; }
+  if (o==='n2') { for (const n of ns) if (v) n.labelSide=v; else delete n.labelSide; ns.forEach(drawNode); return; }
   if (o==='doc'){ doc.title=v; document.title=(v||T.untitled)+' – Schematic Editor'; return; }
   if (o==='grid'){ doc.grid[k]=k==='size'?+v:v; return gridChanged(k!=='visible'); }
-  if (o==='n'){ const n=ns[0]; if (n.locked) return toast(T.locked); if (k==='x'||k==='y'){ mover([n]).move(k==='x'?v-n.x:0,k==='y'?v-n.y:0); } else n[k]=v; }
-  if (o==='ns') for (const n of ns){ if (k==='nofill') n.style.fill=v?'none':'#ffffff'; else if (n.type!=='text'||!['fill','stroke','width','dash'].includes(k)) n.style[k]=v; }
+  if (o==='n'){ const n=ns[0]; if (n.locked) return toast(T.locked); if ((k==='y')&&pinned(n)) delete n.elev; if (k==='x'||k==='y'){ mover([n]).move(k==='x'?v-n.x:0,k==='y'?v-n.y:0); } else n[k]=v; }
+  if (o==='ns') for (const n of ns){ if (k==='nofill') n.style.fill=v?'none':'#ffffff'; else if (n.type!=='text'||!['fill','stroke','width','dash'].includes(k)) { n.style[k]=v; if (['size','font','bold','italic'].includes(k)) grow(n); } }
   if (o==='np') for (const n of ns){ /* arrows keep roughly the same place on the side */
     const c=n.ports[k], m=Math.round(v); n.ports[k]=m;
     for (const e of doc.edges) for (const q of [e.from,e.to]) if (q.node===n.id&&q.side===k) q.index=clamp(Math.round((q.index+1)/(c+1)*(m+1))-1,0,m-1);
   }
   if (o==='e') for (const e of es){ e[k]=v; if (k==='routing'){e.waypoints=[];delete e.firstDir;delete e.labelPos} }
   if (o==='es') for (const e of es) e.style[k]=v;
-  ns.forEach(drawNode); (ns.length?edgesOf(selN):[]).concat(es).forEach(drawEdge); renderOver();
+  if (o==='n'||o==='np'||(o==='ns'&&['size','font','bold','italic'].includes(k))) renderAll(); else { ns.forEach(drawNode); if (es.length) drawEdges(es); renderOver(); }
 }
 $('panel').addEventListener('input',e=>{ if (e.target.dataset.p&&(e.target.type==='color'||(e.target.type==='text'))) setProp(e.target); });
 $('panel').addEventListener('change',e=>{
@@ -1294,7 +1614,7 @@ const EXAMPLE = /*EXAMPLE*/{"version":1,"title":"Water supply example","grid":{"
   new ResizeObserver(()=>{ if (editing) return; const w=svg.clientWidth,h=svg.clientHeight; if (Math.abs(w-vw)>1||Math.abs(h-vh)>1){vw=w;vh=h;renderOver()} }).observe(svg);
   if ('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
-window.schematic = {get doc(){return doc},view,geo,get history(){return hi},exportSVG,normalize};
+window.schematic = {TPL,get doc(){return doc},view,get geo(){return geo},get history(){return hi},exportSVG,normalize};
 })();
 </script>
 </body>

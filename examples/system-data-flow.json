@@ -1,0 +1,428 @@
+{
+  "version": 2,
+  "title": "System and data flow",
+  "font": "arial",
+  "grid": {
+    "size": 20,
+    "visible": true,
+    "snap": true
+  },
+  "options": {
+    "jumps": true,
+    "avoid": true
+  },
+  "scale": {
+    "on": false,
+    "base": 500,
+    "per": 25
+  },
+  "nodes": [
+    {
+      "id": "u",
+      "type": "actor",
+      "x": 0,
+      "y": 140,
+      "w": 80,
+      "h": 80,
+      "label": "User",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "w",
+      "type": "system",
+      "x": 180,
+      "y": 140,
+      "w": 160,
+      "h": 80,
+      "label": "Web portal",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "f",
+      "type": "doc",
+      "x": 200,
+      "y": 340,
+      "w": 120,
+      "h": 80,
+      "label": "Data file",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "s",
+      "type": "system",
+      "x": 460,
+      "y": 140,
+      "w": 160,
+      "h": 80,
+      "label": "Validation service",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "d",
+      "type": "cylinder",
+      "x": 760,
+      "y": 120,
+      "w": 120,
+      "h": 120,
+      "label": "Database",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#c9e4f2",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "g",
+      "type": "system",
+      "x": 1000,
+      "y": 140,
+      "w": 160,
+      "h": 80,
+      "label": "GIS",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "c",
+      "type": "cloud",
+      "x": 740,
+      "y": -60,
+      "w": 160,
+      "h": 80,
+      "label": "External service",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "r",
+      "type": "doc",
+      "x": 480,
+      "y": 340,
+      "w": 120,
+      "h": 80,
+      "label": "Report",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": {
+        "node": "u",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "w",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e2",
+      "from": {
+        "node": "f",
+        "side": "top",
+        "index": 0
+      },
+      "to": {
+        "node": "w",
+        "side": "bottom",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "Upload",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e3",
+      "from": {
+        "node": "w",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "s",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "Request",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e4",
+      "from": {
+        "node": "s",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "d",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "Write",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e5",
+      "from": {
+        "node": "d",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "g",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "Read",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e6",
+      "from": {
+        "node": "c",
+        "side": "left",
+        "index": 0
+      },
+      "to": {
+        "node": "s",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "dashed",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e7",
+      "from": {
+        "node": "s",
+        "side": "bottom",
+        "index": 0
+      },
+      "to": {
+        "node": "r",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    }
+  ]
+}

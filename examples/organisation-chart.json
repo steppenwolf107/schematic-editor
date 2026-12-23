@@ -1,0 +1,482 @@
+{
+  "version": 2,
+  "title": "Organisation chart",
+  "font": "arial",
+  "grid": {
+    "size": 20,
+    "visible": true,
+    "snap": true
+  },
+  "options": {
+    "jumps": true,
+    "avoid": true
+  },
+  "scale": {
+    "on": false,
+    "base": 500,
+    "per": 25
+  },
+  "nodes": [
+    {
+      "id": "a",
+      "type": "rect",
+      "x": 500,
+      "y": 0,
+      "w": 160,
+      "h": 80,
+      "label": "Management",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#c9e4f2",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "b",
+      "type": "rect",
+      "x": 200,
+      "y": 160,
+      "w": 160,
+      "h": 80,
+      "label": "Water supply",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#e5e7eb",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "c",
+      "type": "rect",
+      "x": 600,
+      "y": 160,
+      "w": 160,
+      "h": 80,
+      "label": "Waste water",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#e5e7eb",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "d",
+      "type": "rect",
+      "x": 900,
+      "y": 160,
+      "w": 160,
+      "h": 80,
+      "label": "Services",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#e5e7eb",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "b1",
+      "type": "rect",
+      "x": 100,
+      "y": 320,
+      "w": 160,
+      "h": 80,
+      "label": "Planning",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "b2",
+      "type": "rect",
+      "x": 300,
+      "y": 320,
+      "w": 160,
+      "h": 80,
+      "label": "Operations",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "c1",
+      "type": "rect",
+      "x": 500,
+      "y": 320,
+      "w": 160,
+      "h": 80,
+      "label": "Network",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "c2",
+      "type": "rect",
+      "x": 700,
+      "y": 320,
+      "w": 160,
+      "h": 80,
+      "label": "Treatment",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "d1",
+      "type": "rect",
+      "x": 900,
+      "y": 320,
+      "w": 160,
+      "h": 80,
+      "label": "Geodata",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": {
+        "node": "a",
+        "side": "bottom",
+        "index": 0
+      },
+      "to": {
+        "node": "b",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e2",
+      "from": {
+        "node": "a",
+        "side": "bottom",
+        "index": 0
+      },
+      "to": {
+        "node": "c",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e3",
+      "from": {
+        "node": "a",
+        "side": "bottom",
+        "index": 0
+      },
+      "to": {
+        "node": "d",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e4",
+      "from": {
+        "node": "b",
+        "side": "bottom",
+        "index": 0
+      },
+      "to": {
+        "node": "b1",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e5",
+      "from": {
+        "node": "b",
+        "side": "bottom",
+        "index": 0
+      },
+      "to": {
+        "node": "b2",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e6",
+      "from": {
+        "node": "c",
+        "side": "bottom",
+        "index": 0
+      },
+      "to": {
+        "node": "c1",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e7",
+      "from": {
+        "node": "c",
+        "side": "bottom",
+        "index": 0
+      },
+      "to": {
+        "node": "c2",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e8",
+      "from": {
+        "node": "d",
+        "side": "bottom",
+        "index": 0
+      },
+      "to": {
+        "node": "d1",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "none",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    }
+  ]
+}

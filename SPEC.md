@@ -31,8 +31,12 @@ A browser-based editor for schematics and flow diagrams. Symbols sit on grid poi
 - Insert by dragging from the palette, or by selecting a symbol and clicking on the canvas
 - Move, resize, duplicate, delete, lock, group, bring forward, send backward
 - Moving a frame also moves the symbols that lie completely inside it
-- Double-click edits the label. Text wraps and supports multiple lines
-- Properties: fill, border colour, border width, border style, text colour, font size, text alignment
+- Typing on a selected symbol or arrow replaces its text. Double-click or Enter edits it. Text wraps and supports multiple lines
+- Symbols grow in even grid steps until their text fits. Their centre stays in place
+- The type of a symbol can be changed. Text and arrows are kept
+- A style can be copied from one symbol to others, or from one arrow to others
+- Properties: fill, border colour, border width, border style, text colour, font, size, bold, italic, text alignment
+- Fonts: Arial, Verdana, Georgia, Times New Roman, Courier New, system font. A default applies to the whole diagram
 
 ## 5. Connection points
 - Every symbol except plain text has at least 4 points: top, right, bottom and left centre
@@ -52,12 +56,21 @@ A browser-based editor for schematics and flow diagrams. Symbols sit on grid poi
 - Either end can be dragged to another point later
 - Routing: orthogonal (default), straight or curved
 - Orthogonal arrows run along grid lines and leave the symbol perpendicular to its side
-- Orthogonal arrows avoid the two symbols they connect. Avoiding all other symbols is not part of version 1
+- Orthogonal arrows go around all symbols except frames, lanes and plain text, as far as a free path exists. This can be switched off
+- Horizontal lines jump over vertical lines at crossings, except between arrows that share a connection point. This can be switched off
 - Segments can be moved manually. A command resets the route to automatic
-- Arrowheads for start and end: none, open, filled, diamond, circle
+- Line ends for start and end: none, open, filled, hollow triangle, diamond, hollow diamond, circle, bar (one), crow's foot (many)
 - Line styles: solid, dashed, dotted. Colour and width are adjustable
-- Optional label that can be moved along the line
+- Optional label that can be moved along the line, and short texts at both ends
 - Deleting a symbol also deletes its attached arrows, in a single undo step
+
+### Diagram types
+Each type has its own symbol set that can be opened and closed in the palette, and a template under New.
+- **Hydraulic scheme:** reservoir, spring, well, pump, valve, pressure reducer, check valve, flow meter, hydrant. Pumps, valves and meters can be rotated. The elevation scale has a zero line and a value for metres per 100 px. A symbol with an elevation keeps its height. Two selected symbols show their height difference and the static pressure (0.0981 bar per metre)
+- **Swimlane process:** lanes with a role, start, end, exclusive and parallel gateway, document. Moving a lane moves its contents. A new lane can be added below and moves the lower lanes down
+- **Data model:** classes with attributes, multiplicities, inheritance, aggregation and composition
+- **System and data flow:** system, database, document, user, cloud
+- **Organisation chart:** automatic tree layout from top to bottom or from left to right, also for any other connected symbols
 
 ## 7. Alignment
 - Guides appear when edges or centres line up with other symbols, or when gaps are equal
@@ -105,8 +118,11 @@ On macOS and iPadOS, Cmd replaces Ctrl. Shortcuts are inactive during text editi
 ## 10. Data model
 ```json
 {
-  "version": 1,
+  "version": 2,
   "title": "Example",
+  "font": "arial",
+  "options": { "jumps": true, "avoid": true },
+  "scale": { "on": false, "base": 500, "per": 25 },
   "grid": { "size": 20, "visible": true, "snap": true },
   "nodes": [
     { "id": "n1", "type": "rect", "x": 100, "y": 100, "w": 160, "h": 80,
@@ -126,14 +142,19 @@ On macOS and iPadOS, Cmd replaces Ctrl. Shortcuts are inactive during text editi
   ]
 }
 ```
-- `type`: `rect`, `round`, `ellipse`, `diamond`, `para`, `cylinder`, `hexagon`, `text` or `frame`
+- `type`: `rect`, `round`, `ellipse`, `diamond`, `para`, `cylinder`, `hexagon`, `text`, `frame`, `reservoir`, `spring`, `well`, `pump`, `valve`, `prv`, `check`, `meter`, `hydrant`, `lane`, `start`, `end`, `gateX`, `gateP`, `doc`, `class`, `system`, `actor` or `cloud`
+- `font`: `arial`, `verdana`, `georgia`, `times`, `courier` or `system`. In a `style`, an empty value means the font of the diagram. `bold` and `italic` are true or false
+- `scale`: `base` is the elevation in metres at y = 0, `per` is metres per 100 px
+- `elev` on a node is its fixed elevation, `rot` (1 to 3) its quarter turns, `labelSide` the label position of small symbols
+- `fromLabel` and `toLabel` are the short texts at the ends of an arrow
+- In a `class`, the first line of `label` is the name and every further line an attribute
 - A free arrow end stores `{ "x": 0, "y": 0 }` instead of a node reference
 - `waypoints` holds the corner points of a manually changed route. `firstDir` (`h` or `v`) then gives the direction of its first segment
 - `labelPos` (0 to 1) is the label position along the line. Without it the label sits automatically
 - `locked` and `group` are optional on nodes
 - Missing styles and connection point counts are filled with defaults
 - Colours are six-digit hex values or `none`
-- The `version` field allows older files to be migrated
+- Files of version 1 can still be opened
 
 ## 11. Performance
 - Smooth dragging (target 60 fps) with 200 symbols and 300 arrows
@@ -146,7 +167,9 @@ On macOS and iPadOS, Cmd replaces Ctrl. Shortcuts are inactive during text editi
 
 ## 13. Not part of version 1
 - Real-time collaboration and cloud storage
-- Automatic layout of the whole diagram
+- Automatic layout other than the tree layout
+- Separating lines that run on top of each other
+- Gantt charts, Sankey diagrams and longitudinal pipe profiles
 - Import from Visio or draw.io
 - Electrical or hydraulic simulation
 

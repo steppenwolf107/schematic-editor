@@ -15,9 +15,42 @@ Grid-based editor for schematics and flow diagrams. It is a single HTML file tha
 | Connect | Drag from a connection point to another symbol |
 | Add an aligned, connected symbol | Click a connection point |
 | Move a line segment | Select the arrow and drag the segment |
-| Edit text | Double-click a symbol or an arrow, finish with Ctrl+Enter or a click outside |
+| Write text | Select a symbol or an arrow and type. This replaces the old text |
+| Edit text | Double-click or Enter, finish with Ctrl+Enter or a click outside |
+| Copy a style | Select a symbol, click the brush, then click the targets. Esc ends it |
+| Change the symbol type | Select it and choose another type on the right. Text and arrows stay |
 | Select several | Drag a rectangle, Shift-click, or use the "Add to selection" button |
 | Select inside a frame | Shift-drag |
+
+## Diagram types
+
+**New** offers a template for each type. The matching symbol set opens on the left, and every set can be opened or closed there.
+
+| Type | Special features |
+|---|---|
+| Flow diagram | Basic shapes |
+| Hydraulic scheme | Water supply symbols and an elevation scale in m a.s.l. |
+| Swimlane process | Lanes with roles, start, end and gateways. "Add lane below" is in the actions of a lane |
+| Data model | Classes with attributes, multiplicities at both line ends, inheritance and composition |
+| System and data flow | System, database, document, user, cloud |
+| Organisation chart | "Arrange as tree" places connected symbols automatically |
+
+**Elevations:** switch on "Show elevations" on the right and set the scale. A symbol with a typed elevation stays at that height and only moves sideways. For a reservoir the elevation is the water level, for all other symbols it is the centre. Select two symbols to see the height difference and the static pressure.
+
+**Classes:** the first line of the text is the class name, every further line is an attribute.
+
+The water supply symbols are simplified drawings, not an official symbol standard.
+
+## Text
+
+- The font can be set for the whole diagram, and separately for each symbol and arrow, with size, bold and italic.
+- Symbols grow in grid steps when their text no longer fits.
+- An SVG shows the chosen font only on devices that have it installed. A PNG always looks the same.
+
+## Arrows
+
+- Arrows go around symbols and jump over each other at crossings. Both can be switched off on the right when nothing is selected.
+- A route that you moved by hand is kept as it is. "Reset route" makes it automatic again.
 
 ## Grid and alignment
 
@@ -43,13 +76,14 @@ On macOS and iPadOS, Cmd replaces Ctrl.
 | Zoom | Ctrl+wheel, pinch, + and - |
 | Save, open | Ctrl+S, Ctrl+O |
 | Edit text | Enter |
+| Select tool, move tool | V, H (when nothing is selected) |
 
 ## Files
 
 - The current diagram is saved automatically in the browser. Use **Save** to keep it as a `.json` file.
 - **Export** creates SVG, PNG (1x, 2x, 4x) or a print view for A4 and A3, which can also be saved as PDF.
 - Dark mode flips the lightness of colours on screen only. Files and exports keep the chosen colours.
-- The file format is described in section 10 of [SPEC.md](SPEC.md). An example is in [examples](examples/water-supply.json).
+- The file format is described in section 10 of [SPEC.md](SPEC.md). Examples for all diagram types are in [examples](examples).
 
 ## Code
 

@@ -1,0 +1,546 @@
+{
+  "version": 2,
+  "title": "Hydraulic scheme",
+  "font": "arial",
+  "grid": {
+    "size": 20,
+    "visible": true,
+    "snap": true
+  },
+  "options": {
+    "jumps": true,
+    "avoid": true
+  },
+  "scale": {
+    "on": true,
+    "base": 500,
+    "per": 50
+  },
+  "nodes": [
+    {
+      "id": "well",
+      "type": "well",
+      "x": 40,
+      "y": 20,
+      "w": 40,
+      "h": 40,
+      "label": "Well",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#a9d3ea",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "elev": 480
+    },
+    {
+      "id": "pump",
+      "type": "pump",
+      "x": 200,
+      "y": 20,
+      "w": 40,
+      "h": 40,
+      "label": "Pumping station",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "elev": 480
+    },
+    {
+      "id": "low",
+      "type": "reservoir",
+      "x": 360,
+      "y": -144,
+      "w": 120,
+      "h": 80,
+      "label": "Lower reservoir",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#a9d3ea",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "elev": 560
+    },
+    {
+      "id": "prv",
+      "type": "prv",
+      "x": 600,
+      "y": -80,
+      "w": 40,
+      "h": 40,
+      "label": "Pressure reducer",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "elev": 530
+    },
+    {
+      "id": "zl",
+      "type": "hexagon",
+      "x": 780,
+      "y": -60,
+      "w": 160,
+      "h": 80,
+      "label": "Lower zone",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#cfe8d5",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "elev": 510
+    },
+    {
+      "id": "boost",
+      "type": "pump",
+      "x": 600,
+      "y": -184,
+      "w": 40,
+      "h": 40,
+      "label": "Booster",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "elev": 582
+    },
+    {
+      "id": "spring",
+      "type": "spring",
+      "x": 600,
+      "y": -340,
+      "w": 40,
+      "h": 40,
+      "label": "Spring",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#a9d3ea",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "elev": 660
+    },
+    {
+      "id": "up",
+      "type": "reservoir",
+      "x": 800,
+      "y": -264,
+      "w": 120,
+      "h": 80,
+      "label": "Upper reservoir",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#a9d3ea",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "elev": 620
+    },
+    {
+      "id": "meter",
+      "type": "meter",
+      "x": 1020,
+      "y": -220,
+      "w": 40,
+      "h": 40,
+      "label": "Flow meter",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#ffffff",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "elev": 600
+    },
+    {
+      "id": "zu",
+      "type": "hexagon",
+      "x": 1160,
+      "y": -160,
+      "w": 160,
+      "h": 80,
+      "label": "Upper zone",
+      "ports": {
+        "top": 1,
+        "right": 1,
+        "bottom": 1,
+        "left": 1
+      },
+      "style": {
+        "fill": "#cfe8d5",
+        "stroke": "#1f2937",
+        "width": 1.5,
+        "dash": "solid",
+        "text": "#1f2937",
+        "size": 14,
+        "align": "center",
+        "font": "",
+        "bold": false,
+        "italic": false
+      },
+      "elev": 560
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": {
+        "node": "well",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "pump",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1b6ca8",
+        "width": 2.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e2",
+      "from": {
+        "node": "pump",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "low",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1b6ca8",
+        "width": 2.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e3",
+      "from": {
+        "node": "low",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "prv",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1b6ca8",
+        "width": 2.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e4",
+      "from": {
+        "node": "prv",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "zl",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1b6ca8",
+        "width": 2.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e5",
+      "from": {
+        "node": "low",
+        "side": "top",
+        "index": 0
+      },
+      "to": {
+        "node": "boost",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1b6ca8",
+        "width": 2.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e6",
+      "from": {
+        "node": "boost",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "up",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1b6ca8",
+        "width": 2.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e7",
+      "from": {
+        "node": "spring",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "up",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1b6ca8",
+        "width": 2.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e8",
+      "from": {
+        "node": "up",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "meter",
+        "side": "left",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1b6ca8",
+        "width": 2.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    },
+    {
+      "id": "e9",
+      "from": {
+        "node": "meter",
+        "side": "right",
+        "index": 0
+      },
+      "to": {
+        "node": "zu",
+        "side": "top",
+        "index": 0
+      },
+      "routing": "orthogonal",
+      "waypoints": [],
+      "label": "",
+      "style": {
+        "stroke": "#1b6ca8",
+        "width": 2.5,
+        "dash": "solid",
+        "startHead": "none",
+        "endHead": "filled",
+        "size": 13,
+        "font": "",
+        "bold": false,
+        "italic": false
+      }
+    }
+  ]
+}
