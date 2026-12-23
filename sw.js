@@ -1,8 +1,8 @@
 // Offline support. The cached copy starts at once and is refreshed in the background,
 // so a new version appears on the next start. Raise VERSION when the file list changes.
 const PREFIX = 'schematic-editor-';
-const VERSION = PREFIX + 'v6';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const VERSION = PREFIX + 'v7';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

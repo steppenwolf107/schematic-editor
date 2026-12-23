@@ -8,20 +8,22 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Schematic">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 :root{
-  --paper:#f6f8f7; --chrome:#ffffff; --line:#d5dcda; --ink:#17242b; --muted:#5b6a70;
-  --hover:#e9efed; --accent:#00707a; --accent-soft:#d7ecec; --on-accent:#ffffff; --guide:#d9480f;
-  --dot:#a9b6b3; --major:#e3e9e7; --field:#ffffff; --shadow:0 2px 10px rgba(23,36,43,.14);
+  /* Shared look of Feder, R IDE and Schematic Editor: same greys, font and corners, only the accent differs */
+  --paper:#f6f7f9; --chrome:#ffffff; --line:#d8dce1; --ink:#1b2127; --muted:#5b6570;
+  --hover:#eff1f3; --accent:#0b7a5a; --accent-soft:#dcefe7; --on-accent:#ffffff; --guide:#d9480f;
+  --dot:#a9b1b9; --major:#e3e6ea; --field:#ffffff; --shadow:0 2px 10px rgba(23,36,43,.14);
   color-scheme:light;
 }
 :root.dark{
-  --paper:#12191c; --chrome:#1b2528; --line:#33424a; --ink:#e6eeec; --muted:#9db0b3;
-  --hover:#28363b; --accent:#4cc3c9; --accent-soft:#17444a; --on-accent:#08272a; --guide:#ff8a4c;
-  --dot:#44555b; --major:#1d282c; --field:#12191c; --shadow:0 2px 12px rgba(0,0,0,.5);
+  --paper:#121518; --chrome:#1a1e22; --line:#343b42; --ink:#e5e9ed; --muted:#9aa5b0;
+  --hover:#272d33; --accent:#5fd0a8; --accent-soft:#173d31; --on-accent:#06281d; --guide:#ff8a4c;
+  --dot:#48515a; --major:#1e2328; --field:#121518; --shadow:0 2px 12px rgba(0,0,0,.5);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -40,6 +42,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   padding:calc(4px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 4px calc(8px + env(safe-area-inset-left));border-bottom:1px solid var(--line);
   overflow-x:auto;scrollbar-width:none}
 #bar::-webkit-scrollbar{display:none}
+.brand{display:flex;align-items:center;gap:8px;flex:none;margin:0 8px 0 4px}.brand svg{width:24px;height:24px}.brand b{font-size:15px;font-weight:600}
 .sep{width:1px;height:26px;background:var(--line);margin:0 6px;flex:none}
 .grow{flex:1}
 .btn{min-width:44px;height:44px;padding:0 10px;border:0;border-radius:8px;background:none;display:inline-flex;
@@ -122,11 +125,12 @@ dialog .end{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 @media (max-width:900px){
   #panel{position:absolute;right:0;bottom:0;top:calc(53px + env(safe-area-inset-top));z-index:3;box-shadow:var(--shadow);max-width:88vw}
   #bar{gap:0;padding-left:4px;padding-right:4px}.sep{margin:0 2px}
-  .wideonly{display:none!important}
+  .wideonly,.brand{display:none!important}
   #bar [data-a=zoomIn],#bar [data-a=zoomOut]{display:none}
 }
-@media (max-width:1520px){.lbl2{display:none}}
-@media (max-width:1300px){.lbl{display:none}}
+@media (max-width:1640px){.lbl2{display:none}}
+@media (max-width:1420px){.brand b{display:none}}
+@media (max-width:1360px){.lbl{display:none}}
 #print{display:none}
 @media print{
   html,body{height:auto;overflow:visible;background:#fff}
@@ -1635,8 +1639,9 @@ const ICON = {
 };
 const btn = (id,label,extra='') => `<button class="btn" data-a="${id}" title="${esc(label)}" aria-label="${esc(label)}">${I(ICON[id])}${extra}</button>`;
 const kb = s => ' ('+(mac?s.replace('Ctrl+','⌘').replace('Shift+','⇧'):s)+')';
+const LOGO = '<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0b7a5a"/><rect x="94" y="112" width="164" height="124" rx="18" fill="#93dfc0" stroke="#fff" stroke-width="26"/><rect x="254" y="312" width="164" height="96" rx="18" fill="none" stroke="#fff" stroke-width="26"/><path d="M270 174H336V270" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/><path d="M294 236L336 280L378 236" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function buildChrome(){
-document.documentElement.lang = lang; $('bar').innerHTML = btn('palette',T.palette)+'<div class="sep"></div>'+btn('newDoc',T.newDoc,`<span class="lbl">${T.newDoc}</span>`)+btn('open',T.open+kb('Ctrl+O'),`<span class="lbl">${T.open}</span>`)+btn('save',T.save+kb('Ctrl+S'),`<span class="lbl">${T.save}</span>`)+btn('exportBtn',T.exportBtn,`<span class="lbl">${T.exportBtn}</span>`)+
+document.documentElement.lang = lang; $('bar').innerHTML = `<span class="brand">${LOGO}<b>Schematic</b></span>`+btn('palette',T.palette)+'<div class="sep"></div>'+btn('newDoc',T.newDoc,`<span class="lbl">${T.newDoc}</span>`)+btn('open',T.open+kb('Ctrl+O'),`<span class="lbl">${T.open}</span>`)+btn('save',T.save+kb('Ctrl+S'),`<span class="lbl">${T.save}</span>`)+btn('exportBtn',T.exportBtn,`<span class="lbl">${T.exportBtn}</span>`)+
   '<div class="sep"></div>'+btn('undo',T.undo+kb('Ctrl+Z'))+btn('redo',T.redo+kb('Shift+Ctrl+Z'))+'<div class="sep"></div>'+btn('select',T.select+' (V)')+btn('hand',T.hand+' (H)')+btn('multi',T.multi)+
   '<div class="sep"></div>'+btn('grid',T.gridTip,`<span class="lbl2">${T.grid}</span>`)+btn('snap',T.snapTip,`<span class="lbl2">${T.snap}</span>`)+btn('tidy',T.tidyTip,`<span class="lbl2">${T.tidy}</span>`)+
   '<div class="grow"></div>'+btn('zoomOut',T.zoomOut)+`<button class="btn" id="zoomv" data-a="zoomReset" title="${T.zoomReset}">100 %</button>`+btn('zoomIn',T.zoomIn)+btn('fit',T.fit)+'<div class="sep"></div>'+btn('theme',T.theme)+`<button class="btn wideonly" data-a="lang" title="${T.language}" aria-label="${T.language}">${lang==='de'?'DE':'EN'}</button>`+btn('panel',T.panel);
@@ -1852,7 +1857,7 @@ $('panel').addEventListener('click',e=>{ const b=e.target.closest('[data-fill]')
 
 /* Appearance */
 let themeMode = store.get('theme')||'auto'; const mq = matchMedia('(prefers-color-scheme:dark)');
-function applyTheme(){ dark = themeMode==='dark'||(themeMode==='auto'&&mq.matches); document.documentElement.classList.toggle('dark',dark); renderAll(); }
+function applyTheme(){ dark = themeMode==='dark'||(themeMode==='auto'&&mq.matches); document.documentElement.classList.toggle('dark',dark); document.querySelector('meta[name=theme-color]').content=dark?'#1a1e22':'#ffffff'; renderAll(); }
 mq.addEventListener('change',()=>{ if (themeMode==='auto') applyTheme(); });
 
 /* ---------- Example ---------- */
