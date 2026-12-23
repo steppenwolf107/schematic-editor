@@ -71,6 +71,7 @@ A browser-based editor for schematics and flow diagrams. Symbols sit on grid poi
 Each type has its own symbol set that can be opened and closed in the palette, and a template under New.
 - **Hydraulic function scheme:** pressure zone, reservoir, spring, pumping station, pump, check valve, water meter, fire flap, pressure reducer, valve, hydrant, T-joint, shaft, info box, legend. Fittings can be rotated in quarter turns
   - Elevation scale with zero line, metres per 100 px and optional limits. Exports show it as a ladder on both sides
+  - The elevation of a reservoir is the upper edge of its supply reserve (BR). Position, displayed level, height difference and static pressure refer to it
   - A symbol with an elevation keeps its height. A pressure zone gets its height from its upper and lower elevation
   - Static pressure: 0.0981 bar per metre of height difference, for zones and for two selected symbols
   - Status for symbols and lines: existing, planned, to be removed, third party

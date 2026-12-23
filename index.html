@@ -216,7 +216,7 @@ const STRINGS = { en: {
   portTip:'Drag to connect, click to add an aligned symbol', textKeys:'Ctrl+Enter or a click outside finishes the text',
   language:'Language', legend:'Legend', status:'Status', existing:'Existing', planned:'Planned', removed:'To be removed', third:'Third party',
   joinHelp:'Drop an arrow end on a line to join the two.', lineStyle:'Line', lineWidth:'Thickness', lineColor:'Colour', custom:'Other colour',
-  chambers:'Chambers', br:'Supply reserve BR per chamber (m³)', lr:'Fire reserve LR per chamber (m³)', elevLR:'Level of fire reserve (m)', pumps:'Pumps',
+  chambers:'Chambers', br:'Supply reserve BR per chamber (m³)', lr:'Fire reserve LR per chamber (m³)', elevBR:'Level of supply reserve BR (m)', elevBRHelp:'The reservoir refers to the upper edge of the supply reserve. It stays at this level when you move it. Clear the field to release it.', elevLR:'Level of fire reserve LR (m)', pumps:'Pumps',
   elevTop:'Upper elevation (m)', elevLow:'Lower elevation (m)', head:'Water level supplying it (m)', headHelp:'With a water level, the zone shows the static pressure at its upper and lower edge.',
   note:'Measure above', note2:'Measure below', rich:'Special text: A_{0+3} lowers, m^{3} raises, ~~600~~ strikes through.', scaleLo:'Lowest line (m)', scaleHi:'Highest line (m)'
 }, de: {
@@ -260,7 +260,7 @@ const STRINGS = { en: {
   portTip:'Ziehen zum Verbinden, klicken für ein ausgerichtetes Symbol', textKeys:'Ctrl+Enter oder ein Klick daneben beendet den Text',
   language:'Sprache', legend:'Legende', status:'Status', existing:'Bestehend', planned:'Geplant', removed:'Aufheben', third:'Dritte',
   joinHelp:'Ein Pfeilende auf eine Leitung ziehen, um beide zu verbinden.', lineStyle:'Linie', lineWidth:'Stärke', lineColor:'Farbe', custom:'Andere Farbe',
-  chambers:'Kammern', br:'Brauchreserve BR pro Kammer (m³)', lr:'Löschreserve LR pro Kammer (m³)', elevLR:'Höhe der Löschreserve (m ü. M.)', pumps:'Pumpen',
+  chambers:'Kammern', br:'Brauchreserve BR pro Kammer (m³)', lr:'Löschreserve LR pro Kammer (m³)', elevBR:'Höhe Brauchreserve BR (m ü. M.)', elevBRHelp:'Das Reservoir bezieht sich auf die Oberkante der Brauchreserve. Es bleibt beim Verschieben auf dieser Höhe. Feld leeren, um es zu lösen.', elevLR:'Höhe Löschreserve LR (m ü. M.)', pumps:'Pumpen',
   elevTop:'Obere Höhe (m ü. M.)', elevLow:'Untere Höhe (m ü. M.)', head:'Speisender Wasserspiegel (m ü. M.)', headHelp:'Mit einem Wasserspiegel zeigt die Zone den Ruhedruck am oberen und unteren Rand.',
   note:'Massnahme oben', note2:'Massnahme unten', rich:'Spezieller Text: A_{0+3} stellt tief, m^{3} stellt hoch, ~~600~~ streicht durch.', scaleLo:'Tiefste Linie (m ü. M.)', scaleHi:'Höchste Linie (m ü. M.)'
 }};
@@ -329,7 +329,7 @@ function reindex(){ nodeMap = new Map(doc.nodes.map(n=>[n.id,n])); edgeMap = new
 
 /* ---------- Elevations: y = 0 is the zero line of the scale ---------- */
 const elevToY = m => (doc.scale.base-m)/doc.scale.per*100, yToElev = y => doc.scale.base-y*doc.scale.per/100;
-const refOff = n => n.type==='reservoir' ? n.h*.3 : n.type==='well' ? n.h*.4 : n.type==='zone' ? 0 : n.h/2;   /* water level, upper edge or centre */
+const refOff = n => n.type==='reservoir' ? n.h*.3 : n.type==='well' ? n.h*.4 : n.type==='zone' ? 0 : n.h/2;   /* upper edge of the supply reserve, water level, upper edge or centre */
 const pinned = n => doc.scale.on && typeof n.elev==='number';
 function pinAll(){
   for (const n of doc.nodes){
@@ -622,7 +622,8 @@ function tankMarkup(n,C,live,hit,ink,line,full,poly){
     if (small||type==='spring') continue;
     const last = i===c-1, z=6; if (last) over += poly([[mid-z,lev-z*1.35],[mid+z,lev-z*1.35],[mid,lev-1]],full);
     if (iw>50) over += [16,10,4].map((q,k)=>`<path d="M${r2(mid-q)} ${r2(lev+4+k*3.5)}H${r2(mid+q)}" stroke="${ink}" stroke-width="1" pointer-events="none"/>`).join('');
-    if (last&&typeof n.elev==='number'&&lev>=30) over += txt(mid,lev-12,num(n.elev),11);
+    const at = typeof n.elev==='number'?n.elev:doc.scale.on&&typeof n.y==='number'?yToElev(n.y+refOff(n)):null; /* typed level, or the one at the current position */
+    if (last&&at!==null&&lev>=30) over += txt(mid,lev-12,num(at),11);
     if (type==='reservoir'&&iw>50){ const body=bed-lr-lev;
       if (n.br!=null) over += txt(mid,lev+Math.min(27,body*.5+11),'BR '+n.br);
       if (n.lr!=null&&lr>=13) over += txt(mid,bed-lr/2+4.5,'LR '+n.lr);
@@ -1773,12 +1774,12 @@ function refreshUI(){
       const X = (k,l,a,b,st='any') => F.num('x.'+k,l,n[k]??'',a,b,st);
       if (ns.length===1){
         if (n.type==='zone') h += `<label class="f"><span>${T.elevTop}</span><input type="number" data-p="n.elev" step="any" min="-1000" max="9000" value="${n.elev??''}" placeholder="${doc.scale.on?r2(yToElev(n.y)):''}"></label>`+X('elevLow',T.elevLow,-1000,9000)+X('head',T.head,-1000,9000)+`<p class="help">${T.headHelp}</p>`;
-        if (n.type==='reservoir') h += X('chambers',T.chambers,1,4,1)+X('br',T.br,0,1e7)+X('lr',T.lr,0,1e7)+X('elevLR',T.elevLR,-1000,9000);
+        if (n.type==='reservoir') h += `<label class="f"><span>${T.elevBR}</span><input type="number" data-p="n.elev" step="any" min="-1000" max="9000" value="${n.elev??''}" placeholder="${doc.scale.on?r2(yToElev(n.y+refOff(n))):''}"></label>`+X('elevLR',T.elevLR,-1000,9000)+`<p class="help">${T.elevBRHelp}</p>`+X('chambers',T.chambers,1,4,1)+X('br',T.br,0,1e7)+X('lr',T.lr,0,1e7);
         if (n.type==='well') h += X('pumps',T.pumps,1,3,1);
         if (n.type==='info') h += F.txt('x.note',T.note,n.note||'')+F.txt('x.note2',T.note2,n.note2||'')+`<p class="help">${esc(T.rich)}</p>`;
       }
       if (ns.some(m=>WATER.has(m.type)&&m.type!=='legend')||(doc.scale.on&&ns.every(m=>m.type!=='legend'))) h += statusSeg(ns.every(m=>m.status===n.status)?n.status:'');
-      if (doc.scale.on&&ns.length===1&&!CONT.has(n.type)&&n.type!=='legend') h += `<label class="f"><span>${T.elevation}</span><input type="number" data-p="n.elev" step="any" min="-1000" max="9000" value="${n.elev??''}" placeholder="${r2(yToElev(n.y+refOff(n)))}"></label><p class="help">${T.elevHelp}</p>`;
+      if (doc.scale.on&&ns.length===1&&!CONT.has(n.type)&&n.type!=='legend'&&n.type!=='reservoir') h += `<label class="f"><span>${T.elevation}</span><input type="number" data-p="n.elev" step="any" min="-1000" max="9000" value="${n.elev??''}" placeholder="${r2(yToElev(n.y+refOff(n)))}"></label><p class="help">${T.elevHelp}</p>`;
       if (doc.scale.on&&ns.length===2){ const v=Math.abs(yToElev(n.y+refOff(n))-yToElev(ns[1].y+refOff(ns[1]))); h += `<p class="help"><b>${T.diff}: ${v.toFixed(1)} m</b><br>${(v*.0981).toFixed(1)} ${T.bar}</p>`; }
       if (ns.every(m=>!CONT.has(m.type)&&m.type!=='legend')) h += `<label class="f"><span>${T.type}</span><select data-p="type.type">${ns.every(m=>m.type===n.type)?'':'<option value="" selected></option>'}${typeOptions(ns.every(m=>m.type===n.type)?n.type:'')}</select></label>`;
       if (ns.every(m=>OUT.has(m.type))) h += F.sel('n2.labelSide',T.labelSide,[['',T.auto],['bottom',T.below],['top',T.above],['right',T.right],['left',T.left]],n.labelSide||'');
