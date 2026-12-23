@@ -32,9 +32,12 @@ body{margin:0;height:100%;overflow:hidden;background:var(--chrome);color:var(--i
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 button,input,select,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
-#app{height:100%;display:grid;grid-template-rows:auto 1fr;grid-template-columns:auto 1fr auto;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
-#bar{grid-column:1/-1;display:flex;align-items:center;gap:2px;padding:4px 8px;border-bottom:1px solid var(--line);
+#app{height:100%;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:auto minmax(0,1fr) auto;
+  padding:calc(53px + env(safe-area-inset-top)) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#palette{grid-column:1;grid-row:1}#stage{grid-column:2;grid-row:1}#panel{grid-column:3;grid-row:1}
+/* iPadOS 26 and later blur the top of an installed web app unless an opaque, fixed, full-width bar sits there. Keep it fixed and without transparency. */
+#bar{position:fixed;top:0;left:0;right:0;z-index:4;background-color:var(--chrome);height:calc(53px + env(safe-area-inset-top));display:flex;align-items:center;gap:2px;
+  padding:calc(4px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 4px calc(8px + env(safe-area-inset-left));border-bottom:1px solid var(--line);
   overflow-x:auto;scrollbar-width:none}
 #bar::-webkit-scrollbar{display:none}
 .sep{width:1px;height:26px;background:var(--line);margin:0 6px;flex:none}
@@ -118,7 +121,7 @@ dialog .end{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 #ghost{position:fixed;pointer-events:none;z-index:9;width:60px;margin:-20px 0 0 -30px;opacity:.75}
 @media (max-width:900px){
   #panel{position:absolute;right:0;bottom:0;top:calc(53px + env(safe-area-inset-top));z-index:3;box-shadow:var(--shadow);max-width:88vw}
-  #bar{gap:0;padding:4px}.sep{margin:0 2px}
+  #bar{gap:0;padding-left:4px;padding-right:4px}.sep{margin:0 2px}
   .wideonly{display:none!important}
   #bar [data-a=zoomIn],#bar [data-a=zoomOut]{display:none}
 }
