@@ -41,7 +41,7 @@ The interface is available in **German and English**. It follows the browser lan
 
 ### Hydraulic function scheme
 
-- **Elevation scale:** switch on "Show elevations" on the right. Set the elevation of the zero line, the metres per 100 px and, if needed, the lowest and highest line. A symbol with a typed elevation stays at that height and only moves sideways. For reservoirs the elevation is the upper edge of the supply reserve (BR), for pumping stations it is the water level.
+- **Elevation scale:** switch on "Show elevations" on the right. Set the elevation of the zero line, the metres per 100 px and, if needed, the lowest and highest line. A symbol with a typed elevation stays at that height and only moves sideways. For pumping stations the elevation is the water level. A reservoir has no typed elevation: the level of its supply reserve (BR) follows from its position on the scale. Drag it or use the arrow keys, in steps of 1 m.
 - **Pressure zone:** upper and lower elevation set the height of the zone. The fill is the colour of the band. With the water level that supplies the zone, it also shows the static pressure at the upper and lower edge.
 - **Reservoir:** 1 to 4 chambers, supply reserve (BR) and fire reserve (LR) per chamber, level of the fire reserve.
 - **Pumping station:** water level and 1 to 3 pumps, each with its own connection at the top.

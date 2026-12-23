@@ -216,7 +216,7 @@ const STRINGS = { en: {
   portTip:'Drag to connect, click to add an aligned symbol', textKeys:'Ctrl+Enter or a click outside finishes the text',
   language:'Language', legend:'Legend', status:'Status', existing:'Existing', planned:'Planned', removed:'To be removed', third:'Third party',
   joinHelp:'Drop an arrow end on a line to join the two.', lineStyle:'Line', lineWidth:'Thickness', lineColor:'Colour', custom:'Other colour',
-  chambers:'Chambers', br:'Supply reserve BR per chamber (m³)', lr:'Fire reserve LR per chamber (m³)', elevBR:'Level of supply reserve BR (m)', elevBRHelp:'The reservoir refers to the upper edge of the supply reserve. It stays at this level when you move it. Clear the field to release it.', elevLR:'Level of fire reserve LR (m)', pumps:'Pumps',
+  chambers:'Chambers', br:'Supply reserve BR per chamber (m³)', lr:'Fire reserve LR per chamber (m³)', elevBRHelp:'The level of the supply reserve follows from the position on the elevation scale. Drag the reservoir or use the arrow keys, in steps of 1 m.', elevLR:'Level of fire reserve LR (m)', pumps:'Pumps',
   elevTop:'Upper elevation (m)', elevLow:'Lower elevation (m)', head:'Water level supplying it (m)', headHelp:'With a water level, the zone shows the static pressure at its upper and lower edge.',
   note:'Measure above', note2:'Measure below', rich:'Special text: A_{0+3} lowers, m^{3} raises, ~~600~~ strikes through.', scaleLo:'Lowest line (m)', scaleHi:'Highest line (m)'
 }, de: {
@@ -260,7 +260,7 @@ const STRINGS = { en: {
   portTip:'Ziehen zum Verbinden, klicken für ein ausgerichtetes Symbol', textKeys:'Ctrl+Enter oder ein Klick daneben beendet den Text',
   language:'Sprache', legend:'Legende', status:'Status', existing:'Bestehend', planned:'Geplant', removed:'Aufheben', third:'Dritte',
   joinHelp:'Ein Pfeilende auf eine Leitung ziehen, um beide zu verbinden.', lineStyle:'Linie', lineWidth:'Stärke', lineColor:'Farbe', custom:'Andere Farbe',
-  chambers:'Kammern', br:'Brauchreserve BR pro Kammer (m³)', lr:'Löschreserve LR pro Kammer (m³)', elevBR:'Höhe Brauchreserve BR (m ü. M.)', elevBRHelp:'Das Reservoir bezieht sich auf die Oberkante der Brauchreserve. Es bleibt beim Verschieben auf dieser Höhe. Feld leeren, um es zu lösen.', elevLR:'Höhe Löschreserve LR (m ü. M.)', pumps:'Pumpen',
+  chambers:'Kammern', br:'Brauchreserve BR pro Kammer (m³)', lr:'Löschreserve LR pro Kammer (m³)', elevBRHelp:'Die Höhe der Brauchreserve ergibt sich aus der Lage auf der Höhenskala. Reservoir ziehen oder mit den Pfeiltasten verschieben, in Schritten von 1 m.', elevLR:'Höhe Löschreserve LR (m ü. M.)', pumps:'Pumpen',
   elevTop:'Obere Höhe (m ü. M.)', elevLow:'Untere Höhe (m ü. M.)', head:'Speisender Wasserspiegel (m ü. M.)', headHelp:'Mit einem Wasserspiegel zeigt die Zone den Ruhedruck am oberen und unteren Rand.',
   note:'Massnahme oben', note2:'Massnahme unten', rich:'Spezieller Text: A_{0+3} stellt tief, m^{3} stellt hoch, ~~600~~ streicht durch.', scaleLo:'Tiefste Linie (m ü. M.)', scaleHi:'Höchste Linie (m ü. M.)'
 }};
@@ -330,11 +330,15 @@ function reindex(){ nodeMap = new Map(doc.nodes.map(n=>[n.id,n])); edgeMap = new
 /* ---------- Elevations: y = 0 is the zero line of the scale ---------- */
 const elevToY = m => (doc.scale.base-m)/doc.scale.per*100, yToElev = y => doc.scale.base-y*doc.scale.per/100;
 const refOff = n => n.type==='reservoir' ? n.h*.3 : n.type==='well' ? n.h*.4 : n.type==='zone' ? 0 : n.h/2;   /* upper edge of the supply reserve, water level, upper edge or centre */
-const pinned = n => doc.scale.on && typeof n.elev==='number';
+const pinned = n => doc.scale.on && typeof n.elev==='number' && n.type!=='reservoir';
+/* A reservoir has no typed elevation: its level follows from its position. holdLevels keeps the levels through the next renderAll, for example when the size or the scale changes. */
+const levelOf = n => r2(yToElev(n.y+refOff(n)));
+const holdLevels = () => { if (doc.scale.on) for (const n of doc.nodes) if (n.type==='reservoir') n.elev = levelOf(n); };
 function pinAll(){
   for (const n of doc.nodes){
     if (n.type==='legend') n.h = legendLayout(n).h;
     if (n.type==='zone'&&pinned(n)&&typeof n.elevLow==='number'&&n.elevLow<n.elev) n.h = Math.max(20,r2((n.elev-n.elevLow)/doc.scale.per*100));
+    if (n.type==='reservoir'&&doc.scale.on&&typeof n.elev==='number'){ n.y = r2(elevToY(n.elev)-refOff(n)); delete n.elev; }
     if (pinned(n)) n.y = r2(elevToY(n.elev)-refOff(n));
   }
 }
@@ -985,13 +989,13 @@ function edgesOf(ids){ return doc.edges.filter(e=>ids.has(e.from.node)||ids.has(
 
 /* Moves nodes and everything that travels with them. Returns a function (dx,dy). */
 function mover(nodes,edgeIds=new Set()){
-  const list = withContents(nodes), ids = new Set(list.map(n=>n.id)), o = list.map(n=>[n,n.x,n.y]);
+  const list = withContents(nodes), ids = new Set(list.map(n=>n.id)), o = list.map(n=>[n,n.x,n.y,n.elevLR]);
   const es = doc.edges.filter(e=>edgeIds.has(e.id)||ids.has(e.from.node)||ids.has(e.to.node)).map(e=>{
     const goes = end => end.node ? ids.has(end.node) : (edgeIds.has(e.id) || (e.from.node&&ids.has(e.from.node)&&e.to.node&&ids.has(e.to.node)));
     return {e,f:e.from.node?null:{...e.from},t:e.to.node?null:{...e.to},mf:goes(e.from),mt:goes(e.to),w:clone(e.waypoints||[])};
   });
   return {ids,list,move(dx,dy){
-    for (const [n,x,y] of o){ n.x=x+dx; if (!pinned(n)) n.y=y+dy; placeNode(n); }
+    for (const [n,x,y,lr] of o){ n.x=x+dx; if (!pinned(n)) n.y=y+dy; if (doc.scale.on&&n.type==='reservoir'&&typeof lr==='number') n.elevLR=r2(lr-dy*doc.scale.per/100); if (doc.scale.on&&['reservoir','zone','well'].includes(n.type)) drawNode(n); else placeNode(n); }
     for (const q of es){
       if (q.f&&q.mf) q.e.from={x:q.f.x+dx,y:q.f.y+dy};
       if (q.t&&q.mt) q.e.to={x:q.t.x+dx,y:q.t.y+dy};
@@ -1061,7 +1065,7 @@ function ghostAt(type,p,e){
   n.x = s.x; n.y = s.y; return n;
 }
 function dropShape(type,p,e){
-  const n = ghostAt(type,p,e); clearGuides(); draft(); addNode(n); setSel([n.id]); renderAll(); commit();
+  const n = ghostAt(type,p,e); clearGuides(); draft(); if (type==='reservoir'&&doc.scale.on) n.elev=Math.round(levelOf(n)); addNode(n); setSel([n.id]); renderAll(); commit();
 }
 function quickAdd(src,side,index){
   const t = NEXT[src.type]||src.type, p = portPos(src,side,index), d = DIR[side];
@@ -1150,12 +1154,14 @@ function sameSize(){
   const lanes = [...selN].map(i=>nodeMap.get(i)).filter(n=>n&&n.type==='lane'&&!n.locked);
   if (lanes.length>1){ const x=Math.min(...lanes.map(n=>n.x)), w=Math.max(...lanes.map(n=>n.x+n.w))-x; for (const n of lanes){n.x=x;n.w=w} renderAll(); commit(); return; }
   const ns = [...selN].map(i=>nodeMap.get(i)).filter(n=>n&&!CONT.has(n.type)&&!n.locked); if (ns.length<2) return;
+  holdLevels();
   let w = Math.max(...ns.map(n=>n.w)), h = Math.max(...ns.map(n=>n.h)); if (doc.grid.snap){w=fitSize(w);h=fitSize(h)}
   for (const n of ns){ n.x+=(n.w-w)/2; n.y+=(n.h-h)/2; n.w=w; n.h=h; if (doc.grid.snap){n.x=snapv(n.x);n.y=snapv(n.y)} }
   renderAll(); commit();
 }
 /* Snaps symbols to grid points and puts nearly aligned centres on one line. */
 function tidy(){
+  holdLevels();
   const ids = new Set(selN.size?selN:doc.nodes.map(n=>n.id)), ns = doc.nodes.filter(n=>ids.has(n.id)&&!n.locked);
   for (const n of ns){ const cx=n.x+n.w/2, cy=n.y+n.h/2; n.w=fitSize(n.w); n.h=fitSize(n.h); n.x=snapv(cx)-n.w/2; n.y=snapv(cy)-n.h/2; }
   const us = units(ids).filter(u=>!CONT.has(u.nodes[0].type)), tol = Math.max(30,1.5*G());
@@ -1244,6 +1250,7 @@ function layer(up){
 }
 function nudge(dx,dy){
   const nodes = [...selN].map(i=>nodeMap.get(i)); if (!nodes.length&&!selE.size) return;
+  if (dy&&Math.abs(dy)>1&&doc.scale.on&&nodes.length===1&&nodes[0].type==='reservoir') dy = Math.sign(dy)*100/doc.scale.per;
   mover(nodes,selE).move(dx,dy); renderAll(); commit();
 }
 
@@ -1320,8 +1327,9 @@ function startSegment(id,i){
 }
 function startResize(c){
   const n = nodeMap.get([...selN][0]), o = {x:n.x,y:n.y,w:n.w,h:n.h}, fx = c.includes('w')?o.x+o.w:o.x, fy = c.includes('n')?o.y+o.h:o.y;
-  const es = edgesOf(new Set([n.id]));
+  const es = edgesOf(new Set([n.id])); let held = false;
   return {live:true,move(p,ev){
+    if (!held){ held=true; holdLevels(); }
     let w=Math.max(10,(p.x-fx)*(c.includes('w')?-1:1)), h=Math.max(10,(p.y-fy)*(c.includes('n')?-1:1));
     if (ev.shiftKey){const k=Math.max(w/o.w,h/o.h);w=o.w*k;h=o.h*k}
     if (snapOn(ev)){w=fitSize(w);h=fitSize(h)} else {w=Math.max(20,Math.round(w));h=Math.max(20,Math.round(h))}
@@ -1334,7 +1342,8 @@ function startMove(p0){
   const m = mover(nodes,selE), b = m.list.length ? boxNodes(nodes) : null, fix = m.list.length>0&&nodes.every(pinned);
   return {live:true,move(p,ev){
     let dx=p.x-p0.x,dy=p.y-p0.y;
-    if (b){ const s=snapBox({x:b.x+dx,y:b.y+dy,w:b.w,h:b.h,...(fix?{y:b.y}:{})},m.ids,ev,fix); dx=s.x-b.x; dy=s.y-b.y; } else if (snapOn(ev)){dx=snapv(dx);dy=snapv(dy)}
+    if (b){ const one=nodes[0], metre=!fix&&nodes.length===1&&one.type==='reservoir'&&doc.scale.on&&snapOn(ev), y=fix?b.y:metre?r2(elevToY(Math.round(yToElev(b.y+dy+refOff(one))))-refOff(one)):b.y+dy;
+      const s=snapBox({x:b.x+dx,y,w:b.w,h:b.h},m.ids,ev,fix||metre); dx=s.x-b.x; dy=s.y-b.y; } else if (snapOn(ev)){dx=snapv(dx);dy=snapv(dy)}
     m.move(dx,dy); renderOver();
   },up(){clearGuides();renderAll();commit()}};
 }
@@ -1774,7 +1783,7 @@ function refreshUI(){
       const X = (k,l,a,b,st='any') => F.num('x.'+k,l,n[k]??'',a,b,st);
       if (ns.length===1){
         if (n.type==='zone') h += `<label class="f"><span>${T.elevTop}</span><input type="number" data-p="n.elev" step="any" min="-1000" max="9000" value="${n.elev??''}" placeholder="${doc.scale.on?r2(yToElev(n.y)):''}"></label>`+X('elevLow',T.elevLow,-1000,9000)+X('head',T.head,-1000,9000)+`<p class="help">${T.headHelp}</p>`;
-        if (n.type==='reservoir') h += `<label class="f"><span>${T.elevBR}</span><input type="number" data-p="n.elev" step="any" min="-1000" max="9000" value="${n.elev??''}" placeholder="${doc.scale.on?r2(yToElev(n.y+refOff(n))):''}"></label>`+X('elevLR',T.elevLR,-1000,9000)+`<p class="help">${T.elevBRHelp}</p>`+X('chambers',T.chambers,1,4,1)+X('br',T.br,0,1e7)+X('lr',T.lr,0,1e7);
+        if (n.type==='reservoir') h += (doc.scale.on?`<p class="help">${T.elevBRHelp}</p>`:'')+X('elevLR',T.elevLR,-1000,9000)+X('chambers',T.chambers,1,4,1)+X('br',T.br,0,1e7)+X('lr',T.lr,0,1e7);
         if (n.type==='well') h += X('pumps',T.pumps,1,3,1);
         if (n.type==='info') h += F.txt('x.note',T.note,n.note||'')+F.txt('x.note2',T.note2,n.note2||'')+`<p class="help">${esc(T.rich)}</p>`;
       }
@@ -1811,14 +1820,14 @@ function setProp(el){
 function setVal(o,k,v){
   const ns = [...selN].map(i=>nodeMap.get(i)), es = [...selE].map(i=>edgeMap.get(i));
   if (o==='options'){ doc.options[k]=v; autosave(); return renderAll(); }
-  if (o==='scale'||(o==='doc'&&k==='font')){ if (o==='scale') doc.scale[k]=v; else { doc.font=v; doc.nodes.forEach(grow); } return renderAll(); }
+  if (o==='scale'||(o==='doc'&&k==='font')){ if (o==='scale'){ if (k!=='on') holdLevels(); doc.scale[k]=v; } else { doc.font=v; doc.nodes.forEach(grow); } return renderAll(); }
   if (o==='type'){ if (v) changeType(v); return; }
   if (o==='ui'){ return setLang(v); }
   if (o==='status'){ for (const q of [...ns,...es]){ if (q.locked) continue; q.status=v; q.style.stroke=STATUS[v]; if (q.style.text&&q.type!=='legend') q.style.text=STATUS[v]; } return renderAll(); }
   if (o==='n2') { for (const n of ns) if (v) n.labelSide=v; else delete n.labelSide; ns.forEach(drawNode); return; }
   if (o==='doc'){ doc.title=v; document.title=(v||T.untitled)+' – Schematic Editor'; return; }
   if (o==='grid'){ doc.grid[k]=k==='size'?+v:v; return gridChanged(k!=='visible'); }
-  if (o==='n'){ const n=ns[0]; if (n.locked) return toast(T.locked); if ((k==='y')&&pinned(n)) delete n.elev; if (k==='x'||k==='y'){ mover([n]).move(k==='x'?v-n.x:0,k==='y'?v-n.y:0); } else n[k]=v; }
+  if (o==='n'){ const n=ns[0]; if (n.locked) return toast(T.locked); if (k==='y'&&pinned(n)) delete n.elev; if (k==='h') holdLevels(); if (k==='x'||k==='y'){ mover([n]).move(k==='x'?v-n.x:0,k==='y'?v-n.y:0); } else n[k]=v; }
   if (o==='ns') for (const n of ns){ if (k==='nofill') n.style.fill=v?'none':'#ffffff'; else if (n.type!=='text'||!['fill','stroke','width','dash'].includes(k)) { n.style[k]=v; if (['size','font','bold','italic'].includes(k)) grow(n); } }
   if (o==='np') for (const n of ns){ /* arrows keep roughly the same place on the side */
     const c=n.ports[k], m=Math.round(v); n.ports[k]=m;
