@@ -693,7 +693,8 @@ function grow(n){
 }
 /* Label outside a symbol: automatic placement uses the first side without an arrow */
 function outLabel(n){
-  const text = [n.label,pinned(n)&&!(['reservoir','well'].includes(n.type)&&n.h*(n.type==='well'?.4:.3)>=30)?`${r2(n.elev)} ${T.masl}`:''].filter(Boolean).join('\n'); if (!text) return null;
+  const low = n.type==='reservoir'&&n.h*.3<30 ? (doc.scale.on?levelOf(n):n.elev) : null; /* too small for a level inside */
+  const text = [n.label,typeof low==='number'?`${low.toFixed(2)} ${T.masl}`:'',pinned(n)&&!(['reservoir','well'].includes(n.type)&&n.h*(n.type==='well'?.4:.3)>=30)?`${r2(n.elev)} ${T.masl}`:''].filter(Boolean).join('\n'); if (!text) return null;
   const s=n.style, t=wrapText(text,Math.max(150,n.w),s), lh=s.size*1.25, H=t.lines.length*lh, u=used.get(n.id)||new Set();
   let side = n.labelSide; if (!side) side = ['bottom','top','right','left'].find(k=>!u.has(k))||'corner';
   const gp = n.status==='removed'?9:4, p = {bottom:[n.w/2,n.h+gp,'middle'],top:[n.w/2,-H-gp,'middle'],right:[n.w+7,n.h/2-H/2,'start'],left:[-7,n.h/2-H/2,'end'],corner:[n.w+5,n.h/2+6,'start']}[side];
@@ -1828,7 +1829,11 @@ function setProp(el){
 function setVal(o,k,v){
   const ns = [...selN].map(i=>nodeMap.get(i)), es = [...selE].map(i=>edgeMap.get(i));
   if (o==='options'){ doc.options[k]=v; autosave(); return renderAll(); }
-  if (o==='scale'||(o==='doc'&&k==='font')){ if (o==='scale'){ if (k!=='on') holdLevels(); doc.scale[k]=v; } else { doc.font=v; doc.nodes.forEach(grow); } return renderAll(); }
+  if (o==='scale'||(o==='doc'&&k==='font')){ if (o==='scale'){
+      if (k!=='on'||!v) holdLevels();   /* hiding the lines keeps the stated levels */
+      else for (const n of doc.nodes) if (n.type==='reservoir'&&typeof n.elev==='number'){ /* showing them sets the levels from the position */
+        if (typeof n.elevLR==='number') n.elevLR = r2(n.elevLR+levelOf(n)-n.elev); delete n.elev; }
+      doc.scale[k]=v; } else { doc.font=v; doc.nodes.forEach(grow); } return renderAll(); }
   if (o==='type'){ if (v) changeType(v); return; }
   if (o==='ui'){ return setLang(v); }
   if (o==='status'){ for (const q of [...ns,...es]){ if (q.locked) continue; q.status=v; q.style.stroke=STATUS[v]; if (q.style.text&&q.type!=='legend') q.style.text=STATUS[v]; } return renderAll(); }
