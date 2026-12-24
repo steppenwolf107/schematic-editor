@@ -102,6 +102,10 @@ On macOS and iPadOS, Cmd replaces Ctrl.
 - Dark mode flips the lightness of colours on screen only. Files and exports keep the chosen colours.
 - The file format is described in section 10 of [SPEC.md](SPEC.md). Examples for all diagram types are in [examples](examples), including a German function scheme.
 
+## Switching apps
+
+Tap the logo at the top left to switch between Feder, Table Editor, Schematic Editor, Image Editor and R IDE. Your work is stored before the switch. The apps find each other as neighbouring folders on the same address, so the menu does not appear in a single downloaded file. The block between "App switcher start" and "App switcher end" in `index.html` is the same in all five apps.
+
 ## Code
 
 There is no build step and no dependency. Everything is in `index.html`. The interface texts are in the `STRINGS` object at the top of the script.

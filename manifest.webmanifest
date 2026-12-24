@@ -1,9 +1,10 @@
 {
+  "id": "/schematic-editor/",
   "name": "Schematic Editor",
   "short_name": "Schematic",
   "description": "Grid-based editor for schematics and flow diagrams",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#eff1f3",
   "theme_color": "#0b7a5a",
