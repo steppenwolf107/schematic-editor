@@ -74,7 +74,7 @@ Each type has its own symbol set that can be opened and closed in the palette, a
   - The level of a reservoir is the upper edge of its supply reserve (BR). It is not typed but follows from the position on the scale, in steps of 1 m when snapping is on. A change of size or scale keeps it, and the level of the fire reserve moves along
   - The same applies to a spring, whose level is its water level
   - While the elevation lines are hidden, the stated levels stay as they are. Showing the lines sets them from the position. Small reservoirs show their level next to the symbol
-  - A symbol with an elevation keeps its height. A pressure zone gets its height from its upper and lower elevation
+  - A symbol with an elevation keeps its height. A pressure zone gets its height from its upper and lower elevation. Dragging an edge, a corner or the zone by hand changes these elevations in steps of 1 m, alignment tools do not. With hidden elevation lines a dragged edge changes its elevation in the ratio of the zone
   - Static pressure: 0.0981 bar per metre of height difference, for zones and for two selected symbols
   - Status for symbols and lines: existing, planned, to be removed, third party
   - The legend lists the fittings and states in use
@@ -112,7 +112,7 @@ Each type has its own symbol set that can be opened and closed in the palette, a
 On macOS and iPadOS, Cmd replaces Ctrl. Shortcuts are inactive during text editing. Every function is also reachable without a keyboard.
 
 ## 9. User interface, saving and export
-- Toolbar at the top, symbol palette on the left, canvas in the centre, properties on the right
+- Functions at the top in the tabs Start, Insert, Arrange, Water and View, which can be folded away, symbol palette on the left, canvas in the centre, properties on the right
 - Side panels can be collapsed
 - Light and dark mode, following the system setting with manual override
 - Touch targets of at least 44 x 44 px in the toolbar, the palette and the panels

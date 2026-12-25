@@ -7,7 +7,19 @@ Grid-based editor for schematics and flow diagrams. It is a single HTML file tha
 - **Locally:** download `index.html` and open it.
 - **As a web page:** publish the repository with GitHub Pages (Settings, Pages, branch `main`, folder `/`). The page then also works offline after the first visit and can be added to the Home Screen on an iPad.
 
-The interface is available in **German and English**. It follows the browser language and can be switched in the toolbar or on the right when nothing is selected.
+The interface is available in **German and English**. It follows the browser language and can be switched in the View tab or on the right when nothing is selected.
+
+## Functions
+
+The functions are grouped in tabs. A second click on the open tab hides them and leaves more room for the drawing. Undo, redo, the select and move tools and "Add to selection" are in every tab, as is the zoom on the right.
+
+| Tab | Functions |
+|---|---|
+| Start | Paste, copy, cut, duplicate, delete, text, bold, italic, text size, copy style, select all |
+| Insert | Open a symbol set, place text, a frame, an info box or a legend |
+| Arrange | Align, equal gaps, same size, rotate, group, lock, order, tidy up, arrange as tree |
+| Water | Elevation lines, fit scale, water level, status, pressure zone, reservoir, pumping station, legend |
+| View | Grid, snapping, fit, side panels, appearance, language |
 
 ## Drawing
 
@@ -42,7 +54,9 @@ The interface is available in **German and English**. It follows the browser lan
 ### Hydraulic function scheme
 
 - **Elevation scale:** switch on "Show elevations" on the right. Set the elevation of the zero line, the metres per 100 px and, if needed, the lowest and highest line. A symbol with a typed elevation stays at that height and only moves sideways. For pumping stations the elevation is the water level. A reservoir has no typed elevation: the level of its supply reserve (BR) follows from its position on the scale. Drag it or use the arrow keys, in steps of 1 m. The same applies to the water level of a spring.
-- **Pressure zone:** upper and lower elevation set the height of the zone. The fill is the colour of the band. With the water level that supplies the zone, it also shows the static pressure at the upper and lower edge.
+- **Pressure zone:** upper and lower elevation set the height of the zone. It also works the other way round: drag an edge, a corner or the whole zone and the elevations and static pressures follow in steps of 1 m (hold Alt for values in between). Small sideways movements do not change them, and the alignment tools and "Tidy up" leave them alone. While the elevation lines are hidden, dragging an edge changes its elevation in the ratio of the zone, and moving the zone changes nothing. The fill is the colour of the band. With the water level that supplies the zone, it also shows the static pressure at the upper and lower edge.
+- **Water level:** the function in the Water tab takes the level of the reservoir as the level that supplies the selected zone. With several reservoirs, select the zone and its reservoir together. The value is taken once and does not follow the reservoir afterwards.
+- **Fit scale:** sets the lowest and highest elevation line to match the diagram.
 - **Reservoir:** 1 to 4 chambers, supply reserve (BR) and fire reserve (LR) per chamber, level of the fire reserve.
 - **Pumping station:** water level and 1 to 3 pumps, each with its own connection at the top.
 - **Shaft:** a box around fittings. Its contents move with it.
