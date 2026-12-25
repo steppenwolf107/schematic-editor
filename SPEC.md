@@ -157,6 +157,7 @@ On macOS and iPadOS, Cmd replaces Ctrl. Shortcuts are inactive during text editi
 - Further types: `zone`, `shaft`, `info`, `fireflap`, `joint` and `legend`
 - `status` on nodes and edges: `existing`, `planned`, `removed` or `third`
 - `elevLow` and `head` belong to a `zone`, `chambers`, `br`, `lr` and `elevLR` to a `reservoir`, `pumps` to a `well`, `note` and `note2` to an `info`
+- `headFrom` on a `zone` is the id of the reservoir or spring whose level sets `head`
 - `scale.lo` and `scale.hi` limit the elevation lines and can be null
 - Inline marks in texts: `_{low}`, `^{high}`, `~~struck through~~`
 - `font`: `arial`, `verdana`, `georgia`, `times`, `courier` or `system`. In a `style`, an empty value means the font of the diagram. `bold` and `italic` are true or false
