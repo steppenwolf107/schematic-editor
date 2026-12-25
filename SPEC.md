@@ -112,7 +112,7 @@ Each type has its own symbol set that can be opened and closed in the palette, a
 On macOS and iPadOS, Cmd replaces Ctrl. Shortcuts are inactive during text editing. Every function is also reachable without a keyboard.
 
 ## 9. User interface, saving and export
-- Functions at the top in the tabs Start, Insert, Arrange, Water and View, which can be folded away, symbol palette on the left, canvas in the centre, properties on the right
+- Functions at the top in the tabs Start, Insert, Arrange and View, which can be folded away, symbol palette on the left, canvas in the centre, properties on the right
 - Side panels can be collapsed
 - Light and dark mode, following the system setting with manual override
 - Touch targets of at least 44 x 44 px in the toolbar, the palette and the panels

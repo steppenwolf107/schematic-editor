@@ -242,9 +242,9 @@ const STRINGS = { en: {
   chambers:'Chambers', br:'Supply reserve BR per chamber (m³)', lr:'Fire reserve LR per chamber (m³)', elevSpringHelp:'The elevation of the spring follows from the position of its water level on the elevation scale. Drag it or use the arrow keys, in steps of 1 m.', elevBRHelp:'The level of the supply reserve follows from the position on the elevation scale. Drag the reservoir or use the arrow keys, in steps of 1 m.', elevLR:'Level of fire reserve LR (m)', pumps:'Pumps',
   elevTop:'Upper elevation (m)', elevLow:'Lower elevation (m)', head:'Water level supplying it (m)', headHelp:'With a water level, the zone shows the static pressure at its upper and lower edge.',
   zoneHelp:'Drag the upper or lower edge, or the whole zone: elevations and static pressure follow in steps of 1 m. Hold Alt for values in between.', zoneHelpOff:'Drag the upper or lower edge: the stated elevation follows, in the ratio of the zone. Moving the zone changes the elevations only while the elevation lines are shown.',
-  tabs:{start:'Start',insert:'Insert',arrange:'Arrange',water:'Water',view:'View'}, tools:'Functions', r:{del:'Delete',brush:'Copy style',editText:'Text',selAll:'Select all',tidy:'Tidy up',sameSize:'Same size',treeDown:'Tree down',treeRight:'Tree right',front:'To front',back:'To back',forward:'Forward',backward:'Backward',scale:'Elevations',scaleFit:'Fit scale',takeHead:'Water level',grid:'Grid',snap:'Snap',fitSel:'Selection',palette:'Symbols',panel:'Properties',theme:'Appearance',fit:'Fit'},
+  tabs:{start:'Start',insert:'Insert',arrange:'Arrange',view:'View'}, tools:'Functions', r:{del:'Delete',brush:'Copy style',editText:'Text',selAll:'Select all',tidy:'Tidy up',sameSize:'Same size',treeDown:'Tree down',treeRight:'Tree right',front:'To front',back:'To back',forward:'Forward',backward:'Backward',scale:'Elevations',scaleFit:'Fit scale',grid:'Grid',snap:'Snap',fitSel:'Selection',palette:'Symbols',panel:'Properties',theme:'Appearance',fit:'Fit'},
   front:'Bring to front', back:'Send to back', selAll:'Select all', smaller:'Smaller text', larger:'Larger text', scaleFit:'Set the lowest and highest elevation line to match the diagram', scaleFitted:'Elevation lines from {a} to {b} m', takeHead:'Link the water level supplying the selected zone to the reservoir. Click again to remove the link',
-  headNone:'Select the pressure zone and its reservoir together', headSet:'Linked. Water level supplying the zone: {a} m', headFree:'Link removed, the level stays', headLinked:'Follows: {a}.', headLinkHelp:'Typing a value removes the link.', unlinkHead:'Remove link', openSet:'Open symbol set', foldTip:'Click again to hide or show the functions',
+  headNone:'Select the pressure zone and its reservoir together', headSet:'Linked. Water level supplying the zone: {a} m', headFree:'Link removed, the level stays', headFrom:'Water level follows', headOwn:'Own value', openSet:'Open symbol set', foldTip:'Click again to hide or show the functions',
   note:'Measure above', note2:'Measure below', rich:'Special text: A_{0+3} lowers, m^{3} raises, ~~600~~ strikes through.', scaleLo:'Lowest line (m)', scaleHi:'Highest line (m)'
 }, de: {
   untitled:'Unbenanntes Diagramm', newDoc:'Neu', open:'Öffnen', save:'Speichern', exportBtn:'Exportieren',
@@ -290,9 +290,9 @@ const STRINGS = { en: {
   chambers:'Kammern', br:'Brauchreserve BR pro Kammer (m³)', lr:'Löschreserve LR pro Kammer (m³)', elevSpringHelp:'Die Höhe der Quelle ergibt sich aus der Lage ihres Wasserspiegels auf der Höhenskala. Ziehen oder mit den Pfeiltasten verschieben, in Schritten von 1 m.', elevBRHelp:'Die Höhe der Brauchreserve ergibt sich aus der Lage auf der Höhenskala. Reservoir ziehen oder mit den Pfeiltasten verschieben, in Schritten von 1 m.', elevLR:'Höhe Löschreserve LR (m ü. M.)', pumps:'Pumpen',
   elevTop:'Obere Höhe (m ü. M.)', elevLow:'Untere Höhe (m ü. M.)', head:'Speisender Wasserspiegel (m ü. M.)', headHelp:'Mit einem Wasserspiegel zeigt die Zone den Ruhedruck am oberen und unteren Rand.',
   zoneHelp:'Oberen oder unteren Rand oder die ganze Zone ziehen: Höhen und Ruhedruck passen sich in Schritten von 1 m an. Mit gedrückter Alt-Taste sind Zwischenwerte möglich.', zoneHelpOff:'Oberen oder unteren Rand ziehen: Die angegebene Höhe passt sich im Verhältnis der Zone an. Das Verschieben der Zone ändert die Höhen nur, wenn die Höhenlinien angezeigt sind.',
-  tabs:{start:'Start',insert:'Einfügen',arrange:'Anordnen',water:'Wasser',view:'Ansicht'}, tools:'Funktionen', r:{del:'Löschen',brush:'Stil kopieren',editText:'Text',selAll:'Alles auswählen',tidy:'Aufräumen',sameSize:'Gleich gross',treeDown:'Baum abwärts',treeRight:'Baum rechts',front:'Ganz vorne',back:'Ganz hinten',forward:'Nach vorne',backward:'Nach hinten',scale:'Höhenlinien',scaleFit:'Skala anpassen',takeHead:'Wasserspiegel',grid:'Raster',snap:'Einrasten',fitSel:'Auswahl',palette:'Symbole',panel:'Eigenschaften',theme:'Darstellung',fit:'Einpassen'},
+  tabs:{start:'Start',insert:'Einfügen',arrange:'Anordnen',view:'Ansicht'}, tools:'Funktionen', r:{del:'Löschen',brush:'Stil kopieren',editText:'Text',selAll:'Alles auswählen',tidy:'Aufräumen',sameSize:'Gleich gross',treeDown:'Baum abwärts',treeRight:'Baum rechts',front:'Ganz vorne',back:'Ganz hinten',forward:'Nach vorne',backward:'Nach hinten',scale:'Höhenlinien',scaleFit:'Skala anpassen',grid:'Raster',snap:'Einrasten',fitSel:'Auswahl',palette:'Symbole',panel:'Eigenschaften',theme:'Darstellung',fit:'Einpassen'},
   front:'Ganz nach vorne', back:'Ganz nach hinten', selAll:'Alles auswählen', smaller:'Text kleiner', larger:'Text grösser', scaleFit:'Tiefste und höchste Höhenlinie an das Diagramm anpassen', scaleFitted:'Höhenlinien von {a} bis {b} m ü. M.', takeHead:'Speisenden Wasserspiegel der ausgewählten Zone mit dem Reservoir verknüpfen. Nochmals anklicken löst die Verknüpfung',
-  headNone:'Druckzone und zugehöriges Reservoir zusammen auswählen', headSet:'Verknüpft. Speisender Wasserspiegel: {a} m ü. M.', headFree:'Verknüpfung gelöst, der Wert bleibt stehen', headLinked:'Folgt: {a}.', headLinkHelp:'Ein eingetippter Wert löst die Verknüpfung.', unlinkHead:'Verknüpfung lösen', openSet:'Symbolgruppe öffnen', foldTip:'Nochmals anklicken blendet die Funktionen aus oder ein',
+  headNone:'Druckzone und zugehöriges Reservoir zusammen auswählen', headSet:'Verknüpft. Speisender Wasserspiegel: {a} m ü. M.', headFree:'Verknüpfung gelöst, der Wert bleibt stehen', headFrom:'Wasserspiegel folgt', headOwn:'Eigener Wert', openSet:'Symbolgruppe öffnen', foldTip:'Nochmals anklicken blendet die Funktionen aus oder ein',
   note:'Massnahme oben', note2:'Massnahme unten', rich:'Spezieller Text: A_{0+3} stellt tief, m^{3} stellt hoch, ~~600~~ streicht durch.', scaleLo:'Tiefste Linie (m ü. M.)', scaleHi:'Höchste Linie (m ü. M.)'
 }};
 let lang = (()=>{ try { const l=localStorage.getItem('schematic-lang'); if (STRINGS[l]) return l; } catch {} return /^de/i.test(navigator.language||'')?'de':'en'; })();
@@ -376,10 +376,11 @@ function zoneLevels(n,o,whole){
 }
 const holdLevels = () => { if (doc.scale.on) for (const n of doc.nodes) if (LEVEL.has(n.type)) n.elev = levelOf(n); };
 /* A zone with headFrom takes its supplying water level from that reservoir or spring. Returns the zones that changed. If the source is gone, the last level stays. */
+const levelNow = r => isNum(r.elev)?r.elev:doc.scale.on?metres(levelOf(r)):null;
 function syncHeads(){
   const out=[];
   for (const n of doc.nodes) if (n.headFrom){ const r=nodeMap.get(n.headFrom); if (n.type!=='zone'||!r||!LEVEL.has(r.type)){ delete n.headFrom; continue; }
-    const v=isNum(r.elev)?r.elev:doc.scale.on?metres(levelOf(r)):null; if (v!==null&&v!==n.head){ n.head=v; out.push(n); } }
+    const v=levelNow(r); if (v!==null&&v!==n.head){ n.head=v; out.push(n); } }
   return out;
 }
 function pinAll(){
@@ -1720,7 +1721,7 @@ const btn = (id,label,extra='') => `<button class="btn" data-a="${id}" title="${
 const kb = s => ' ('+(mac?s.replace('Ctrl+','⌘').replace('Shift+','⇧'):s)+')';
 const LOGO = '<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0b7a5a"/><rect x="94" y="112" width="164" height="124" rx="18" fill="#93dfc0" stroke="#fff" stroke-width="26"/><rect x="254" y="312" width="164" height="96" rx="18" fill="none" stroke="#fff" stroke-width="26"/><path d="M270 174H336V270" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/><path d="M294 236L336 280L378 236" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* ---------- Function tabs: ribbon() draws the open tab, ribState() updates what is on and what is available ---------- */
-const TABS = ['start','insert','arrange','water','view'];
+const TABS = ['start','insert','arrange','view'];
 let tab = TABS.includes(store.get('tab'))?store.get('tab'):'start', fold = store.get('fold')==='1';
 function ribbon(){
   const G=(...a)=>`<div class="tg">${a.join('')}</div>`, big=(id,l,tip,pic,data='')=>`<button class="rb" data-a="${id}"${data} title="${esc(tip)}">${pic}<span>${esc(l)}</span></button>`, Q=(id,tip)=>big(id,T.r[id]||T[id],tip||T[id],I(ICON[id]));
@@ -1729,8 +1730,7 @@ function ribbon(){
     start:()=>G(btn('paste',T.paste),btn('copy',T.copy+kb('Ctrl+C')),btn('cut',T.cut+kb('Ctrl+X')),btn('duplicate',T.duplicate+kb('Ctrl+D')),btn('del',T.del))+G(btn('editText',T.editText+' (Enter)'),ch('bold',T.bold,'<b>B</b>'),ch('italic',T.italic,'<i>I</i>'),ch('smaller',T.smaller,'A\u2212'),ch('larger',T.larger,'A+'))+G(Q('brush',T.brushTip),Q('selAll',T.selAll+kb('Ctrl+A'))),
     insert:()=>G(...Object.entries({basic:'rect',water:'reservoir',process:'lane',data:'class',system:'cylinder',org:'org'}).map(([k,t])=>big('set',T.sets[k].replace('\u00ad',''),T.openSet+': '+T.sets[k].replace('\u00ad',''),t==='org'?I(ICON.treeDown):shapePic(t),` data-v="${k}"`)))+G(...['text','frame','info','legend'].map(put)),
     arrange:()=>G(...['alignL','alignC','alignR','alignT','alignM','alignB'].map(k=>btn(k,T[k])))+G(btn('distH',T.distH),btn('distV',T.distV),btn('sameSize',T.sameSize),btn('rotate',T.rotate))+G(btn('group',T.group+kb('Ctrl+G')),btn('ungroup',T.ungroup+kb('Shift+Ctrl+G')),btn('lockT',T.lock))+G(btn('front',T.front),btn('forward',T.forward),btn('backward',T.backward),btn('back',T.back))+G(Q('tidy',T.tidyTip),Q('treeDown',T.tree+': '+T.treeDown),Q('treeRight',T.tree+': '+T.treeRight)),
-    water:()=>G(Q('scale',T.scaleOn),Q('scaleFit'),Q('takeHead'))+G(...STAT().map(([k,n])=>`<button class="rb" data-q="status.status" data-v="${k}" title="${T.status}: ${n}">${statPic(k)}<span>${n}</span></button>`))+G(...['zone','reservoir','well','legend'].map(put)),
-    view:()=>G(Q('grid',T.gridTip),Q('snap',T.snapTip))+G(Q('fit'),Q('fitSel'))+G(Q('palette'),Q('panel'))+G(Q('theme'),big('lang',lang==='de'?'English':'Deutsch',T.language,I(ICON.lang)))
+    view:()=>G(Q('grid',T.gridTip),Q('snap',T.snapTip))+G(Q('scale',T.scaleOn),Q('scaleFit'))+G(Q('fit'),Q('fitSel'))+G(Q('palette'),Q('panel'))+G(Q('theme'),big('lang',lang==='de'?'English':'Deutsch',T.language,I(ICON.lang)))
   };
   $('fmt').innerHTML = G(btn('undo',T.undo+kb('Ctrl+Z')),btn('redo',T.redo+kb('Shift+Ctrl+Z')))+G(btn('select',T.select+' (V)'),btn('hand',T.hand+' (H)'),btn('multi',T.multi))+R[tab]();
   $('app').classList.toggle('fold',fold); document.querySelectorAll('.rt').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab&&!fold)); ribEdges();
@@ -1744,10 +1744,9 @@ function ribState(){
   const ns=[...selN].map(i=>nodeMap.get(i)).filter(Boolean), es=[...selE].map(i=>edgeMap.get(i)).filter(Boolean), all=[...ns,...es], c=all.length, u=units(selN).length, one=c===1;
   const can={undo:hi>0,redo:hi<hist.length-1,paste:!!clip,copy:c,cut:c,duplicate:c,del:c,editText:one,bold:c,italic:c,smaller:c,larger:c,brush:one||brush,selAll:doc.nodes.length+doc.edges.length,
     alignL:u>1,alignC:u>1,alignR:u>1,alignT:u>1,alignM:u>1,alignB:u>1,distH:u>2,distV:u>2,sameSize:u>1,rotate:ns.some(n=>ROT.has(n.type)),group:ns.length>1&&!(ns[0].group&&ns.every(n=>n.group===ns[0].group)),ungroup:ns.some(n=>n.group),lockT:ns.length,front:ns.length,forward:ns.length,backward:ns.length,back:ns.length,
-    tidy:doc.nodes.length,treeDown:doc.edges.length,treeRight:doc.edges.length,scaleFit:doc.scale.on&&doc.nodes.length,takeHead:ns.some(n=>n.type==='zone'),fit:doc.nodes.length+doc.edges.length,fitSel:c};
-  const on={select:tool==='select',hand:tool==='hand',multi,grid:doc.grid.visible,snap:doc.grid.snap,palette:!$('palette').hidden,panel:!$('panel').hidden,scale:doc.scale.on,brush:!!brush,takeHead:ns.some(n=>n.type==='zone')&&ns.every(n=>n.type!=='zone'||n.headFrom),bold:c>0&&all.every(q=>q.style.bold),italic:c>0&&all.every(q=>q.style.italic),lockT:ns.some(n=>n.locked)};
+    tidy:doc.nodes.length,treeDown:doc.edges.length,treeRight:doc.edges.length,scaleFit:doc.scale.on&&doc.nodes.length,fit:doc.nodes.length+doc.edges.length,fitSel:c};
+  const on={select:tool==='select',hand:tool==='hand',multi,grid:doc.grid.visible,snap:doc.grid.snap,palette:!$('palette').hidden,panel:!$('panel').hidden,scale:doc.scale.on,brush:!!brush,bold:c>0&&all.every(q=>q.style.bold),italic:c>0&&all.every(q=>q.style.italic),lockT:ns.some(n=>n.locked)};
   for (const b of $('rib').querySelectorAll('[data-a]')){ const k=b.dataset.a; if (k in can) b.disabled=!can[k]; if (k in on) b.setAttribute('aria-pressed',!!on[k]); if (k==='put') b.setAttribute('aria-pressed',armed===b.dataset.v); if (k==='lockT'){ const l=on.lockT?T.unlock:T.lock; b.title=l; b.setAttribute('aria-label',l); } }
-  for (const b of $('rib').querySelectorAll('[data-q]')){ b.disabled=!c; b.setAttribute('aria-pressed',c>0&&all.every(q=>q.status===b.dataset.v)); }
 }
 /* Lowest and highest elevation line with some space around the symbols */
 function scaleFit(){
@@ -1759,7 +1758,7 @@ function takeHead(){
   const ns=[...selN].map(i=>nodeMap.get(i)), zones=ns.filter(n=>n.type==='zone'), pick=ns.filter(n=>LEVEL.has(n.type)), all=doc.nodes.filter(n=>n.type==='reservoir');
   if (zones.some(n=>n.locked)) return toast(T.locked);
   if (zones.length&&zones.every(n=>n.headFrom&&(!pick.length||(pick.length===1&&n.headFrom===pick[0].id)))) return unlinkHead();
-  const src=pick.length?pick:all, r=src[0], v=src.length===1?(isNum(r.elev)?r.elev:doc.scale.on?metres(levelOf(r)):null):null; if (!zones.length||v===null) return toast(T.headNone);
+  const src=pick.length?pick:all, r=src[0], v=src.length===1?levelNow(r):null; if (!zones.length||v===null) return toast(T.headNone);
   for (const n of zones){ n.head=v; n.headFrom=r.id; } renderAll(); commit(); toast(T.headSet.replace('{a}',v));
 }
 function unlinkHead(){ const z=[...selN].map(i=>nodeMap.get(i)).filter(n=>n.type==='zone'); if (z.some(n=>n.locked)) return toast(T.locked); z.forEach(n=>delete n.headFrom); renderAll(); commit(); toast(T.headFree); }
@@ -1803,7 +1802,7 @@ const act = {
   swap(){ for (const i of selE){const e=edgeMap.get(i);[e.from,e.to]=[e.to,e.from];e.waypoints.reverse();if(e.waypoints.length%2)e.firstDir=e.firstDir==='v'?'h':'v';if('labelPos' in e)e.labelPos=1-e.labelPos} renderAll(); commit(); },
   lang(){ setLang(lang==='de'?'en':'de'); }, rotate, brush:startBrush, cut(){ if (copySel()) removeSel(); }, selAll(){ setSel(doc.nodes.map(n=>n.id),doc.edges.map(e=>e.id)); renderOver(); refreshUI(); }, lockT(){ lock(![...selN].some(i=>nodeMap.get(i).locked)); },
   front(){toEnd(true)}, back(){toEnd(false)}, bold(){flipText('bold')}, italic(){flipText('italic')}, smaller(){textStyle(s=>{s.size=clamp(s.size-1,6,96)})}, larger(){textStyle(s=>{s.size=clamp(s.size+1,6,96)})},
-  scale(){ setVal('scale','on',!doc.scale.on); commit(); }, scaleFit, takeHead, unlinkHead, put(b){ const t=b.dataset.v, on=armed!==t; arm(on?t:null); if (on) toast(T.tapPlace); },
+  scale(){ setVal('scale','on',!doc.scale.on); commit(); }, scaleFit, takeHead, put(b){ const t=b.dataset.v, on=armed!==t; arm(on?t:null); if (on) toast(T.tapPlace); },
   set(b){ if ($('palette').hidden) show('palette',true); openSets.clear(); openSet(b.dataset.v,true); }, addLane, treeDown(){treeLayout(false)}, treeRight(){treeLayout(true)}
 };
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if (b&&!b.disabled){ if (b.dataset.a!=='multi') finishEdit(); act[b.dataset.a](b); } });
@@ -1902,8 +1901,9 @@ function refreshUI(){
     } else pop = null;
     if (c===1) L.push(btn('editText',T.editText+' (Enter)'));
     if (ns.some(n=>ROT.has(n.type))) L.push(btn('rotate',T.rotate));
+    if (ns.some(n=>n.type==='zone')&&doc.nodes.some(n=>LEVEL.has(n.type))) L.push(btn('takeHead',T.takeHead));
     if (c===1) L.push(btn('brush',T.brushTip));
-    L.push(btn('fitSel',T.fitSel),btn('duplicate',T.duplicate+kb('Ctrl+D')),btn('del',T.del)); bar.innerHTML = L.join('')+tail; bar.querySelector('[data-a=brush]')?.setAttribute('aria-pressed',!!brush);
+    L.push(btn('fitSel',T.fitSel),btn('duplicate',T.duplicate+kb('Ctrl+D')),btn('del',T.del)); bar.innerHTML = L.join('')+tail; bar.querySelector('[data-a=brush]')?.setAttribute('aria-pressed',!!brush); bar.querySelector('[data-a=takeHead]')?.setAttribute('aria-pressed',ns.every(n=>n.type!=='zone'||!!n.headFrom));
   }
   const P = $('panel'), had = P.contains(document.activeElement) ? document.activeElement.dataset.p : null;
   let h = '';
@@ -1919,7 +1919,7 @@ function refreshUI(){
       if (ns.length===1) h += `<div class="two">${F.num('n.x','X',r2(n.x),-1e6,1e6,G())}${F.num('n.y','Y',r2(n.y),-1e6,1e6,G())}${F.num('n.w','WBL'[lang==='de'?1:0],r2(n.w),20,20000,2*G())}${F.num('n.h','H',r2(n.h),20,20000,2*G())}</div>`;
       const X = (k,l,a,b,st='any') => F.num('x.'+k,l,n[k]??'',a,b,st);
       if (ns.length===1){
-        if (n.type==='zone') h += `<label class="f"><span>${T.elevTop}</span><input type="number" data-p="n.elev" step="any" min="-1000" max="9000" value="${n.elev??''}" placeholder="${doc.scale.on?r2(yToElev(n.y)):''}"></label>`+X('elevLow',T.elevLow,-1000,9000)+X('head',T.head,-1000,9000)+(n.headFrom&&nodeMap.has(n.headFrom)?`<p class="help"><b>${esc(T.headLinked.replace('{a}',()=>(nodeMap.get(n.headFrom).label||T.shapes[nodeMap.get(n.headFrom).type]).split('\n')[0]))}</b> ${T.headLinkHelp}</p><div class="acts">${A('unlinkHead',T.unlinkHead)}</div>`:'')+`<p class="help">${T.headHelp}</p><p class="help">${doc.scale.on?T.zoneHelp:T.zoneHelpOff}</p>`;
+        if (n.type==='zone') h += `<label class="f"><span>${T.elevTop}</span><input type="number" data-p="n.elev" step="any" min="-1000" max="9000" value="${n.elev??''}" placeholder="${doc.scale.on?r2(yToElev(n.y)):''}"></label>`+X('elevLow',T.elevLow,-1000,9000)+X('head',T.head,-1000,9000)+(doc.nodes.some(q=>LEVEL.has(q.type))?F.sel('hf.headFrom',T.headFrom,[['',T.headOwn],...doc.nodes.filter(q=>LEVEL.has(q.type)).map(q=>[q.id,esc((q.label||T.shapes[q.type]).split('\n')[0].slice(0,30))+(levelNow(q)===null?'':` (${levelNow(q)} m)`)])],n.headFrom||''):'')+`<p class="help">${T.headHelp}</p><p class="help">${doc.scale.on?T.zoneHelp:T.zoneHelpOff}</p>`;
         if (n.type==='reservoir') h += (doc.scale.on?`<p class="help">${T.elevBRHelp}</p>`:'')+X('elevLR',T.elevLR,-1000,9000)+X('chambers',T.chambers,1,4,1)+X('br',T.br,0,1e7)+X('lr',T.lr,0,1e7);
         if (n.type==='spring'&&doc.scale.on) h += `<p class="help">${T.elevSpringHelp}</p>`;
         if (n.type==='well') h += X('pumps',T.pumps,1,3,1);
@@ -1965,6 +1965,7 @@ function setVal(o,k,v){
       doc.scale[k]=v; } else { doc.font=v; doc.nodes.forEach(grow); } return renderAll(); }
   if (o==='type'){ if (v) changeType(v); return; }
   if (o==='ui'){ return setLang(v); }
+  if (o==='hf'){ const n=ns[0]; if (n.locked){ toast(T.locked); return refreshUI(); } if (v) n.headFrom=v; else delete n.headFrom; return renderAll(); }
   if (o==='status'){ for (const q of [...ns,...es]){ if (q.locked) continue; q.status=v; q.style.stroke=STATUS[v]; if (q.style.text&&q.type!=='legend') q.style.text=STATUS[v]; } return renderAll(); }
   if (o==='n2') { for (const n of ns) if (v) n.labelSide=v; else delete n.labelSide; ns.forEach(drawNode); return; }
   if (o==='doc'){ doc.title=v; document.title=(v||T.untitled)+' – Schematic Editor'; return; }
