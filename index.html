@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 :root{
-  /* Shared look of Feder, R IDE and Schematic Editor: same greys, font and corners, only the accent differs */
+  /* Bar, tabs, tool row, greys and font are the same in Feder, Table Editor, Schematic Editor, Slide Editor, Image Editor and R IDE. Only the accent differs. */
   --paper:#f6f7f9; --chrome:#ffffff; --line:#d8dce1; --ink:#1b2127; --muted:#5b6570;
   --hover:#eff1f3; --accent:#0b7a5a; --accent-soft:#dcefe7; --on-accent:#ffffff; --guide:#d9480f;
   --dot:#a9b1b9; --major:#e3e6ea; --field:#ffffff; --shadow:0 2px 10px rgba(23,36,43,.14);
@@ -56,10 +56,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 /* Function tabs, built like those of Table Editor and Feder */
 #rts{display:flex;align-self:flex-end;gap:2px;min-width:0;flex:0 1 auto;overflow-x:auto;scrollbar-width:none;margin-bottom:-5px;padding:0 1px}#rts::-webkit-scrollbar{display:none}
-.rt{border:1px solid transparent;border-bottom:0;background:none;height:44px;padding:0 15px;border-radius:9px 9px 0 0;color:var(--muted);font-weight:500;cursor:pointer;white-space:nowrap;flex:none}
+.rt{border:1px solid transparent;border-bottom:0;background:none;height:41px;padding:0 15px;border-radius:9px 9px 0 0;color:var(--muted);font-weight:500;cursor:pointer;white-space:nowrap;flex:none}
 .rt[aria-selected=true]{background:var(--chrome);color:var(--ink);border-color:var(--line);font-weight:600}.rt:focus-visible{outline-offset:-3px}
 @media (hover:hover){.rt:hover{color:var(--ink)}}
-#bar .fa,#bar .main{height:44px;padding:0 13px;margin-left:5px}#bar .fa{border:1px solid var(--line);background:var(--chrome)}
+#bar .fa,#bar .main{height:40px;padding:0 13px;margin-left:5px}#bar .fa{border:1px solid var(--line);background:var(--chrome)}
 #rib{display:flex;border-bottom:1px solid var(--line);background:var(--chrome);min-width:0}#app.fold #rib{display:none}
 #fmt{display:flex;align-items:center;flex:1;min-width:0;min-height:56px;padding:3px 8px;overflow-x:auto;scrollbar-width:none}#fmt::-webkit-scrollbar{display:none}
 #fmt.mr{-webkit-mask-image:linear-gradient(to left,transparent,#000 34px);mask-image:linear-gradient(to left,transparent,#000 34px)}#fmt.ml{-webkit-mask-image:linear-gradient(to right,transparent,#000 34px);mask-image:linear-gradient(to right,transparent,#000 34px)}
