@@ -9,13 +9,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Schematic">
-<meta name="theme-color" content="#f6f7f9">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 :root{
-  /* Bar, tabs, tool row, greys and font are the same in Feder, Table Editor, Schematic Editor, Slide Editor, Image Editor and R IDE. Only the accent differs. */
+  /* Shared look of Feder, R IDE and Schematic Editor: same greys, font and corners, only the accent differs */
   --paper:#f6f7f9; --chrome:#ffffff; --line:#d8dce1; --ink:#1b2127; --muted:#5b6570;
   --hover:#eff1f3; --accent:#0b7a5a; --accent-soft:#dcefe7; --on-accent:#ffffff; --guide:#d9480f;
   --dot:#a9b1b9; --major:#e3e6ea; --field:#ffffff; --shadow:0 2px 10px rgba(23,36,43,.14);
@@ -35,11 +35,11 @@ body{margin:0;height:100%;overflow:hidden;background:var(--chrome);color:var(--i
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 button,input,select,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
-#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:auto minmax(0,1fr) auto;
+#app{height:100%;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:auto minmax(0,1fr) auto;
   padding:calc(53px + env(safe-area-inset-top)) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
-#rib{grid-column:1/-1;grid-row:1}#palette{grid-column:1;grid-row:2}#stage{grid-column:2;grid-row:2}#panel{grid-column:3;grid-row:2}
+#palette{grid-column:1;grid-row:1}#stage{grid-column:2;grid-row:1}#panel{grid-column:3;grid-row:1}
 /* iPadOS 26 and later blur the top of an installed web app unless an opaque, fixed, full-width bar sits there. Keep it fixed and without transparency. */
-#bar{position:fixed;top:0;left:0;right:0;z-index:4;background-color:var(--paper);height:calc(53px + env(safe-area-inset-top));display:flex;align-items:center;gap:2px;
+#bar{position:fixed;top:0;left:0;right:0;z-index:4;background-color:var(--chrome);height:calc(53px + env(safe-area-inset-top));display:flex;align-items:center;gap:2px;
   padding:calc(4px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) 4px calc(8px + env(safe-area-inset-left));border-bottom:1px solid var(--line);
   overflow-x:auto;scrollbar-width:none}
 #bar::-webkit-scrollbar{display:none}
@@ -54,22 +54,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.main{background:var(--accent);color:var(--on-accent);font-weight:600}
 @media (hover:hover){.btn:hover:not(:disabled):not(.main):not([aria-pressed=true]){background:var(--hover)}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-/* Function tabs, built like those of Table Editor and Feder */
-#rts{display:flex;align-self:flex-end;gap:2px;min-width:0;flex:0 1 auto;overflow-x:auto;scrollbar-width:none;margin-bottom:-5px;padding:0 1px}#rts::-webkit-scrollbar{display:none}
-.rt{border:1px solid transparent;border-bottom:0;background:none;height:41px;padding:0 15px;border-radius:9px 9px 0 0;color:var(--muted);font-weight:500;cursor:pointer;white-space:nowrap;flex:none}
-.rt[aria-selected=true]{background:var(--chrome);color:var(--ink);border-color:var(--line);font-weight:600}.rt:focus-visible{outline-offset:-3px}
-@media (hover:hover){.rt:hover{color:var(--ink)}}
-#bar .fa,#bar .main{height:40px;padding:0 13px;margin-left:5px}#bar .fa{border:1px solid var(--line);background:var(--chrome)}
-#rib{display:flex;border-bottom:1px solid var(--line);background:var(--chrome);min-width:0}#app.fold #rib{display:none}
-#fmt{display:flex;align-items:center;flex:1;min-width:0;min-height:56px;padding:3px 8px;overflow-x:auto;scrollbar-width:none}#fmt::-webkit-scrollbar{display:none}
-#fmt.mr{-webkit-mask-image:linear-gradient(to left,transparent,#000 34px);mask-image:linear-gradient(to left,transparent,#000 34px)}#fmt.ml{-webkit-mask-image:linear-gradient(to right,transparent,#000 34px);mask-image:linear-gradient(to right,transparent,#000 34px)}
-#fmt.ml.mr{-webkit-mask-image:linear-gradient(to right,transparent,#000 34px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,transparent,#000 34px,#000 calc(100% - 34px),transparent)}
-#zoom{display:flex;align-items:center;flex:none;padding:3px 8px;border-left:1px solid var(--line)}
-.tg{display:flex;align-items:center;gap:1px;padding:0 7px;border-right:1px solid var(--line);flex:none}.tg:first-child{padding-left:0}.tg:last-child{border:0}
-.rb{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:56px;height:49px;padding:2px 7px;border:0;background:none;border-radius:8px;cursor:pointer;flex:none}
-.rb svg{width:21px;height:21px}.rb svg.sh{width:34px}.rb span{font-size:.79rem;line-height:1;white-space:nowrap}.rb:disabled{opacity:.35;cursor:default}.rb[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}.rb:focus-visible{outline-offset:-2px}
-@media (hover:hover){.rb:hover:not(:disabled):not([aria-pressed=true]){background:var(--hover)}}
-.btn .ch{font-family:Georgia,"Times New Roman",serif;font-size:1.2rem;line-height:1}
 #zoomv{min-width:58px;font-variant-numeric:tabular-nums}
 #palette{width:8.2rem;border-right:1px solid var(--line);overflow-y:auto;padding:6px}
 .tile{width:100%;min-height:58px;border:0;border-radius:8px;background:none;display:flex;flex-direction:column;
@@ -140,12 +124,14 @@ dialog.wide{width:min(56rem,calc(100vw - 32px));max-height:calc(100vh - 32px);ov
 dialog .end{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 #ghost{position:fixed;pointer-events:none;z-index:9;width:60px;margin:-20px 0 0 -30px;opacity:.75}
 @media (max-width:900px){
-  #panel{position:absolute;right:0;bottom:0;top:calc(110px + env(safe-area-inset-top));z-index:3;box-shadow:var(--shadow);max-width:88vw}
-  #app.fold #panel{top:calc(53px + env(safe-area-inset-top))}
-  #zoom [data-a=zoomIn],#zoom [data-a=zoomOut]{display:none}#zoom{padding:3px 2px}
+  #panel{position:absolute;right:0;bottom:0;top:calc(53px + env(safe-area-inset-top));z-index:3;box-shadow:var(--shadow);max-width:88vw}
+  #bar{gap:0;padding-left:4px;padding-right:4px}.sep{margin:0 2px}
+  .wideonly{display:none!important}
+  #bar [data-a=zoomIn],#bar [data-a=zoomOut]{display:none}
 }
-@media (max-width:1100px){.brand b{display:none}#bar .lbl{display:none}#bar .fa,#bar .main{padding:0}}
-@media (max-width:600px){#zoom{display:none}.rt{padding:0 9px}#bar{gap:0;padding-left:4px;padding-right:4px}#bar .fa,#bar .main{margin-left:1px;border-color:transparent;min-width:40px}#bar .fa{background:none}}
+@media (max-width:1640px){.lbl2{display:none}}
+@media (max-width:1420px){.brand b{display:none}}
+@media (max-width:1360px){.lbl{display:none}}
 #print{display:none}
 @media print{
   html,body{height:auto;overflow:visible;background:#fff}
@@ -157,8 +143,7 @@ dialog .end{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 </head>
 <body>
 <div id="app">
-  <div id="bar"></div>
-  <div id="rib"><div id="fmt" role="toolbar"></div><div id="zoom"></div></div>
+  <div id="bar" role="toolbar"></div>
   <div id="palette"></div>
   <div id="stage">
     <svg id="svg" tabindex="0" xmlns="http://www.w3.org/2000/svg">
@@ -241,10 +226,6 @@ const STRINGS = { en: {
   joinHelp:'Drop an arrow end on a line to join the two.', lineStyle:'Line', lineWidth:'Thickness', lineColor:'Colour', custom:'Other colour',
   chambers:'Chambers', br:'Supply reserve BR per chamber (m³)', lr:'Fire reserve LR per chamber (m³)', elevSpringHelp:'The elevation of the spring follows from the position of its water level on the elevation scale. Drag it or use the arrow keys, in steps of 1 m.', elevBRHelp:'The level of the supply reserve follows from the position on the elevation scale. Drag the reservoir or use the arrow keys, in steps of 1 m.', elevLR:'Level of fire reserve LR (m)', pumps:'Pumps',
   elevTop:'Upper elevation (m)', elevLow:'Lower elevation (m)', head:'Water level supplying it (m)', headHelp:'With a water level, the zone shows the static pressure at its upper and lower edge.',
-  zoneHelp:'Drag the upper or lower edge, or the whole zone: elevations and static pressure follow in steps of 1 m. Hold Alt for values in between.', zoneHelpOff:'Drag the upper or lower edge: the stated elevation follows, in the ratio of the zone. Moving the zone changes the elevations only while the elevation lines are shown.',
-  tabs:{start:'Start',insert:'Insert',arrange:'Arrange',view:'View'}, tools:'Functions', r:{del:'Delete',brush:'Copy style',editText:'Text',selAll:'Select all',tidy:'Tidy up',sameSize:'Same size',treeDown:'Tree down',treeRight:'Tree right',front:'To front',back:'To back',forward:'Forward',backward:'Backward',scale:'Elevations',scaleFit:'Fit scale',grid:'Grid',snap:'Snap',fitSel:'Selection',palette:'Symbols',panel:'Properties',theme:'Appearance',fit:'Fit'},
-  front:'Bring to front', back:'Send to back', selAll:'Select all', smaller:'Smaller text', larger:'Larger text', scaleFit:'Set the lowest and highest elevation line to match the diagram', scaleFitted:'Elevation lines from {a} to {b} m', takeHead:'Link the water level supplying the selected zone to the reservoir. Click again to remove the link',
-  headNone:'Select the pressure zone and its reservoir together', headSet:'Linked. Water level supplying the zone: {a} m', headFree:'Link removed, the level stays', headFrom:'Water level follows', headOwn:'Own value', openSet:'Open symbol set', foldTip:'Click again to hide or show the functions',
   note:'Measure above', note2:'Measure below', rich:'Special text: A_{0+3} lowers, m^{3} raises, ~~600~~ strikes through.', scaleLo:'Lowest line (m)', scaleHi:'Highest line (m)'
 }, de: {
   untitled:'Unbenanntes Diagramm', newDoc:'Neu', open:'Öffnen', save:'Speichern', exportBtn:'Exportieren',
@@ -289,10 +270,6 @@ const STRINGS = { en: {
   joinHelp:'Ein Pfeilende auf eine Leitung ziehen, um beide zu verbinden.', lineStyle:'Linie', lineWidth:'Stärke', lineColor:'Farbe', custom:'Andere Farbe',
   chambers:'Kammern', br:'Brauchreserve BR pro Kammer (m³)', lr:'Löschreserve LR pro Kammer (m³)', elevSpringHelp:'Die Höhe der Quelle ergibt sich aus der Lage ihres Wasserspiegels auf der Höhenskala. Ziehen oder mit den Pfeiltasten verschieben, in Schritten von 1 m.', elevBRHelp:'Die Höhe der Brauchreserve ergibt sich aus der Lage auf der Höhenskala. Reservoir ziehen oder mit den Pfeiltasten verschieben, in Schritten von 1 m.', elevLR:'Höhe Löschreserve LR (m ü. M.)', pumps:'Pumpen',
   elevTop:'Obere Höhe (m ü. M.)', elevLow:'Untere Höhe (m ü. M.)', head:'Speisender Wasserspiegel (m ü. M.)', headHelp:'Mit einem Wasserspiegel zeigt die Zone den Ruhedruck am oberen und unteren Rand.',
-  zoneHelp:'Oberen oder unteren Rand oder die ganze Zone ziehen: Höhen und Ruhedruck passen sich in Schritten von 1 m an. Mit gedrückter Alt-Taste sind Zwischenwerte möglich.', zoneHelpOff:'Oberen oder unteren Rand ziehen: Die angegebene Höhe passt sich im Verhältnis der Zone an. Das Verschieben der Zone ändert die Höhen nur, wenn die Höhenlinien angezeigt sind.',
-  tabs:{start:'Start',insert:'Einfügen',arrange:'Anordnen',view:'Ansicht'}, tools:'Funktionen', r:{del:'Löschen',brush:'Stil kopieren',editText:'Text',selAll:'Alles auswählen',tidy:'Aufräumen',sameSize:'Gleich gross',treeDown:'Baum abwärts',treeRight:'Baum rechts',front:'Ganz vorne',back:'Ganz hinten',forward:'Nach vorne',backward:'Nach hinten',scale:'Höhenlinien',scaleFit:'Skala anpassen',grid:'Raster',snap:'Einrasten',fitSel:'Auswahl',palette:'Symbole',panel:'Eigenschaften',theme:'Darstellung',fit:'Einpassen'},
-  front:'Ganz nach vorne', back:'Ganz nach hinten', selAll:'Alles auswählen', smaller:'Text kleiner', larger:'Text grösser', scaleFit:'Tiefste und höchste Höhenlinie an das Diagramm anpassen', scaleFitted:'Höhenlinien von {a} bis {b} m ü. M.', takeHead:'Speisenden Wasserspiegel der ausgewählten Zone mit dem Reservoir verknüpfen. Nochmals anklicken löst die Verknüpfung',
-  headNone:'Druckzone und zugehöriges Reservoir zusammen auswählen', headSet:'Verknüpft. Speisender Wasserspiegel: {a} m ü. M.', headFree:'Verknüpfung gelöst, der Wert bleibt stehen', headFrom:'Wasserspiegel folgt', headOwn:'Eigener Wert', openSet:'Symbolgruppe öffnen', foldTip:'Nochmals anklicken blendet die Funktionen aus oder ein',
   note:'Massnahme oben', note2:'Massnahme unten', rich:'Spezieller Text: A_{0+3} stellt tief, m^{3} stellt hoch, ~~600~~ streicht durch.', scaleLo:'Tiefste Linie (m ü. M.)', scaleHi:'Höchste Linie (m ü. M.)'
 }};
 let lang = (()=>{ try { const l=localStorage.getItem('schematic-lang'); if (STRINGS[l]) return l; } catch {} return /^de/i.test(navigator.language||'')?'de':'en'; })();
@@ -345,7 +322,7 @@ const nodeEl = new Map(), edgeEl = new Map();
 const selN = new Set(), selE = new Set();
 const view = {x:0,y:0,z:1};
 let tool = 'select', multi = false, armed = null, hoverId = null, spaceDown = false;
-let tag = null, guides = [], gaps = [], marquee = null, target = null, connecting = false;
+let guides = [], gaps = [], marquee = null, target = null, connecting = false;
 let brush = null, used = new Map(), clip = null, pasteN = 0, dark = false, touchMode = matchMedia('(pointer:coarse)').matches;
 
 const G = () => doc.grid.size;
@@ -365,24 +342,7 @@ const LEVEL = new Set(['reservoir','spring']);
 const pinned = n => doc.scale.on && typeof n.elev==='number' && !LEVEL.has(n.type);
 /* Reservoirs and springs have no typed elevation: their level follows from their position. holdLevels keeps the levels through the next renderAll, for example when the size or the scale changes. */
 const levelOf = n => r2(yToElev(n.y+refOff(n)));
-/* Pressure zones: dragging or resizing by hand changes the stated elevations. o is the zone before the change, whole rounds to full metres.
-   With hidden elevation lines the zone's own ratio of metres to height applies. */
-const isNum = v => typeof v==='number', metres = (v,on) => { const k=Math.round(v); return on||Math.abs(v-k)<=.006+doc.scale.per/1e4 ? k : r2(v); };
-function zoneLevels(n,o,whole){
-  const on=doc.scale.on, both=isNum(o.elev)&&isNum(o.elevLow)&&o.elev>o.elevLow, per=!on&&both?(o.elev-o.elevLow)/o.h:doc.scale.per/100, dt=n.y-o.y, db=n.y+n.h-o.y-o.h;
-  const hi=isNum(o.elev)?o.elev:on?metres(yToElev(o.y)):null, lo=isNum(o.elevLow)&&(!on||both)?o.elevLow:on?metres(yToElev(o.y+o.h)):null;
-  if (hi!==null) n.elev=Math.abs(dt)<.01?hi:metres(hi-dt*per,whole);
-  if (lo!==null) n.elevLow=Math.abs(db)<.01?lo:metres(lo-db*per,whole);
-}
 const holdLevels = () => { if (doc.scale.on) for (const n of doc.nodes) if (LEVEL.has(n.type)) n.elev = levelOf(n); };
-/* A zone with headFrom takes its supplying water level from that reservoir or spring. Returns the zones that changed. If the source is gone, the last level stays. */
-const levelNow = r => isNum(r.elev)?r.elev:doc.scale.on?metres(levelOf(r)):null;
-function syncHeads(){
-  const out=[];
-  for (const n of doc.nodes) if (n.headFrom){ const r=nodeMap.get(n.headFrom); if (n.type!=='zone'||!r||!LEVEL.has(r.type)){ delete n.headFrom; continue; }
-    const v=levelNow(r); if (v!==null&&v!==n.head){ n.head=v; out.push(n); } }
-  return out;
-}
 function pinAll(){
   for (const n of doc.nodes){
     if (n.type==='legend') n.h = legendLayout(n).h;
@@ -390,7 +350,6 @@ function pinAll(){
     if (LEVEL.has(n.type)&&doc.scale.on&&typeof n.elev==='number'){ n.y = r2(elevToY(n.elev)-refOff(n)); delete n.elev; }
     if (pinned(n)) n.y = r2(elevToY(n.elev)-refOff(n));
   }
-  syncHeads();
 }
 
 /* ---------- Connection points ---------- */
@@ -923,15 +882,6 @@ function renderOver(){
       h += `<g data-size="${c}" style="cursor:${c==='nw'||c==='se'?'nwse':'nesw'}-resize"><circle cx="${X}" cy="${Y}" r="${R}" fill="transparent"/><rect x="${X-4.5}" y="${Y-4.5}" width="9" height="9" rx="1.5" fill="var(--accent)" stroke="var(--chrome)"/></g>`;
     }
   }
-  if (single&&!single.locked&&!connecting&&CONT.has(single.type)){ /* side handles between the last connection point and the corner */
-    const R = touchMode?16:9, n=single;
-    for (const c of ['n','s','e','w']){
-      const v=c==='e'||c==='w', side={n:'top',s:'bottom',e:'right',w:'left'}[c], k=portCount(n,side), L=(v?n.h:n.w)*z, last=(k/(k+1)+1)/2, tight=k>0&&L*(1-last)<R*1.5, t=tight?.5:last, d=tight?R+8:4; if (L<(k?44:60)) continue; /* no room beside the points: further out */
-      const X=v?sx(n.x+(c==='e'?n.w:0))+(c==='e'?d:-d):sx(n.x+n.w*t), Y=v?sy(n.y+n.h*t):sy(n.y+(c==='s'?n.h:0))+(c==='s'?d:-d);
-      h += `<g data-size="${c}" style="cursor:${v?'ew':'ns'}-resize"><circle cx="${X}" cy="${Y}" r="${R}" fill="transparent"/><rect x="${X-(v?3.5:11)}" y="${Y-(v?11:3.5)}" width="${v?7:22}" height="${v?22:7}" rx="3.5" fill="var(--accent)" stroke="var(--chrome)"/></g>`;
-    }
-  }
-  if (tag){ const w=tag.text.length*7.4+18, X=sx(tag.x), Y=sy(tag.y)+(tag.up?-34:12); h += `<g pointer-events="none" data-tag="1"><rect x="${X-w/2}" y="${Y}" width="${w}" height="24" rx="6" fill="var(--ink)"/><text x="${X}" y="${Y+16.5}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--paper)">${esc(tag.text)}</text></g>`; }
   if (selE.size===1&&!selN.size){
     const id=[...selE][0], e=edgeMap.get(id), g=geo.get(id), R=touchMode?18:10;
     if (g){
@@ -1011,13 +961,11 @@ function normalize(raw){
     for (const [k,a,b] of [['chambers',1,4],['pumps',1,3],['br',0,1e7],['lr',0,1e7],['elevLow',-1000,9000],['elevLR',-1000,9000],['head',-1000,9000]]) if (typeof n[k]==='number'&&isFinite(n[k])) o[k] = k==='chambers'||k==='pumps' ? Math.round(num(n[k],a,a,b)) : num(n[k],a,a,b);
     for (const k of ['note','note2']) if (str(n[k],300)) o[k] = str(n[k],300);
     if (Object.hasOwn(STATUS,n.status)) o.status = n.status;
-    if (o.type==='zone'&&typeof n.headFrom==='string') o.headFrom = n.headFrom;
     if (n.locked===true) o.locked = true;
     if (typeof n.group==='string') o.group = n.group;
     return o;
   });
   const nodes = new Set(ids);
-  for (const n of d.nodes) if (n.headFrom&&!d.nodes.some(r=>r.id===n.headFrom&&LEVEL.has(r.type))) delete n.headFrom;
   d.edges = raw.edges.map((e,i)=>{
     const bad = () => fail(T.errEdge+(i+1));
     if (!e||typeof e.id!=='string'||!e.id||ids.has(e.id)) bad();
@@ -1052,17 +1000,14 @@ function withContents(nodes){ const s = new Set(); for (const n of nodes) if (!n
 function edgesOf(ids){ return doc.edges.filter(e=>ids.has(e.from.node)||ids.has(e.to.node)); }
 
 /* Moves nodes and everything that travels with them. Returns a function (dx,dy). */
-function mover(nodes,edgeIds=new Set(),hand=false){ /* hand: moved by the person, so pressure zones change their elevations. The alignment tools leave them where they are. */
-  const list = withContents(nodes), ids = new Set(list.map(n=>n.id)), o = list.map(n=>[n,n.x,n.y,n.elevLR,n.elev,n.elevLow]);
+function mover(nodes,edgeIds=new Set()){
+  const list = withContents(nodes), ids = new Set(list.map(n=>n.id)), o = list.map(n=>[n,n.x,n.y,n.elevLR]);
   const es = doc.edges.filter(e=>edgeIds.has(e.id)||ids.has(e.from.node)||ids.has(e.to.node)).map(e=>{
     const goes = end => end.node ? ids.has(end.node) : (edgeIds.has(e.id) || (e.from.node&&ids.has(e.from.node)&&e.to.node&&ids.has(e.to.node)));
     return {e,f:e.from.node?null:{...e.from},t:e.to.node?null:{...e.to},mf:goes(e.from),mt:goes(e.to),w:clone(e.waypoints||[])};
   });
   return {ids,list,move(dx,dy){
-    for (const [n,x,y,lr,up,low] of o){ n.x=x+dx; const zone=hand&&n.type==='zone'; if (zone||!pinned(n)) n.y=y+dy;
-      if (zone&&doc.scale.on){ if (isNum(up)) n.elev=dy?metres(up-dy*doc.scale.per/100):up; if (isNum(low)) n.elevLow=dy?metres(low-dy*doc.scale.per/100):low; }
-      if (doc.scale.on&&n.type==='reservoir'&&typeof lr==='number') n.elevLR=r2(lr-dy*doc.scale.per/100); if (doc.scale.on&&['reservoir','spring','zone','well'].includes(n.type)) drawNode(n); else placeNode(n); }
-    syncHeads().forEach(drawNode);
+    for (const [n,x,y,lr] of o){ n.x=x+dx; if (!pinned(n)) n.y=y+dy; if (doc.scale.on&&n.type==='reservoir'&&typeof lr==='number') n.elevLR=r2(lr-dy*doc.scale.per/100); if (doc.scale.on&&['reservoir','spring','zone','well'].includes(n.type)) drawNode(n); else placeNode(n); }
     for (const q of es){
       if (q.f&&q.mf) q.e.from={x:q.f.x+dx,y:q.f.y+dy};
       if (q.t&&q.mt) q.e.to={x:q.t.x+dx,y:q.t.y+dy};
@@ -1189,7 +1134,6 @@ function grab(){
 function insert(c,off){
   const map = new Map(), grp = new Map(), src = clone(c);
   const nodes = src.nodes.map(n=>{ const id=uid('n'); map.set(n.id,id); n.id=id; n.x+=off; n.y+=off; delete n.locked; if(n.group){if(!grp.has(n.group))grp.set(n.group,uid('g'));n.group=grp.get(n.group)} return n; });
-  for (const n of nodes) if (map.has(n.headFrom)) n.headFrom = map.get(n.headFrom);
   const mv = p => p.node?{...p,node:map.get(p.node)}:{x:p.x+off,y:p.y+off};
   const edges = src.edges.map(e=>({...e,id:uid('e'),from:mv(e.from),to:mv(e.to),waypoints:(e.waypoints||[]).map(mv)}));
   nodes.filter(n=>CONT.has(n.type)).reverse().forEach(n=>doc.nodes.unshift(n)); doc.nodes.push(...nodes.filter(n=>!CONT.has(n.type))); doc.edges.push(...edges);
@@ -1318,8 +1262,8 @@ function layer(up){
 }
 function nudge(dx,dy){
   const nodes = [...selN].map(i=>nodeMap.get(i)); if (!nodes.length&&!selE.size) return;
-  if (dy&&Math.abs(dy)>1&&doc.scale.on&&(nodes.some(n=>n.type==='zone')||(nodes.length===1&&LEVEL.has(nodes[0].type)))) dy = Math.sign(dy)*100/doc.scale.per;
-  mover(nodes,selE,true).move(dx,dy); renderAll(); commit();
+  if (dy&&Math.abs(dy)>1&&doc.scale.on&&nodes.length===1&&LEVEL.has(nodes[0].type)) dy = Math.sign(dy)*100/doc.scale.per;
+  mover(nodes,selE).move(dx,dy); renderAll(); commit();
 }
 
 /* ---------- Text editing ---------- */
@@ -1364,7 +1308,7 @@ function findEnd(p,e,other,skip){
   if (q) return {node:q.node,side:q.side,index:q.index};
   return snapOn(e)?{x:snapv(p.x),y:snapv(p.y)}:{x:r2(p.x),y:r2(p.y)};
 }
-function abort(){ if (!drag) return; const d=drag; drag=null; tag=null; connecting=false; target=null; marquee=null; clearGuides(); draft(); svg.classList.remove('panning'); joinAt=null; if (d.live) restoreLive(); else renderOver(); }
+function abort(){ if (!drag) return; const d=drag; drag=null; connecting=false; target=null; marquee=null; clearGuides(); draft(); svg.classList.remove('panning'); joinAt=null; if (d.live) restoreLive(); else renderOver(); }
 function restoreLive(){ const o=JSON.parse(hist[hi]); doc.nodes=o.nodes; doc.edges=o.edges; renderAll(); refreshUI(); }
 
 function startPan(e){ const o={x:view.x-e.clientX,y:view.y-e.clientY}; svg.classList.add('panning'); return {move(p,ev){view.x=o.x+ev.clientX;view.y=o.y+ev.clientY;renderView()},up(){svg.classList.remove('panning')}}; }
@@ -1393,40 +1337,26 @@ function startSegment(id,i){
   return {live:true,move(p,ev){ const v=snapOn(ev)?snapv(p[k]):r2(p[k]); P[i][k]=v; P[i+1][k]=v; e.waypoints=P.slice(1,-1).map(p=>({...p})); e.firstDir=f; drawEdge(e); renderOver(); },
     up(){ const s=simplify(P); e.waypoints=s.slice(1,-1); if (e.waypoints.length) e.firstDir=Math.abs(s[0].x-s[1].x)<.01?'v':'h'; else delete e.firstDir; drawEdge(e); renderOver(); commit(); }};
 }
-/* Keeps the numbers on the right up to date while dragging */
-function livePanel(n){ for (const [k,v] of [['n.x',n.x],['n.y',n.y],['n.w',n.w],['n.h',n.h],...(n.type==='zone'?[['n.elev',n.elev],['x.elevLow',n.elevLow]]:[])]){ const q=$('panel').querySelector(`[data-p="${k}"]`); if (q&&isNum(v)) q.value=r2(v); } }
-function startResize(c,p0){
-  const n = nodeMap.get([...selN][0]), o = {...n}, W=c.includes('w'), N=c.includes('n'), H=W||c.includes('e'), V=N||c.includes('s'), zone=n.type==='zone';
+function startResize(c){
+  const n = nodeMap.get([...selN][0]), o = {x:n.x,y:n.y,w:n.w,h:n.h}, fx = c.includes('w')?o.x+o.w:o.x, fy = c.includes('n')?o.y+o.h:o.y;
   const es = edgesOf(new Set([n.id])); let held = false;
   return {live:true,move(p,ev){
     if (!held){ held=true; holdLevels(); }
-    const snap=snapOn(ev); let dy=p.y-p0.y, w=H?Math.max(10,o.w+(p.x-p0.x)*(W?-1:1)):o.w, h=V?Math.max(10,o.h+dy*(N?-1:1)):o.h;
-    if (ev.shiftKey&&H&&V&&!zone){const k=Math.max(w/o.w,h/o.h);w=o.w*k;h=o.h*k}
-    if (H) w = snap?fitSize(w):Math.max(20,Math.round(w));
-    if (V) h = snap?fitSize(h):Math.max(20,Math.round(h));
-    let y = N?o.y+o.h-h:o.y;
-    if (zone&&V&&doc.scale.on&&snap){ /* the edge stops at full metres instead of grid points */
-      if (H&&Math.abs(dy)*view.z<8){ y=o.y; h=o.h; }
-      else { const up=yToElev(o.y), low=yToElev(o.y+o.h), min=doc.scale.per/5;
-        if (N){ y=r2(elevToY(Math.max(Math.round(yToElev(o.y+dy)),Math.ceil(low+min-.01)))); h=r2(o.y+o.h-y); }
-        else h=r2(elevToY(Math.min(Math.round(yToElev(o.y+o.h+dy)),Math.floor(up-min+.01)))-o.y); }
-    }
-    Object.assign(n,{w,h,x:W?o.x+o.w-w:o.x,y});
-    if (zone&&V){ zoneLevels(n,o,snap); const v=N?n.elev:n.elevLow; tag=isNum(v)?{x:n.x+n.w/2,y:N?n.y:n.y+n.h,up:N,text:`${r2(v)} ${T.masl}`+(isNum(n.head)?`, ${((n.head-v)*.0981).toFixed(1)} bar`:'')}:null; }
-    drawNode(n); drawEdges(es); livePanel(n);
+    let w=Math.max(10,(p.x-fx)*(c.includes('w')?-1:1)), h=Math.max(10,(p.y-fy)*(c.includes('n')?-1:1));
+    if (ev.shiftKey){const k=Math.max(w/o.w,h/o.h);w=o.w*k;h=o.h*k}
+    if (snapOn(ev)){w=fitSize(w);h=fitSize(h)} else {w=Math.max(20,Math.round(w));h=Math.max(20,Math.round(h))}
+    Object.assign(n,{w,h,x:c.includes('w')?fx-w:fx,y:c.includes('n')?fy-h:fy}); drawNode(n); drawEdges(es);
     showGuides(n,doc.nodes.filter(m=>m!==n)); gaps=[]; renderOver();
-  },up(){tag=null;clearGuides();renderAll();commit()}};
+  },up(){clearGuides();renderAll();commit()}};
 }
 function startMove(p0){
   const nodes = [...selN].map(i=>nodeMap.get(i)).filter(n=>!n.locked); if (!nodes.length&&!selE.size) return null;
-  const m = mover(nodes,selE,true), b = m.list.length ? boxNodes(nodes) : null, fix = m.list.length>0&&nodes.every(n=>pinned(n)&&n.type!=='zone');
-  /* A reservoir, a spring or a pressure zone sets the steps: full metres */
-  const lead = !doc.scale.on||fix ? null : nodes.length===1&&LEVEL.has(nodes[0].type) ? nodes[0] : m.list.find(n=>n.type==='zone'), y0 = lead&&lead.y+refOff(lead), calm = lead?.type==='zone';
+  const m = mover(nodes,selE), b = m.list.length ? boxNodes(nodes) : null, fix = m.list.length>0&&nodes.every(pinned);
   return {live:true,move(p,ev){
     let dx=p.x-p0.x,dy=p.y-p0.y;
-    if (b){ const metre=!!lead&&snapOn(ev), y=fix||(metre&&calm&&Math.abs(dy)*view.z<8)?b.y:metre?r2(b.y+elevToY(Math.round(yToElev(y0+dy)))-y0):b.y+dy;
+    if (b){ const one=nodes[0], metre=!fix&&nodes.length===1&&LEVEL.has(one.type)&&doc.scale.on&&snapOn(ev), y=fix?b.y:metre?r2(elevToY(Math.round(yToElev(b.y+dy+refOff(one))))-refOff(one)):b.y+dy;
       const s=snapBox({x:b.x+dx,y,w:b.w,h:b.h},m.ids,ev,fix||metre); dx=s.x-b.x; dy=s.y-b.y; } else if (snapOn(ev)){dx=snapv(dx);dy=snapv(dy)}
-    m.move(dx,dy); if (nodes.length===1) livePanel(nodes[0]); renderOver();
+    m.move(dx,dy); renderOver();
   },up(){clearGuides();renderAll();commit()}};
 }
 function startMarquee(p0,add){
@@ -1454,7 +1384,7 @@ svg.addEventListener('pointerdown',e=>{
   else if (brush){ const g=e.target.closest?.('[data-node],[data-edge]')||(t?.dataset.port&&nodeEl.get(t.dataset.port)); d={move(){},up(){},click(){ if (g) useBrush(g.dataset.node?'node':'edge',g.dataset.node||g.dataset.edge); else endBrush(); }}; }
   else if (t?.dataset.end) d = startEnd([...selE][0],t.dataset.end);
   else if (t?.dataset.seg) d = startSegment([...selE][0],+t.dataset.seg);
-  else if (t?.dataset.size) d = startResize(t.dataset.size,p);
+  else if (t?.dataset.size) d = startResize(t.dataset.size);
   else if (t?.dataset.port) d = startConnect({node:t.dataset.port,side:t.dataset.side,index:+t.dataset.index},e,p);
   else if (t?.dataset.node){
     const n = nodeMap.get(t.dataset.node), ids = groupOf(n), was = selN.has(n.id);
@@ -1594,7 +1524,7 @@ const TPL = {
     free.to={x:1340,y:380}; f2.to={x:1260,y:240};
     return {version:2,title:L2('Function scheme','Funktionsschema'),scale:{on:true,base:700,per:25,lo:530,hi:700},nodes:[
       tn('t1','text',0,-120,L2('Water supply Musterdorf','Wasserversorgung Musterdorf'),{w:400,h:40,style:{size:22,align:'left'}}),tn('t2','text',500,-120,L2('Function scheme','Funktionsschema'),{w:360,h:40,style:{size:30}}),
-      tn('zone','zone',360,0,L2('Village zone','Dorfzone'),{w:600,elev:630,elevLow:585,head:668,headFrom:'res',ports:{top:5,right:1,bottom:5,left:1}}),
+      tn('zone','zone',360,0,L2('Village zone','Dorfzone'),{w:600,elev:630,elevLow:585,head:668,ports:{top:5,right:1,bottom:5,left:1}}),
       tn('shaft','shaft',1020,340,'',red),
       tn('spring','spring',80,0,'',{elev:685,status:'removed'}),tn('i1','info',200,20,L2('Spring South','Quelle Süd'),{w:160,h:80,note:L2('Remove ','Aufheben ')+A}),
       tn('res','reservoir',420,0,'',{elev:668,chambers:2,br:300,lr:100,elevLR:665,status:'existing'}),
@@ -1709,77 +1639,26 @@ const ICON = {
   alignL:'<path d="M3 2v16"/>'+box(6,4,11,4.5)+box(6,11.5,6,4.5), alignC:'<path d="M10 2v2M10 8.500v3M10 16v2"/>'+box(4,4,12,4.5)+box(6.5,11.5,7,4.5), alignR:'<path d="M17 2v16"/>'+box(3,4,11,4.5)+box(8,11.5,6,4.5),
   alignT:'<path d="M2 3h16"/>'+box(4,6,4.5,11)+box(11.5,6,4.5,6), alignM:'<path d="M2 10h2M8.500 10h3M16 10h2"/>'+box(4,4,4.5,12)+box(11.5,6.5,4.5,7), alignB:'<path d="M2 17h16"/>'+box(4,3,4.5,11)+box(11.5,8,4.5,6),
   distH:'<path d="M2.500 3v14M17.500 3v14"/>'+box(7.5,5,5,10), distV:'<path d="M3 2.500h14M3 17.500h14"/>'+box(5,7.5,10,5), sameSize:box(2.5,5,6,10)+box(11.5,5,6,10),
-  copy:box(6.5,6.5,10,11)+'<path d="M13 3.500V2.500H3v11h1"/>', cut:'<circle cx="5.500" cy="15" r="2.300"/><circle cx="14.500" cy="15" r="2.300"/><path d="M6.800 13L14 2.500M13.200 13L6 2.500"/>', paste:'<path d="M7 4H4v13.500h12V4h-3"/>'+box(7,2.500,6,3.500),
-  selAll:'<path d="M3 6V3h3M14 3h3v3M17 14v3h-3M6 17H3v-3M9 3h2M9 17h2M3 9v2M17 9v2"/>'+box(7,7,6,6), group:box(5,5,6,6)+box(9,9,6,6)+'<path d="M2.500 5V2.500H5M15 2.500h2.500V5M17.500 15v2.500H15M5 17.500H2.500V15"/>', ungroup:box(2.500,2.500,6.500,6.500)+box(11,11,6.500,6.500)+'<path d="M12 5h3v3M5 12v3h3"/>',
-  lockT:box(4,9,12,8.500)+'<path d="M6.500 9V6.500a3.500 3.500 0 017 0V9"/>', front:'<path d="M3 3h14M10 17V6.500M6 10.500l4-4 4 4"/>', back:'<path d="M3 17h14M10 3v10.500M6 9.500l4 4 4-4"/>', forward:'<path d="M10 16V4.500M5.500 9L10 4.500 14.500 9"/>', backward:'<path d="M10 4v11.500M5.500 11l4.500 4.500 4.500-4.500"/>',
-  treeDown:box(7,2.500,6,4)+box(2.500,13.500,6,4)+box(11.500,13.500,6,4)+'<path d="M10 6.500V10M5.500 13.500V10h9v3.500"/>', treeRight:box(2.500,7,4,6)+box(13.500,2.500,4,6)+box(13.500,11.500,4,6)+'<path d="M6.500 10H10M13.500 5.500H10v9h3.500"/>',
-  scale:'<path d="M4 2.500v15M4 4h4M4 7h2.500M4 10h4M4 13h2.500M4 16h4M11 4h6.500M11 10h6.500M11 16h6.500"/>', scaleFit:'<path d="M3 3h14M3 17h14M10 6v8M7.500 8L10 5.500 12.500 8M7.500 12l2.500 2.500 2.500-2.500"/>', takeHead:'<path d="M3 4.500v12h14v-12M3 9c2.300-1.800 4.700 1.800 7 0s4.700 1.800 7 0M10 1.500V6"/>', lang:'<circle cx="10" cy="10" r="7.200"/><path d="M2.800 10h14.400M10 2.800c4.500 4.500 4.500 10 0 14.400-4.500-4.400-4.500-9.900 0-14.400z"/>',
   swap:'<path d="M3 7h13M13 3.500L16.500 7 13 10.500M17 13H4M7 9.500L3.500 13 7 16.500"/>', brush:'<path d="M12 3l5 5-6 3-2-2zM9 9l2 2c-1 5-5 6-8 6 2-2 1-6 6-8z"/>', rotate:'<path d="M16 10a6 6 0 11-2-4.500M14.500 2v4h-4"/>',
   tidy:box(3,3,5,5)+box(12,3,5,5)+box(3,12,5,5)+box(12,12,5,5), editText:'<path d="M4 5V3.500h12V5M10 3.500v13M7.500 16.500h5"/>', duplicate:box(2.5,2.5,10,10)+'<path d="M15.500 7.500h2v10h-10v-2"/>', del:'<path d="M3.500 5.500h13M8 5V3h4v2M5 5.500l1 12h8l1-12"/>'
 };
 const btn = (id,label,extra='') => `<button class="btn" data-a="${id}" title="${esc(label)}" aria-label="${esc(label)}">${I(ICON[id])}${extra}</button>`;
 const kb = s => ' ('+(mac?s.replace('Ctrl+','⌘').replace('Shift+','⇧'):s)+')';
 const LOGO = '<svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#0b7a5a"/><rect x="94" y="112" width="164" height="124" rx="18" fill="#93dfc0" stroke="#fff" stroke-width="26"/><rect x="254" y="312" width="164" height="96" rx="18" fill="none" stroke="#fff" stroke-width="26"/><path d="M270 174H336V270" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/><path d="M294 236L336 280L378 236" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-/* ---------- Function tabs: ribbon() draws the open tab, ribState() updates what is on and what is available ---------- */
-const TABS = ['start','insert','arrange','view'];
-let tab = TABS.includes(store.get('tab'))?store.get('tab'):'start', fold = store.get('fold')==='1';
-function ribbon(){
-  const G=(...a)=>`<div class="tg">${a.join('')}</div>`, big=(id,l,tip,pic,data='')=>`<button class="rb" data-a="${id}"${data} title="${esc(tip)}">${pic}<span>${esc(l)}</span></button>`, Q=(id,tip)=>big(id,T.r[id]||T[id],tip||T[id],I(ICON[id]));
-  const name=t=>T.shapes[t].replace('\u00ad',''), put=t=>big('put',name(t),name(t)+'. '+T.tapPlace,shapePic(t),` data-v="${t}"`), ch=(id,l,m)=>`<button class="btn" data-a="${id}" title="${esc(l)}" aria-label="${esc(l)}"><span class="ch">${m}</span></button>`;
-  const R={
-    start:()=>G(btn('paste',T.paste),btn('copy',T.copy+kb('Ctrl+C')),btn('cut',T.cut+kb('Ctrl+X')),btn('duplicate',T.duplicate+kb('Ctrl+D')),btn('del',T.del))+G(btn('editText',T.editText+' (Enter)'),ch('bold',T.bold,'<b>B</b>'),ch('italic',T.italic,'<i>I</i>'),ch('smaller',T.smaller,'A\u2212'),ch('larger',T.larger,'A+'))+G(Q('brush',T.brushTip),Q('selAll',T.selAll+kb('Ctrl+A'))),
-    insert:()=>G(...Object.entries({basic:'rect',water:'reservoir',process:'lane',data:'class',system:'cylinder',org:'org'}).map(([k,t])=>big('set',T.sets[k].replace('\u00ad',''),T.openSet+': '+T.sets[k].replace('\u00ad',''),t==='org'?I(ICON.treeDown):shapePic(t),` data-v="${k}"`)))+G(...['text','frame','info','legend'].map(put)),
-    arrange:()=>G(...['alignL','alignC','alignR','alignT','alignM','alignB'].map(k=>btn(k,T[k])))+G(btn('distH',T.distH),btn('distV',T.distV),btn('sameSize',T.sameSize),btn('rotate',T.rotate))+G(btn('group',T.group+kb('Ctrl+G')),btn('ungroup',T.ungroup+kb('Shift+Ctrl+G')),btn('lockT',T.lock))+G(btn('front',T.front),btn('forward',T.forward),btn('backward',T.backward),btn('back',T.back))+G(Q('tidy',T.tidyTip),Q('treeDown',T.tree+': '+T.treeDown),Q('treeRight',T.tree+': '+T.treeRight)),
-    view:()=>G(Q('grid',T.gridTip),Q('snap',T.snapTip))+G(Q('scale',T.scaleOn),Q('scaleFit'))+G(Q('fit'),Q('fitSel'))+G(Q('palette'),Q('panel'))+G(Q('theme'),big('lang',lang==='de'?'English':'Deutsch',T.language,I(ICON.lang)))
-  };
-  $('fmt').innerHTML = G(btn('undo',T.undo+kb('Ctrl+Z')),btn('redo',T.redo+kb('Shift+Ctrl+Z')))+G(btn('select',T.select+' (V)'),btn('hand',T.hand+' (H)'),btn('multi',T.multi))+R[tab]();
-  $('app').classList.toggle('fold',fold); document.querySelectorAll('.rt').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab&&!fold)); ribEdges();
-}
-const ribEdges = () => { const e=$('fmt'), m=e.scrollWidth-e.clientWidth; e.classList.toggle('mr',m-e.scrollLeft>4); e.classList.toggle('ml',e.scrollLeft>4); };
-$('fmt').addEventListener('scroll',ribEdges,{passive:true}); new ResizeObserver(ribEdges).observe($('fmt'));
-$('fmt').addEventListener('wheel',e=>{ const f=$('fmt'); if (!e.ctrlKey&&!e.deltaX&&f.scrollWidth>f.clientWidth){ f.scrollLeft+=e.deltaY; e.preventDefault(); } },{passive:false});
-function openTab(k){ const same=k===tab, y=svg.getBoundingClientRect().top; fold=same&&!fold; tab=k; store.set('tab',k); store.set('fold',fold?'1':'0'); ribbon(); ribState(); $('fmt').scrollLeft=0; const b=document.querySelector(`.rt[data-tab=${k}]`); b.scrollIntoView({block:'nearest',inline:'nearest'}); view.y+=y-svg.getBoundingClientRect().top; renderView(); }
-$('bar').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if (b){ finishEdit(); openTab(b.dataset.tab); } });
-function ribState(){
-  const ns=[...selN].map(i=>nodeMap.get(i)).filter(Boolean), es=[...selE].map(i=>edgeMap.get(i)).filter(Boolean), all=[...ns,...es], c=all.length, u=units(selN).length, one=c===1;
-  const can={undo:hi>0,redo:hi<hist.length-1,paste:!!clip,copy:c,cut:c,duplicate:c,del:c,editText:one,bold:c,italic:c,smaller:c,larger:c,brush:one||brush,selAll:doc.nodes.length+doc.edges.length,
-    alignL:u>1,alignC:u>1,alignR:u>1,alignT:u>1,alignM:u>1,alignB:u>1,distH:u>2,distV:u>2,sameSize:u>1,rotate:ns.some(n=>ROT.has(n.type)),group:ns.length>1&&!(ns[0].group&&ns.every(n=>n.group===ns[0].group)),ungroup:ns.some(n=>n.group),lockT:ns.length,front:ns.length,forward:ns.length,backward:ns.length,back:ns.length,
-    tidy:doc.nodes.length,treeDown:doc.edges.length,treeRight:doc.edges.length,scaleFit:doc.scale.on&&doc.nodes.length,fit:doc.nodes.length+doc.edges.length,fitSel:c};
-  const on={select:tool==='select',hand:tool==='hand',multi,grid:doc.grid.visible,snap:doc.grid.snap,palette:!$('palette').hidden,panel:!$('panel').hidden,scale:doc.scale.on,brush:!!brush,bold:c>0&&all.every(q=>q.style.bold),italic:c>0&&all.every(q=>q.style.italic),lockT:ns.some(n=>n.locked)};
-  for (const b of $('rib').querySelectorAll('[data-a]')){ const k=b.dataset.a; if (k in can) b.disabled=!can[k]; if (k in on) b.setAttribute('aria-pressed',!!on[k]); if (k==='put') b.setAttribute('aria-pressed',armed===b.dataset.v); if (k==='lockT'){ const l=on.lockT?T.unlock:T.lock; b.title=l; b.setAttribute('aria-label',l); } }
-}
-/* Lowest and highest elevation line with some space around the symbols */
-function scaleFit(){
-  if (!doc.nodes.length||!doc.scale.on) return; const b=boxNodes(doc.nodes.filter(n=>n.type!=='legend').length?doc.nodes.filter(n=>n.type!=='legend'):doc.nodes), st=axisStep(38);
-  doc.scale.lo=clamp(Math.floor(yToElev(b.y+b.h)/st)*st,-1000,9000); doc.scale.hi=clamp(Math.ceil(yToElev(b.y)/st)*st,-1000,9000); renderAll(); commit(); toast(T.scaleFitted.replace('{a}',doc.scale.lo).replace('{b}',doc.scale.hi));
-}
-/* Links the selected zones to the selected reservoir, or to the only one in the diagram. A second click removes the link. */
-function takeHead(){
-  const ns=[...selN].map(i=>nodeMap.get(i)), zones=ns.filter(n=>n.type==='zone'), pick=ns.filter(n=>LEVEL.has(n.type)), all=doc.nodes.filter(n=>n.type==='reservoir');
-  if (zones.some(n=>n.locked)) return toast(T.locked);
-  if (zones.length&&zones.every(n=>n.headFrom&&(!pick.length||(pick.length===1&&n.headFrom===pick[0].id)))) return unlinkHead();
-  const src=pick.length?pick:all, r=src[0], v=src.length===1?levelNow(r):null; if (!zones.length||v===null) return toast(T.headNone);
-  for (const n of zones){ n.head=v; n.headFrom=r.id; } renderAll(); commit(); toast(T.headSet.replace('{a}',v));
-}
-function unlinkHead(){ const z=[...selN].map(i=>nodeMap.get(i)).filter(n=>n.type==='zone'); if (z.some(n=>n.locked)) return toast(T.locked); z.forEach(n=>delete n.headFrom); renderAll(); commit(); toast(T.headFree); }
-function textStyle(fn){ for (const i of selN){ const n=nodeMap.get(i); fn(n.style); grow(n); } for (const i of selE) fn(edgeMap.get(i).style); renderAll(); commit(); }
-const flipText = k => { const all=[...[...selN].map(i=>nodeMap.get(i)),...[...selE].map(i=>edgeMap.get(i))], v=!all.every(q=>q.style[k]); textStyle(s=>{s[k]=v}); };
-function toEnd(front){ const s=doc.nodes.filter(n=>selN.has(n.id)), r=doc.nodes.filter(n=>!selN.has(n.id)), a=front?[...r,...s]:[...s,...r]; doc.nodes=[...a.filter(n=>CONT.has(n.type)),...a.filter(n=>!CONT.has(n.type))]; renderAll(); commit(); }
 function buildChrome(){
-document.documentElement.lang = lang; $('bar').innerHTML = `<button class="appsw-btn brand" id="apps" type="button" data-apps aria-haspopup="menu" aria-expanded="false" aria-label="${lang==='de'?'App wechseln':'Switch app'}" title="${lang==='de'?'App wechseln':'Switch app'}">${LOGO}<b>Schematic</b><svg class="appsw-car" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 3.500L5 7l3.500-3.500"/></svg></button>`+`<nav id="rts" role="tablist" aria-label="${T.tools}">${TABS.map(k=>`<button class="rt" role="tab" data-tab="${k}" title="${T.foldTip}">${T.tabs[k]}</button>`).join('')}</nav><div class="grow"></div>`+
-  [['newDoc','fa',''],['open','fa',kb('Ctrl+O')],['exportBtn','fa',''],['save','main',kb('Ctrl+S')]].map(([k,c,q])=>`<button class="btn ${c}" data-a="${k}" title="${esc(T[k]+q)}" aria-label="${esc(T[k])}">${I(ICON[k])}<span class="lbl">${T[k]}</span></button>`).join('');
-$('zoom').innerHTML = btn('zoomOut',T.zoomOut)+`<button class="btn" id="zoomv" data-a="zoomReset" title="${T.zoomReset}">100 %</button>`+btn('zoomIn',T.zoomIn)+btn('fit',T.fit);
-$('fmt').setAttribute('aria-label',T.tools); ribbon();
+document.documentElement.lang = lang; $('bar').innerHTML = `<button class="appsw-btn brand" id="apps" type="button" data-apps aria-haspopup="menu" aria-expanded="false" aria-label="${lang==='de'?'App wechseln':'Switch app'}" title="${lang==='de'?'App wechseln':'Switch app'}">${LOGO}<b>Schematic</b><svg class="appsw-car" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.500 3.500L5 7l3.500-3.500"/></svg></button>`+btn('palette',T.palette)+'<div class="sep"></div>'+btn('newDoc',T.newDoc,`<span class="lbl">${T.newDoc}</span>`)+btn('open',T.open+kb('Ctrl+O'),`<span class="lbl">${T.open}</span>`)+btn('save',T.save+kb('Ctrl+S'),`<span class="lbl">${T.save}</span>`)+btn('exportBtn',T.exportBtn,`<span class="lbl">${T.exportBtn}</span>`)+
+  '<div class="sep"></div>'+btn('undo',T.undo+kb('Ctrl+Z'))+btn('redo',T.redo+kb('Shift+Ctrl+Z'))+'<div class="sep"></div>'+btn('select',T.select+' (V)')+btn('hand',T.hand+' (H)')+btn('multi',T.multi)+
+  '<div class="sep"></div>'+btn('grid',T.gridTip,`<span class="lbl2">${T.grid}</span>`)+btn('snap',T.snapTip,`<span class="lbl2">${T.snap}</span>`)+btn('tidy',T.tidyTip,`<span class="lbl2">${T.tidy}</span>`)+
+  '<div class="grow"></div>'+btn('zoomOut',T.zoomOut)+`<button class="btn" id="zoomv" data-a="zoomReset" title="${T.zoomReset}">100 %</button>`+btn('zoomIn',T.zoomIn)+btn('fit',T.fit)+'<div class="sep"></div>'+btn('theme',T.theme)+`<button class="btn wideonly" data-a="lang" title="${T.language}" aria-label="${T.language}">${lang==='de'?'DE':'EN'}</button>`+btn('panel',T.panel);
 $('hint').innerHTML = `<strong>${T.emptyTitle}</strong><p>${T.empty}</p><button class="btn" data-a="newDoc">${T.templates}</button>`;
 }
-const shapePic = t => tile(t).match(/<svg.*<\/svg>/)[0].replace('<svg ','<svg class="sh" ');
-function tile(t){
+const tile = t => {
   const [w,h] = SHAPES[t], k = Math.min(46/w,28/h), n = {id:'',type:t,w,h,label:'',style:{...NODE_STYLE,fill:'none',stroke:'currentColor',width:1.6/k,dash:t==='frame'?'dashed':'solid'}};
   const C = c => c==='#ffffff'?'none':c;
   const list = t==='legend'?'<path d="M4 5h8M4 14h8M4 23h8" stroke-width="4"/><path d="M18 5h24M18 14h24M18 23h24"/>':t==='info'?'<path d="M2 2h42v24H2zM2 9h42"/><path d="M7 15h26M7 20.5h18"/>':'';
   const m = list ? `<g fill="none" stroke="currentColor" stroke-width="1.6">${list}</g>` : t==='text' ? '<text x="23" y="21" text-anchor="middle" font-size="20" font-family="Georgia,serif" fill="currentColor">T</text>' : `<g transform="translate(${r2((46-w*k)/2)} ${r2((28-h*k)/2)}) scale(${r2(k*100)/100})">${shapeMarkup(n,C)}</g>`;
   return `<button class="tile" data-shape="${t}" aria-pressed="false"><svg viewBox="-2 -2 50 32" aria-hidden="true">${m}</svg>${T.shapes[t]}</button>`;
-}
+};
 const openSets = new Set((store.get('sets')??'basic').split(',').filter(k=>SETS[k]));
 function buildPalette(){ $('palette').innerHTML = Object.keys(SETS).map(k=>`<button class="set" data-set="${k}"><span>${T.sets[k]}</span>${'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'}</button><div id="set-${k}">${SETS[k].map(tile).join('')}</div>`).join(''); }
 function openSet(k,on){ if (on) openSets.add(k); else openSets.delete(k); store.set('sets',[...openSets].join(',')); showSets(); if (on) document.querySelector(`[data-set=${k}]`).scrollIntoView({block:'start'}); }
@@ -1800,12 +1679,9 @@ const act = {
   copy(){copySel()}, paste(){paste()}, group(){group(true)}, ungroup(){group(false)}, lock(){lock(true)}, unlock(){lock(false)}, forward(){layer(true)}, backward(){layer(false)},
   resetRoute(){ for (const i of selE){const e=edgeMap.get(i);e.waypoints=[];delete e.firstDir;delete e.labelPos} renderAll(); commit(); },
   swap(){ for (const i of selE){const e=edgeMap.get(i);[e.from,e.to]=[e.to,e.from];e.waypoints.reverse();if(e.waypoints.length%2)e.firstDir=e.firstDir==='v'?'h':'v';if('labelPos' in e)e.labelPos=1-e.labelPos} renderAll(); commit(); },
-  lang(){ setLang(lang==='de'?'en':'de'); }, rotate, brush:startBrush, cut(){ if (copySel()) removeSel(); }, selAll(){ setSel(doc.nodes.map(n=>n.id),doc.edges.map(e=>e.id)); renderOver(); refreshUI(); }, lockT(){ lock(![...selN].some(i=>nodeMap.get(i).locked)); },
-  front(){toEnd(true)}, back(){toEnd(false)}, bold(){flipText('bold')}, italic(){flipText('italic')}, smaller(){textStyle(s=>{s.size=clamp(s.size-1,6,96)})}, larger(){textStyle(s=>{s.size=clamp(s.size+1,6,96)})},
-  scale(){ setVal('scale','on',!doc.scale.on); commit(); }, scaleFit, takeHead, put(b){ const t=b.dataset.v, on=armed!==t; arm(on?t:null); if (on) toast(T.tapPlace); },
-  set(b){ if ($('palette').hidden) show('palette',true); openSets.clear(); openSet(b.dataset.v,true); }, addLane, treeDown(){treeLayout(false)}, treeRight(){treeLayout(true)}
+  lang(){ setLang(lang==='de'?'en':'de'); }, rotate, brush:startBrush, addLane, treeDown(){treeLayout(false)}, treeRight(){treeLayout(true)}
 };
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if (b&&!b.disabled){ if (b.dataset.a!=='multi') finishEdit(); act[b.dataset.a](b); } });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if (b&&!b.disabled){ if (b.dataset.a!=='multi') finishEdit(); act[b.dataset.a](); } });
 $('sel').addEventListener('pointerdown',e=>{ if (e.target.closest('button')) e.preventDefault(); });
 $('sel').addEventListener('click',e=>{ const b=e.target.closest('[data-pop]'); if (b){ pop=pop===b.dataset.pop?null:b.dataset.pop; refreshUI(); } });
 
@@ -1817,7 +1693,8 @@ function gridChanged(check){
   if (check&&doc.grid.snap&&doc.nodes.some(n=>!onGrid(n.x)||!onGrid(n.y)||!onGrid(n.x+n.w/2)||!onGrid(n.y+n.h/2))) toast(T.offGrid,T.snapAll,()=>{setSel();tidy()});
 }
 function syncToggles(){
-  ribState();
+  const s = {select:tool==='select',hand:tool==='hand',multi,grid:doc.grid.visible,snap:doc.grid.snap,palette:!$('palette').hidden,panel:!$('panel').hidden};
+  for (const k in s) document.querySelector(`#bar [data-a="${k}"]`).setAttribute('aria-pressed',s[k]);
 }
 let toastT = 0;
 function toast(msg,label,fn){
@@ -1880,13 +1757,13 @@ const PICK = {
 const cur = (e,p) => { const [o,k]=p.split('.'); return o==='es'?e.style[k]:e[k]; };
 const seg = (k,e,extra='') => { const [p,t,l]=PICK[k](), v=cur(e,p); return `<div class="seg" role="group" aria-label="${esc(t)}">${l.map(([x,n,m])=>`<button data-q="${p}" data-v="${x}" title="${esc(n)}" aria-label="${esc(t+': '+n)}" aria-pressed="${String(x)===String(v)}">${m}</button>`).join('')}${extra}</div>`; };
 let pop = null;
-function STAT(){ return [['existing',T.existing],['planned',T.planned],['removed',T.removed],['third',T.third]]; }
-function statPic(k){ return `<svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8H22" stroke="${STATUS[k]}" stroke-width="3" stroke-linecap="round"/>${k==='removed'?`<path d="M7 14L17 2" stroke="${RED}" stroke-width="2.2"/>`:''}</svg>`; }
-const statusSeg = v => `<h3>${T.status}</h3><div class="seg st">${STAT().map(([k,n])=>`<button data-q="status.status" data-v="${k}" aria-pressed="${v===k}">${statPic(k)}${n}</button>`).join('')}</div>`;
+const STAT = () => [['existing',T.existing],['planned',T.planned],['removed',T.removed],['third',T.third]];
+const statusSeg = v => `<h3>${T.status}</h3><div class="seg st">${STAT().map(([k,n])=>`<button data-q="status.status" data-v="${k}" aria-pressed="${v===k}"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 8H22" stroke="${STATUS[k]}" stroke-width="3" stroke-linecap="round"/>${k==='removed'?`<path d="M7 14L17 2" stroke="${RED}" stroke-width="2.2"/>`:''}</svg>${n}</button>`).join('')}</div>`;
 const typeOptions = v => { const seen=new Set(); return Object.entries(SETS).map(([k,l])=>{ const o=l.filter(t=>!CONT.has(t)&&t!=='legend'&&!seen.has(t)&&seen.add(t)); return o.length?`<optgroup label="${T.sets[k]}">${opt(o.map(t=>[t,T.shapes[t].replace('\u00ad','')]),v)}</optgroup>`:''; }).join(''); };
 const dashes = () => [['solid',T.solid],['dashed',T.dashed],['dotted',T.dotted]];
 function refreshUI(){
-  ribState();
+  document.querySelector('#bar [data-a=undo]').disabled = hi<=0; document.querySelector('#bar [data-a=redo]').disabled = hi>=hist.length-1;
+  document.querySelector('#bar [data-a=tidy]').disabled = !doc.nodes.length;
   const ns = [...selN].map(i=>nodeMap.get(i)).filter(Boolean), es = [...selE].map(i=>edgeMap.get(i)).filter(Boolean), c = ns.length+es.length;
   const bar = $('sel'); bar.hidden = !c; if (!c) pop = null;
   if (c){
@@ -1901,9 +1778,8 @@ function refreshUI(){
     } else pop = null;
     if (c===1) L.push(btn('editText',T.editText+' (Enter)'));
     if (ns.some(n=>ROT.has(n.type))) L.push(btn('rotate',T.rotate));
-    if (ns.some(n=>n.type==='zone')&&doc.nodes.some(n=>LEVEL.has(n.type))) L.push(btn('takeHead',T.takeHead));
     if (c===1) L.push(btn('brush',T.brushTip));
-    L.push(btn('fitSel',T.fitSel),btn('duplicate',T.duplicate+kb('Ctrl+D')),btn('del',T.del)); bar.innerHTML = L.join('')+tail; bar.querySelector('[data-a=brush]')?.setAttribute('aria-pressed',!!brush); bar.querySelector('[data-a=takeHead]')?.setAttribute('aria-pressed',ns.every(n=>n.type!=='zone'||!!n.headFrom));
+    L.push(btn('fitSel',T.fitSel),btn('duplicate',T.duplicate+kb('Ctrl+D')),btn('del',T.del)); bar.innerHTML = L.join('')+tail; bar.querySelector('[data-a=brush]')?.setAttribute('aria-pressed',!!brush);
   }
   const P = $('panel'), had = P.contains(document.activeElement) ? document.activeElement.dataset.p : null;
   let h = '';
@@ -1919,7 +1795,7 @@ function refreshUI(){
       if (ns.length===1) h += `<div class="two">${F.num('n.x','X',r2(n.x),-1e6,1e6,G())}${F.num('n.y','Y',r2(n.y),-1e6,1e6,G())}${F.num('n.w','WBL'[lang==='de'?1:0],r2(n.w),20,20000,2*G())}${F.num('n.h','H',r2(n.h),20,20000,2*G())}</div>`;
       const X = (k,l,a,b,st='any') => F.num('x.'+k,l,n[k]??'',a,b,st);
       if (ns.length===1){
-        if (n.type==='zone') h += `<label class="f"><span>${T.elevTop}</span><input type="number" data-p="n.elev" step="any" min="-1000" max="9000" value="${n.elev??''}" placeholder="${doc.scale.on?r2(yToElev(n.y)):''}"></label>`+X('elevLow',T.elevLow,-1000,9000)+X('head',T.head,-1000,9000)+(doc.nodes.some(q=>LEVEL.has(q.type))?F.sel('hf.headFrom',T.headFrom,[['',T.headOwn],...doc.nodes.filter(q=>LEVEL.has(q.type)).map(q=>[q.id,esc((q.label||T.shapes[q.type]).split('\n')[0].slice(0,30))+(levelNow(q)===null?'':` (${levelNow(q)} m)`)])],n.headFrom||''):'')+`<p class="help">${T.headHelp}</p><p class="help">${doc.scale.on?T.zoneHelp:T.zoneHelpOff}</p>`;
+        if (n.type==='zone') h += `<label class="f"><span>${T.elevTop}</span><input type="number" data-p="n.elev" step="any" min="-1000" max="9000" value="${n.elev??''}" placeholder="${doc.scale.on?r2(yToElev(n.y)):''}"></label>`+X('elevLow',T.elevLow,-1000,9000)+X('head',T.head,-1000,9000)+`<p class="help">${T.headHelp}</p>`;
         if (n.type==='reservoir') h += (doc.scale.on?`<p class="help">${T.elevBRHelp}</p>`:'')+X('elevLR',T.elevLR,-1000,9000)+X('chambers',T.chambers,1,4,1)+X('br',T.br,0,1e7)+X('lr',T.lr,0,1e7);
         if (n.type==='spring'&&doc.scale.on) h += `<p class="help">${T.elevSpringHelp}</p>`;
         if (n.type==='well') h += X('pumps',T.pumps,1,3,1);
@@ -1950,7 +1826,7 @@ function refreshUI(){
 function setProp(el){
   const [o,k] = el.dataset.p.split('.'); let v = el.type==='checkbox'?el.checked:el.value;
   if (el.dataset.p==='n.elev'){ const n=nodeMap.get([...selN][0]); if (el.value===''||!isFinite(+el.value)) { delete n.elev; delete n.elevLow; if (doc.grid.snap) n.y=snapv(n.y); } else n.elev=clamp(+el.value,-1000,9000); renderAll(); return; }
-  if (o==='x'){ const n=nodeMap.get([...selN][0]); if (el.value===''||(el.type==='number'&&!isFinite(+el.value))) delete n[k]; else { n[k]=el.type==='number'?clamp(+el.value,+el.min,+el.max):el.value; if (k==='chambers'||k==='pumps') n[k]=Math.round(n[k]); } if (k==='head') delete n.headFrom; if (n.type==='info') grow(n); if (k==='elevLow'&&isNum(n.elevLow)&&!isNum(n.elev)&&doc.scale.on) n.elev=metres(yToElev(n.y)); renderAll(); return; }
+  if (o==='x'){ const n=nodeMap.get([...selN][0]); if (el.value===''||(el.type==='number'&&!isFinite(+el.value))) delete n[k]; else { n[k]=el.type==='number'?clamp(+el.value,+el.min,+el.max):el.value; if (k==='chambers'||k==='pumps') n[k]=Math.round(n[k]); } if (n.type==='info') grow(n); renderAll(); return; }
   if (o==='scale'&&(k==='lo'||k==='hi')){ doc.scale[k]=el.value===''||!isFinite(+el.value)?null:+el.value; return renderAll(); }
   if (el.type==='number'){ if (el.value===''||!isFinite(+v)) return; v=clamp(+v,+el.min,+el.max); }
   setVal(o,k,v);
@@ -1965,12 +1841,11 @@ function setVal(o,k,v){
       doc.scale[k]=v; } else { doc.font=v; doc.nodes.forEach(grow); } return renderAll(); }
   if (o==='type'){ if (v) changeType(v); return; }
   if (o==='ui'){ return setLang(v); }
-  if (o==='hf'){ const n=ns[0]; if (n.locked){ toast(T.locked); return refreshUI(); } if (v) n.headFrom=v; else delete n.headFrom; return renderAll(); }
   if (o==='status'){ for (const q of [...ns,...es]){ if (q.locked) continue; q.status=v; q.style.stroke=STATUS[v]; if (q.style.text&&q.type!=='legend') q.style.text=STATUS[v]; } return renderAll(); }
   if (o==='n2') { for (const n of ns) if (v) n.labelSide=v; else delete n.labelSide; ns.forEach(drawNode); return; }
   if (o==='doc'){ doc.title=v; document.title=(v||T.untitled)+' – Schematic Editor'; return; }
   if (o==='grid'){ doc.grid[k]=k==='size'?+v:v; return gridChanged(k!=='visible'); }
-  if (o==='n'){ const n=ns[0]; if (n.locked) return toast(T.locked); if (k==='y'&&pinned(n)&&n.type!=='zone') delete n.elev; if (k==='h') holdLevels(); if (k==='x'||k==='y'){ mover([n],undefined,true).move(k==='x'?v-n.x:0,k==='y'?v-n.y:0); } else { const o={...n}; n[k]=v; if (k==='h'&&n.type==='zone') zoneLevels(n,o,false); } }
+  if (o==='n'){ const n=ns[0]; if (n.locked) return toast(T.locked); if (k==='y'&&pinned(n)) delete n.elev; if (k==='h') holdLevels(); if (k==='x'||k==='y'){ mover([n]).move(k==='x'?v-n.x:0,k==='y'?v-n.y:0); } else n[k]=v; }
   if (o==='ns') for (const n of ns){ if (k==='nofill') n.style.fill=v?'none':'#ffffff'; else if (n.type!=='text'||!['fill','stroke','width','dash'].includes(k)) { n.style[k]=v; if (['size','font','bold','italic'].includes(k)) grow(n); } }
   if (o==='np') for (const n of ns){ /* arrows keep roughly the same place on the side */
     const c=n.ports[k], m=Math.round(v); n.ports[k]=m;
@@ -1992,7 +1867,7 @@ $('panel').addEventListener('click',e=>{ const b=e.target.closest('[data-fill]')
 
 /* Appearance */
 let themeMode = store.get('theme')||'auto'; const mq = matchMedia('(prefers-color-scheme:dark)');
-function applyTheme(){ dark = themeMode==='dark'||(themeMode==='auto'&&mq.matches); document.documentElement.classList.toggle('dark',dark); document.querySelector('meta[name=theme-color]').content=dark?'#121518':'#f6f7f9'; renderAll(); }
+function applyTheme(){ dark = themeMode==='dark'||(themeMode==='auto'&&mq.matches); document.documentElement.classList.toggle('dark',dark); document.querySelector('meta[name=theme-color]').content=dark?'#1a1e22':'#ffffff'; renderAll(); }
 mq.addEventListener('change',()=>{ if (themeMode==='auto') applyTheme(); });
 
 /* ---------- Example ---------- */
