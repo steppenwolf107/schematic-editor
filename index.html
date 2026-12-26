@@ -1739,7 +1739,7 @@ const act = {
   editText(){ if (selN.size===1) editText('node',[...selN][0]); else if (selE.size===1) editText('edge',[...selE][0]); }, duplicate, del:removeSel,
   copy(){copySel()}, paste(){paste()}, group(){group(true)}, ungroup(){group(false)}, lock(){lock(true)}, unlock(){lock(false)}, forward(){layer(true)}, backward(){layer(false)},
   resetRoute(){ for (const i of selE){const e=edgeMap.get(i);e.waypoints=[];delete e.firstDir;delete e.labelPos} renderAll(); commit(); },
-  swap(){ for (const i of selE){const e=edgeMap.get(i);[e.from,e.to]=[e.to,e.from];e.waypoints.reverse();if(e.waypoints.length%2)e.firstDir=e.firstDir==='v'?'h':'v';if('labelPos' in e)e.labelPos=1-e.labelPos} renderAll(); commit(); },
+  swap(){ for (const i of selE){const e=edgeMap.get(i);[e.from,e.to]=[e.to,e.from];const a=e.fromLabel,b=e.toLabel;delete e.fromLabel;delete e.toLabel;if(b)e.fromLabel=b;if(a)e.toLabel=a;e.waypoints.reverse();if(e.waypoints.length%2)e.firstDir=e.firstDir==='v'?'h':'v';if('labelPos' in e)e.labelPos=1-e.labelPos} renderAll(); commit(); },
   lang(){ setLang(lang==='de'?'en':'de'); }, rotate, brush:startBrush, takeHead, addLane, treeDown(){treeLayout(false)}, treeRight(){treeLayout(true)}
 };
 document.addEventListener('click',e=>{ const b=e.target.closest('[data-a]'); if (b&&!b.disabled){ if (b.dataset.a!=='multi') finishEdit(); act[b.dataset.a](); } });
@@ -1944,7 +1944,7 @@ const EXAMPLE = /*EXAMPLE*/{"version":1,"title":"Water supply example","grid":{"
   try { const s = await kv('readonly',o=>o.get('current')); if (s) doc = normalize(JSON.parse(s)); } catch { warn = T.storeFail; }
   hist=[ser()]; hi=0; applyTheme(); syncToggles(); refreshUI(); fit(); if (warn) toast(warn);
   let vw = svg.clientWidth, vh = svg.clientHeight;
-  new ResizeObserver(()=>{ if (editing) return; const w=svg.clientWidth,h=svg.clientHeight; if (Math.abs(w-vw)>1||Math.abs(h-vh)>1){vw=w;vh=h;renderOver()} }).observe(svg);
+  new ResizeObserver(()=>{ if (editing) return; const w=svg.clientWidth,h=svg.clientHeight; if (Math.abs(w-vw)>1||Math.abs(h-vh)>1){vw=w;vh=h;renderView()} }).observe(svg);
   if ('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 window.schematic = {TPL,get doc(){return doc},view,get geo(){return geo},get history(){return hi},exportSVG,normalize};
