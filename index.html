@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vgb5rhNqFEb89KX8JuLWKLzmDYpeQAwL2lnuyoWTOtM=' 'sha256-d0XT6v1RfeOo9A3YHNYfigHm0jZ/ZXUaHlYPmwi/zbk='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rlBdRgCkRkCpxVQilYk/7kFKuqj6TIpq01R5Xgb5jpY=' 'sha256-d0XT6v1RfeOo9A3YHNYfigHm0jZ/ZXUaHlYPmwi/zbk='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Schematic Editor</title>
@@ -285,7 +285,7 @@ const L2 = (en,de) => lang==='de'?de:en;
 const $ = id => document.getElementById(id);
 const svg = $('svg'), over = $('over'), world = $('world'), stage = $('stage');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-  .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '');
+  .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]|[\ud800-\udfff]/gu, ''); /* half an emoji or a control character makes an SVG unreadable */
 const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
 const r2 = v => Math.round(v*100)/100;
 const uid = p => p + Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2,7);
@@ -576,7 +576,7 @@ function wrapText(text,width,st){
       const t = line ? line+' '+word : word;
       if (w(t)<=width){line=t;continue}
       if (line) lines.push(line);
-      while (w(word)>width && word.length>1){ let k=word.length-1; while(k>1&&w(word.slice(0,k))>width)k--; lines.push(word.slice(0,k)); word=word.slice(k); }
+      while (w(word)>width && word.length>1){ let k=word.length-1; while(k>1&&w(word.slice(0,k))>width)k--; if (/[\ud800-\udbff]/.test(word[k-1])) k++; lines.push(word.slice(0,k)); word=word.slice(k); }
       line = word;
     }
     lines.push(line);
@@ -1634,18 +1634,25 @@ $('file').addEventListener('change',e=>{ const f=e.target.files[0]; e.target.val
 stage.addEventListener('dragover',e=>e.preventDefault());
 stage.addEventListener('drop',e=>{ e.preventDefault(); const f=e.dataTransfer.files[0]; if (f) openFile(f); });
 
+/* Space the texts really take. A text can be larger than its symbol, for example in a locked one. */
+function textBox(markup){
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.style.cssText='position:fixed;left:0;top:0;width:1px;height:1px;visibility:hidden'; s.innerHTML=`<g>${markup}</g>`; document.body.append(s);
+  const b=s.firstChild.getBBox(); s.remove(); return b;
+}
 function exportSVG({sel,margin,white,flip:fl}){
   const same = fl ? flip : c => c;
   const ns = sel?doc.nodes.filter(n=>selN.has(n.id)):doc.nodes, ids = new Set(ns.map(n=>n.id));
   const es = sel?doc.edges.filter(e=>selE.has(e.id)||(ids.has(e.from.node)&&ids.has(e.to.node))):doc.edges, b = bounds(ns,es);
   if (!b) return null;
+  const N = n => `<g transform="translate(${r2(n.x)} ${r2(n.y)})">${nodeMarkup(n,same)}</g>`;
+  const t = textBox(ns.map(n=>`<g transform="translate(${r2(n.x)} ${r2(n.y)})">${textMarkup(n,same)}</g>`).join(''));
+  if (t.width&&t.height){ const r=Math.max(b.x+b.w,t.x+t.width), q=Math.max(b.y+b.h,t.y+t.height); b.x=Math.min(b.x,t.x); b.y=Math.min(b.y,t.y); b.w=r-b.x; b.h=q-b.y; }
   if (doc.scale.on){ b.x-=95; b.w+=115; }
   const x=Math.floor(b.x-margin),y=Math.floor(b.y-margin),w=Math.ceil(b.x+b.w+margin)-x,h=Math.ceil(b.y+b.h+margin)-y;
   let ax = '', jumps = findJumps(es);
   if (doc.scale.on){ const st=axisStep(34), [lo,hi]=axisRange(st,yToElev(y+h-margin),yToElev(y+margin)), ink=same('#33474f'), X0=x+margin+72, X1=x+w-margin, H=r2(st/doc.scale.per*100);
     for (let k=lo;k<=hi;k++){ const Y=r2(elevToY(k*st)), lad=q=>k>lo?`<rect x="${q}" y="${Y}" width="8" height="${H}" fill="${k%2?ink:same('#ffffff')}" stroke="${ink}" stroke-width=".8"/>`:'';
       ax+=`<path d="M${X0} ${Y}H${X1}" stroke="${same('#b3c2c6')}" stroke-width=".9"/>${lad(X0)}${lad(X1-8)}<text x="${X0-6}" y="${Y+4}" text-anchor="end" font-family="${FONT}" font-size="11" fill="${ink}">${r2(k*st)} ${T.masl}</text>`; } }
-  const N = n => `<g transform="translate(${r2(n.x)} ${r2(n.y)})">${nodeMarkup(n,same)}</g>`;
   return {w,h,s:`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}">\n<title>${esc(doc.title)}</title>\n`+
     (white?`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#ffffff"/>\n`:'')+ax+
     [...ns.filter(n=>CONT.has(n.type)),...ns.filter(n=>!CONT.has(n.type))].map(N).join('\n')+'\n'+es.map(e=>`<g>${edgeMarkup(e,geo.get(e.id),same,false,jumps.get(e.id)||null)}</g>`).join('\n')+'\n</svg>\n'};
